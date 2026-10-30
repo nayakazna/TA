@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+"""Ekspor sebagian bab proposal TA menjadi PDF terpisah.
+
+Contoh:
+  ./export-bab 1              # Bab I saja
+  ./export-bab 1 2            # Bab I dan II
+  ./export-bab I-III          # Bab I sampai III (angka Romawi atau Arab)
+  ./export-bab 2 --front none # tanpa halaman judul
+  ./export-bab 1,2 --front daftar --lampiran A -o kirim-dosen.pdf
+
+Referensi silang ke bab yang tidak diekspor tetap terisi karena diambil dari
+kompilasi dokumen penuh (build/full/TA.aux), yang dibuat ulang otomatis bila ada
+berkas .tex/.bib yang lebih baru.
+"""
+import argparse
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+MAIN = ROOT / "TA.tex"
+BUILD = ROOT / "build"
+EXPORT = ROOT / "export"
+
+ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
+FRONT_JUDUL = {"1 Halaman Judul.tex"}
+FRONT_DAFTAR = FRONT_JUDUL | {"6 Daftar Isi.tex", "8 Daftar Gambar.tex", "9 Daftar Tabel.tex", "12 Daftar Singkatan.tex"}
+
+INPUT_RE = re.compile(r"^(\s*)\\input\{(.+?)\}")
+BAB_RE = re.compile(r"^Bab ([IVX]+) - ")
+LAMPIRAN_RE = re.compile(r"^Lampiran-([A-Z])\.tex$")
+
+
+def to_number(token):
+    token = token.strip().upper()
+    if token.isdigit():
+        return int(token)
+    if token in ROMAN:
+        return ROMAN.index(token) + 1
+    raise argparse.ArgumentTypeError(f"bab tidak dikenal: {token!r}")
+
+
+def parse_chapters(tokens):
+    chapters = set()
+    for token in tokens:
+        for part in filter(None, token.split(",")):
+            if "-" in part:
+                start, end = (to_number(x) for x in part.split("-", 1))
+                chapters.update(range(start, end + 1))
+            else:
+                chapters.add(to_number(part))
+    return sorted(chapters)
+
+
+def run(cmd, log):
+    result = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+    log.write_text(result.stdout + result.stderr)
+    return result
+
+
+def compile_pdf(tex, outdir, jobname, with_bib=True):
+    outdir.mkdir(parents=True, exist_ok=True)
+    latex = ["xelatex", "-interaction=nonstopmode", "-halt-on-error",
+             f"-output-directory={outdir}", f"-jobname={jobname}", str(tex)]
+    passes = [latex]
+    if with_bib:
+        passes.append(["biber", "--input-directory", str(outdir),
+                       "--output-directory", str(outdir), jobname])
+    passes += [latex, latex]
+    for i, cmd in enumerate(passes):
+        result = run(cmd, outdir / f"{jobname}.pass{i}.log")
+        if result.returncode != 0:
+            sys.exit(f"Gagal pada langkah {i + 1} ({cmd[0]}). Lihat {outdir}/{jobname}.pass{i}.log "
+                     f"dan {outdir}/{jobname}.log")
+    return outdir / f"{jobname}.pdf"
+
+
+def ensure_full_aux():
+    """Kompilasi dokumen penuh sekali agar label semua bab tersedia."""
+    aux = BUILD / "full" / "TA.aux"
+    sources = list(ROOT.glob("*.tex")) + list(ROOT.glob("*.bib"))
+    if aux.exists() and aux.stat().st_mtime >= max(p.stat().st_mtime for p in sources):
+        return aux
+    print("Mengompilasi dokumen penuh untuk referensi silang...")
+    outdir = BUILD / "full"
+    outdir.mkdir(parents=True, exist_ok=True)
+    cmd = ["xelatex", "-interaction=nonstopmode", f"-output-directory={outdir}", "TA.tex"]
+    run(cmd, outdir / "TA.pass0.log")
+    if not aux.exists():
+        sys.exit(f"Kompilasi penuh gagal. Lihat {outdir}/TA.log")
+    run(cmd, outdir / "TA.pass1.log")
+    return aux
+
+
+def build_driver(chapters, front, lampiran, with_bib, full_aux):
+    lines = MAIN.read_text(encoding="utf-8").splitlines()
+    out, found = [], set()
+    for line in lines:
+        if re.match(r"\s*\\usepackage\{hyperref\}", line) and full_aux:
+            # xr-hyper harus dimuat sebelum hyperref.
+            out.append(r"\usepackage{xr-hyper}")
+            out.append(r"\externaldocument{" + str(full_aux.with_suffix("")) + "}")
+        m = INPUT_RE.match(line)
+        if m:
+            indent, name = m.groups()
+            bab = BAB_RE.match(name)
+            lamp = LAMPIRAN_RE.match(name)
+            if bab:
+                number = ROMAN.index(bab.group(1)) + 1
+                if number not in chapters:
+                    continue
+                found.add(number)
+                out.append(f"{indent}\\setcounter{{chapter}}{{{number - 1}}}")
+            elif lamp:
+                if lamp.group(1) not in lampiran:
+                    continue
+            elif front == "none" or (front == "judul" and name not in FRONT_JUDUL) \
+                    or (front == "daftar" and name not in FRONT_DAFTAR):
+                continue
+        if not with_bib and "\\printbibliography" in line:
+            continue
+        if not lampiran and re.match(r"\s*\\(begin|end)\{appendices\}", line):
+            continue
+        out.append(line)
+    missing = set(chapters) - found
+    if missing:
+        sys.exit("Bab tidak ditemukan di TA.tex: " + ", ".join(ROMAN[n - 1] for n in sorted(missing)))
+    return "\n".join(out) + "\n"
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Ekspor bab tertentu dari proposal TA menjadi PDF.",
+        epilog="Contoh: ./export-bab 1 2   |   ./export-bab I-III --front none")
+    parser.add_argument("bab", nargs="+",
+                        help="nomor bab (1, II, 1-3, 1,2); boleh lebih dari satu")
+    parser.add_argument("--front", choices=["none", "judul", "daftar", "full"], default="judul",
+                        help="halaman awal: none, judul (bawaan), daftar (judul + daftar isi/"
+                             "gambar/tabel), atau full (seluruh bagian awal)")
+    parser.add_argument("--lampiran", nargs="*", default=[], metavar="X",
+                        help="sertakan lampiran, misalnya --lampiran A B")
+    parser.add_argument("--no-bib", action="store_true", help="tanpa daftar pustaka")
+    parser.add_argument("--no-xref", action="store_true",
+                        help="jangan isi referensi ke bab yang tidak diekspor (lebih cepat)")
+    parser.add_argument("-o", "--output", help="nama berkas PDF hasil (bawaan: export/Proposal-Bab-...pdf)")
+    args = parser.parse_args()
+
+    chapters = parse_chapters(args.bab)
+    lampiran = {x.upper() for x in args.lampiran}
+    tag = "-".join(ROMAN[n - 1] for n in chapters)
+    jobname = f"Proposal-Bab-{tag}"
+
+    full_aux = None if args.no_xref else ensure_full_aux()
+    driver = BUILD / "export" / f"{jobname}.tex"
+    driver.parent.mkdir(parents=True, exist_ok=True)
+    driver.write_text(build_driver(chapters, args.front, lampiran, not args.no_bib, full_aux),
+                      encoding="utf-8")
+
+    print(f"Mengekspor Bab {', '.join(ROMAN[n - 1] for n in chapters)}...")
+    pdf = compile_pdf(driver, driver.parent, jobname, with_bib=not args.no_bib)
+
+    target = Path(args.output) if args.output else EXPORT / f"{jobname}.pdf"
+    if not target.is_absolute():
+        target = Path.cwd() / target
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(pdf, target)
+    print(f"Selesai: {target}")
+
+
+if __name__ == "__main__":
+    main()
