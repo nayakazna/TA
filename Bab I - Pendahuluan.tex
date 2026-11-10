@@ -1,0 +1,185 @@
+\cleardoublepage % memastikan bab baru dimulai di halaman ganjil (kanan)
+\chapter{PENDAHULUAN}
+\label{chap:pendahuluan}
+% --- Latar Belakang ---
+% DRAF: subbab ini masih berupa kerangka poin. Setiap poin nantinya dikembangkan menjadi
+% satu atau dua paragraf (target total 2--3 halaman).
+\section{Latar Belakang}
+\label{sec:latar-belakang}
+
+\textit{(Draf kerangka; setiap poin akan dikembangkan menjadi paragraf.)}
+
+\begin{enumerate}
+  \item \textbf{Prasasti Kawi sebagai sumber sejarah primer.}
+        \begin{itemize}
+          \item Aksara Kawi dipakai pada prasasti abad ke-8 hingga ke-16 di Asia Tenggara
+                kepulauan untuk menulis Jawa Kuno, Sanskerta, Melayu Kuno, Bali Kuno, dan
+                Sunda Kuno \cite{perdana2020kawi}.
+          \item Prasasti masih menghasilkan pengetahuan baru; contohnya kronologi bahasa
+                Jawa Kuno yang direvisi oleh temuan Disunuh dan Kesongo
+                \cite{griffiths2025earliest}.
+        \end{itemize}
+
+  \item \textbf{Pembacaan prasasti bergantung pada sedikit ahli dan terus berubah.}
+        \begin{itemize}
+          \item Pembacaan memerlukan keahlian paleografi dan bahasa kuno; hasilnya
+                disajikan sebagai edisi epigrafis (Subbab \ref{sec:edisi}).
+          \item Edisi dapat direvisi ketika dokumentasi yang lebih baik tersedia, misalnya
+                edisi Mpu Mano dari foto yang mengoreksi bacaan Brandes dari cetakan gosok
+                \cite{griffiths2020mano}, serta koreksi atas bacaan Goris pada Prasasti
+                Babahan \cite{prihatmoko2016babahan}.
+          \item \textit{[Perlu data: jumlah prasasti Kawi yang diketahui dibandingkan
+                jumlah yang sudah memiliki edisi modern.]}
+        \end{itemize}
+
+  \item \textbf{Infrastruktur digital untuk aksara Kawi kini tersedia.}
+        \begin{itemize}
+          \item Kawi masuk Unicode 15.0 \cite{perdana2020kawi}, sehingga hasil pembacaan
+                dapat dinyatakan dalam pengodean baku.
+          \item Korpus edisi digital TEI/EpiDoc proyek DHARMA berisi ratusan prasasti
+                Nusantara beserta alih aksara dan terjemahan \cite{dharma2026nusantara,
+                balogh2020dharma}.
+          \item Font Unicode Kawi memungkinkan pembangkitan data sintetis.
+        \end{itemize}
+
+  \item \textbf{Penelitian pengenalan aksara Kawi masih terbatas.}
+        \begin{itemize}
+          \item Data latih berasal dari satu prasasti atau bahkan satu lempeng
+                \cite{santoso2020kawi, santoso2024augmentasi}.
+          \item Akurasi tinggi dilaporkan pada prasasti yang sama dengan data latih,
+                sedangkan model gagal pada prasasti lain \cite{santoso2020kawi}.
+          \item Sebagian penelitian memakai metrik yang tidak mengukur kebenaran
+                pengenalan \cite{utama2025kawi} atau memakai tulisan tangan modern
+                \cite{saleh2019kawi}.
+          \item Keluaran berupa label glif atau kotak deteksi, belum berupa teks Unicode
+                yang dapat dibandingkan dengan edisi.
+        \end{itemize}
+
+  \item \textbf{Data berlabel sangat sedikit; data sintetis belum terbukti pada prasasti
+        nyata.}
+        \begin{itemize}
+          \item Augmentasi tidak menambah variasi paleografis \cite{santoso2024augmentasi}.
+          \item Data sintetis untuk aksara kuno mencapai akurasi sempurna, tetapi hanya
+                pada uji sintetis \cite{khalane2026inscriptionocr}.
+        \end{itemize}
+
+  \item \textbf{Konteks bahasa dapat membantu, tetapi berisiko pada teks prasasti.}
+        \begin{itemize}
+          \item Koreksi pasca-OCR terbukti menurunkan kesalahan pada bahasa minim data
+                \cite{rijhwani2020ocr, rijhwani2021lexically, maheshwari2022sanskrit},
+                tetapi belum diterapkan pada Kawi.
+          \item Koreksi yang memaksa satu jawaban dapat merusak karakter yang benar dan
+                menghapus ketidakpastian pembacaan yang sah; pendekatan restorasi
+                menunjukkan nilai hipotesis berperingkat dan skor kepercayaan
+                \cite{assael2022ithaca, zahra2026singapore}.
+        \end{itemize}
+
+  \item \textbf{Jembatan ke rumusan masalah.} Dibutuhkan pengenalan aksara Kawi yang
+        (a) diuji pada prasasti yang tidak dilihat saat pelatihan, (b) memanfaatkan data
+        sintetis secara terukur, dan (c) memakai konteks bahasa tanpa menyembunyikan
+        ketidakpastian.
+\end{enumerate}
+
+% --- Rumusan Masalah ---
+\section{Rumusan Masalah}
+\label{sec:rumusan-masalah}
+
+Penelitian pengenalan aksara Kawi pada citra prasasti sejauh ini melaporkan akurasi di
+atas 97\%. Angka tersebut diperoleh dari data latih dan data uji yang berasal dari
+prasasti yang sama, padahal model yang sama gagal ketika diterapkan pada prasasti lain
+\cite{santoso2020kawi}. Akibatnya, belum diketahui seberapa baik pengenalan otomatis
+dapat membantu membaca prasasti yang belum pernah dilihat model, yaitu justru kasus yang
+paling dibutuhkan. Keterbatasan ini berakar pada sedikitnya pasangan citra dan alih
+aksara. Di sisi lain, ada dua sumber daya yang belum dimanfaatkan: data sintetis yang
+dapat dibangkitkan dari font Unicode Kawi, dan korpus alih aksara prasasti yang dapat
+menjadi dasar model bahasa \cite{dharma2026nusantara}. Pemanfaatan keduanya membawa
+risiko masing-masing. Data sintetis berbeda dari pahatan nyata, dan model bahasa dapat
+``membetulkan'' karakter yang sebenarnya benar atau menghapus ketidakpastian pembacaan
+yang sah dalam edisi epigrafis (Subbab \ref{sec:edisi}).
+
+Jika masalah ini tidak diselesaikan, angka akurasi yang dilaporkan akan terus
+menyesatkan, dan sistem otomatis yang dihasilkan tidak dapat dipercaya oleh epigraf
+sebagai alat bantu pembacaan. Penelitian ini mengusulkan sistem pengenalan aksara Kawi
+tingkat baris dengan keluaran Unicode, yang dilatih dengan gabungan data nyata dan
+sintetis, dilengkapi koreksi kontekstual yang menyajikan kandidat berperingkat beserta
+skor kepercayaan, dan dievaluasi lintas-prasasti.
+
+Berdasarkan uraian tersebut, rumusan masalah penelitian ini adalah sebagai berikut.
+\begin{enumerate}
+  \item Seberapa besar penurunan kinerja pengenalan aksara Kawi, diukur dengan
+        \textit{character error rate} (CER) pada titik kode Unicode, ketika model diuji
+        pada prasasti yang tidak digunakan dalam pelatihan dibandingkan dengan pengujian
+        pada prasasti yang sama?
+  \item Seberapa besar kesenjangan kinerja antara data sintetis berbasis font dan citra
+        prasasti nyata, dan sejauh mana penambahan data sintetis memperbaiki pengenalan
+        lintas-prasasti ketika data nyata berlabel terbatas?
+  \item Apakah koreksi kontekstual berbasis model bahasa yang dibangun dari korpus alih
+        aksara prasasti dapat menurunkan CER tanpa menaikkan laju koreksi keliru
+        (\textit{false correction rate}, FCR), dan apakah skor kepercayaannya cukup
+        terkalibrasi untuk membedakan keluaran yang dapat dipercaya dari yang perlu
+        diperiksa ahli?
+\end{enumerate}
+
+% --- Tujuan ---
+\section{Tujuan}
+\label{sec:tujuan}
+
+Tujuan utama penelitian ini adalah membangun dan mengevaluasi sistem pengenalan aksara
+Kawi pada citra prasasti yang keluarannya berupa teks Unicode, yang kinerjanya pada
+prasasti baru terukur, dan yang menyatakan ketidakpastiannya secara eksplisit. Tujuan
+tersebut dirinci sebagai berikut.
+\begin{enumerate}
+  \item Menyusun dataset pasangan citra baris prasasti dan alih aksara dalam titik kode
+        Unicode Kawi dari beberapa prasasti, dengan pemisahan data latih dan uji per
+        prasasti serta penanda pembacaan tidak pasti yang diturunkan dari edisi
+        epigrafis.
+  \item Mengukur kinerja model pengenalan tingkat baris pada skenario uji dalam-prasasti
+        dan lintas-prasasti untuk menjawab rumusan masalah nomor 1.
+  \item Mengukur kesenjangan sintetis-ke-nyata dan pengaruh proporsi data sintetis
+        terhadap kinerja lintas-prasasti untuk menjawab rumusan masalah nomor 2.
+  \item Membangun koreksi kontekstual yang menghasilkan kandidat berperingkat beserta
+        skor kepercayaan, lalu mengevaluasinya dengan CER, FCR, dan \textit{expected
+        calibration error} (ECE) untuk menjawab rumusan masalah nomor 3.
+\end{enumerate}
+
+Penelitian ini dinyatakan berhasil apabila kriteria berikut terpenuhi.
+\begin{enumerate}
+  \item Dataset pada tujuan nomor 1 tersusun dengan sedikitnya satu prasasti yang
+        sepenuhnya dipisahkan sebagai data uji.
+  \item CER dalam-prasasti dan lintas-prasasti dilaporkan dengan protokol yang sama,
+        sehingga selisih keduanya terukur secara kuantitatif.
+  \item Pengaruh data sintetis dilaporkan sebagai perbandingan CER lintas-prasasti antara
+        model yang dilatih dengan dan tanpa data sintetis.
+  \item Koreksi kontekstual menurunkan CER lintas-prasasti dibandingkan dengan keluaran
+        tanpa koreksi, dengan FCR yang dilaporkan, dan ECE setelah kalibrasi lebih rendah
+        daripada sebelum kalibrasi.
+\end{enumerate}
+
+% --- Batasan Masalah ---
+\section{Batasan Masalah}
+\label{sec:batasan}
+% TODO: belum ditulis.
+
+% --- Metodologi Pengerjaan TA ---
+\section{Metodologi}
+\label{sec:metodologi}
+% TODO: belum ditulis.
+
+% --- Sistematika Penulisan ---
+\section{Sistematika Penulisan}
+\label{sec:sistematika}
+Laporan ini disusun dalam tujuh bab sebagai berikut.
+\begin{enumerate}
+  \item Bab I Pendahuluan berisi latar belakang, rumusan masalah, tujuan, batasan masalah,
+        metodologi, dan sistematika penulisan.
+  \item Bab II Studi Literatur berisi kajian tentang aksara Kawi dan prasasti, edisi
+        epigrafis, pengenalan teks dari citra, pembelajaran dengan data terbatas, koreksi
+        kontekstual, kalibrasi, metrik evaluasi, dan penelitian terkait.
+  \item Bab III Analisis Masalah berisi analisis persoalan, kebutuhan, dan pemilihan
+        pendekatan solusi.
+  \item Bab IV Perancangan berisi rancangan dataset, model pengenalan, koreksi
+        kontekstual, dan skenario eksperimen.
+  \item Bab V Implementasi berisi realisasi rancangan.
+  \item Bab VI Evaluasi berisi hasil eksperimen dan pembahasannya terhadap rumusan masalah.
+  \item Bab VII Penutup berisi kesimpulan dan saran.
+\end{enumerate}
