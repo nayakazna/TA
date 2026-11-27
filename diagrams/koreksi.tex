@@ -1,0 +1,41 @@
+% Gambar alur koreksi kontekstual: penilaian ulang n-gram (utama) dan ByT5 (pembanding)
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[node distance=5mm and 4mm]
+    \node[blok, text width=1.7cm, minimum height=3.4cm] (ocr) {Pengenal baris CTC};
+    % jalur utama
+    \node[blok, text width=2.3cm, right=of ocr.north east, anchor=north west,
+      yshift=-1mm] (nbest) {$N$ kandidat dan skor $\log P(\mathbf{y}\mid\mathbf{x})$};
+    \node[blok, text width=3.0cm, right=of nbest] (rescore)
+      {Penilaian ulang\\ $\log P(\mathbf{y}\mid\mathbf{x}) + \lambda \log P_{\mathrm{LM}}(\mathbf{y})$};
+    \node[blok, text width=2.0cm, above=of rescore, fill=white] (lm)
+      {Model bahasa $n$-gram karakter};
+    \node[blok, text width=0.9cm, right=of rescore, fill=white] (out1) {$\hat{\mathbf{y}}$};
+    \node[blok, text width=2.3cm, above=of nbest, fill=white, dashed] (korpus)
+      {Korpus DHARMA tanpa prasasti uji dan validasi};
+    \draw[panah] (ocr.east |- nbest) -- (nbest);
+    \draw[panah] (nbest) -- (rescore);
+    \draw[panah] (lm) -- (rescore);
+    \draw[panah] (rescore) -- (out1);
+    \draw[latih] (korpus) -- (lm);
+    % jalur pembanding
+    \node[blok, text width=2.3cm, right=of ocr.south east, anchor=south west,
+      yshift=1mm] (lat) {Konversi ke alih aksara Latin};
+    \node[blok, text width=3.0cm, right=of lat] (byt5) {ByT5\\ \textit{sequence-to-sequence}};
+    \node[blok, text width=2.3cm, right=of byt5] (uni) {Konversi ke Unicode Kawi};
+    \node[blok, text width=0.9cm, right=of uni, fill=white] (out2)
+      {$\hat{\mathbf{y}}_{\mathrm{ByT5}}$};
+    \node[blok, text width=4.2cm, below=of byt5, fill=white, dashed] (pasang)
+      {Pasangan latih dari teks DHARMA dan versi berderau sintetisnya, yang meniru
+       matriks kebingungan pengenal};
+    \draw[panah] (ocr.east |- lat) -- (lat);
+    \draw[panah] (lat) -- (byt5);
+    \draw[panah] (byt5) -- (uni);
+    \draw[panah] (uni) -- (out2);
+    \draw[latih] (pasang) -- node[right, font=\scriptsize] {\textit{fine-tuning}} (byt5);
+  \end{tikzpicture}
+  \caption{Alur koreksi kontekstual. Jalur atas adalah metode utama dan jalur bawah adalah
+    metode pembanding. Garis putus-putus menunjukkan data yang hanya dipakai saat
+    pelatihan.}
+  \label{fig:koreksi}
+\end{figure}

@@ -1,0 +1,73 @@
+% Gambar arsitektur CRNN-CTC dan contoh fungsi B pada CTC
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}{\textwidth}
+    \centering
+    \begin{tikzpicture}[node distance=4mm]
+      % citra baris dengan irisan vertikal (langkah waktu)
+      \node[draw, minimum height=1.2cm, fill=white, inner xsep=2pt] (img)
+        {\kawi{𑼱𑽂𑼮𑼱𑽂𑼡𑼶 𑼯𑼒𑼮𑼂𑼰𑼴𑼡𑼷𑼡}};
+      \foreach \i in {1,...,11} {
+        \draw[gray, densely dotted] ($(img.south west)!\i/12!(img.south east)$) --
+          ($(img.north west)!\i/12!(img.north east)$);
+      }
+      \node[below=1mm of img, font=\footnotesize] {citra baris $\mathbf{x}$};
+      \node[blok, right=of img, text width=1.6cm] (cnn) {CNN\\ \scriptsize peta fitur};
+      \node[blok, right=of cnn, text width=1.7cm] (lstm) {BiLSTM\\ \scriptsize $T$ langkah waktu};
+      \node[blok, right=of lstm, text width=2.0cm] (soft) {Softmax\\ \scriptsize $p_t(\cdot\mid\mathbf{x})$, $t=1,\dots,T$};
+      \node[blok, right=of soft, text width=1.6cm] (beam) {\textit{Beam search}};
+      \draw[panah] (img) -- (cnn);
+      \draw[panah] (cnn) -- (lstm);
+      \draw[panah] (lstm) -- (soft);
+      \draw[panah] (soft) -- (beam);
+      % keluaran inferensi dan cabang pelatihan
+      \node[blok, below=8mm of beam, text width=2.0cm, fill=white] (nbest)
+        {$N$ kandidat dan skor $\log P(\mathbf{y}\mid\mathbf{x})$};
+      \draw[panah] (beam) -- (nbest);
+      \node[blok, below=8mm of soft, text width=2.4cm, dashed, fill=white] (loss)
+        {\textit{Loss} CTC\\ $-\log P(\mathbf{y}\mid\mathbf{x})$};
+      \draw[latih] (soft) -- (loss);
+      \node[left=6mm of loss, font=\footnotesize, align=right] (y)
+        {alih aksara baris $\mathbf{y}$\\ \scriptsize (hanya saat pelatihan)};
+      \draw[latih] (y) -- (loss);
+    \end{tikzpicture}
+    \caption{Alur pengenal baris CRNN. Garis putus-putus hanya dipakai saat pelatihan.}
+    \label{fig:crnn}
+  \end{subfigure}
+
+  \vspace{4mm}
+  \begin{subfigure}{\textwidth}
+    \centering
+    \begin{tikzpicture}[
+        sel/.style={draw, minimum width=7.5mm, minimum height=7.5mm, inner sep=0pt},
+        kos/.style={sel, fill=gray!15, text=gray}]
+      \def\kosong{-}
+      \def\lbl#1{\node[anchor=east, font=\footnotesize] at (-0.6,#1)}
+      % baris 1: urutan per langkah waktu
+      \lbl{0}{$\pi$ ($T=12$)};
+      \foreach \s [count=\i] in {𑼯,𑼯,-,𑼒,𑼒,-,𑽘,-,𑽘,𑽘,-,𑽘} {
+        \ifx\s\kosong\node[kos] at (\i*0.8-0.8,0) {--};
+        \else\node[sel] at (\i*0.8-0.8,0) {\kawi{\s}};\fi
+      }
+      % baris 2: pengulangan digabung
+      \lbl{-1.3}{gabungkan pengulangan};
+      \foreach \s [count=\i] in {𑼯,-,𑼒,-,𑽘,-,𑽘,-,𑽘} {
+        \ifx\s\kosong\node[kos] at (\i*0.8-0.8,-1.3) {--};
+        \else\node[sel] at (\i*0.8-0.8,-1.3) {\kawi{\s}};\fi
+      }
+      % baris 3: blank dihapus
+      \lbl{-2.6}{hapus \textit{blank}};
+      \foreach \s [count=\i] in {𑼯,𑼒,𑽘,𑽘,𑽘} {
+        \node[sel, fill=gray!8] at (\i*0.8-0.8,-2.6) {\kawi{\s}};
+      }
+      \node[anchor=west, font=\footnotesize] at (4.0,-2.6)
+        {$\mathbf{y} = \mathcal{B}(\pi)$ = \textit{śaka 888}};
+    \end{tikzpicture}
+    \caption{Contoh fungsi $\mathcal{B}$ pada penggalan \textit{śaka 888} dari prasasti
+      Mpu Mano. Kotak abu-abu bertanda -- adalah simbol \textit{blank}. \textit{Blank} di antara
+      dua angka 8 mencegah keduanya tergabung menjadi satu.}
+    \label{fig:ctc-b}
+  \end{subfigure}
+  \caption{Pengenalan tingkat baris dengan CTC}
+  \label{fig:crnn-ctc}
+\end{figure}
