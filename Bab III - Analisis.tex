@@ -1,0 +1,139 @@
+% ============================================================================================
+% BAB III ANALISIS MASALAH DAN RANCANGAN SOLUSI
+% Mengikuti panduan IF4091: 3.1 Analisis Masalah dan 3.2 Gambaran Umum Solusi, maksimal 3 halaman.
+% ============================================================================================
+\cleardoublepage
+\chapter{ANALISIS MASALAH DAN RANCANGAN SOLUSI}
+\label{chap:analisis-masalah}
+
+\section{Analisis Masalah}
+\label{sec:analisis-masalah}
+
+Persoalan utama penelitian ini adalah belum terukurnya kinerja pengenalan aksara Kawi
+pada prasasti yang tidak dipakai dalam pelatihan (Subbab~\ref{sec:rumusan-masalah}).
+Persoalan tersebut diuraikan menjadi lima sub-masalah berikut.
+\begin{enumerate}[a.]
+  \item \textbf{Pergeseran distribusi lintas-prasasti.} Bentuk aksara bervariasi menurut
+        abad, wilayah, dan penulis, sedangkan media batu dan lempeng tembaga menghasilkan
+        degradasi dan kondisi citra yang berbeda (Subbab~\ref{sec:kawi}). Kegagalan model
+        \textcite{santoso2020kawi} pada dua prasasti di luar data latih hanya dilaporkan
+        secara kualitatif, dan penelitian lain pada Tabel~\ref{tab:terkait} tidak
+        memisahkan prasasti uji dari prasasti latih (Subbab~\ref{sec:terkait}).
+  \item \textbf{Data berlabel sangat terbatas.} Teks tersedia cukup banyak, yaitu sekitar
+        357 ribu titik kode lapisan diplomatik dari 190 edisi Jawa Kuno beraksara Kawi di
+        korpus DHARMA \cite{dharma2026nusantara}, tetapi korpus tersebut tidak menyertakan
+        citra (Subbab~\ref{subsec:korpus}). Citra prasasti tersebar di berbagai sumber, dan
+        pasangan citra--teks harus disusun melalui penjajaran per baris yang juga harus
+        menangani urutan baris tak lazim dan suku kata yang terpotong pergantian baris
+        (Subbab~\ref{subsec:tingkat-pengenalan}).
+  \item \textbf{Representasi keluaran.} Kawi adalah abugida. Urutan visual tanda vokal
+        berbeda dari urutan logis Unicode, dan gugus konsonan ditulis bertumpuk, sehingga
+        satu satuan visual dapat berpadanan dengan beberapa titik kode
+        (Tabel~\ref{tab:unicode-kawi}). Label kelas per glif seperti 657 kelas pada
+        \textcite{santoso2020kawi} tidak dapat dibandingkan atau dipakai ulang secara
+        langsung.
+  \item \textbf{Ketidakpastian pada ground truth.} Edisi memuat bacaan tidak pasti
+        (\texttt{<unclear>}), bagian tak terbaca (\texttt{<gap>}), serta pembetulan dan
+        restorasi penyunting yang hanya berlaku pada edisi standar (Subbab~\ref{sec:edisi}).
+        Bacaan edisi juga dapat direvisi oleh penyunting berikutnya
+        (Subbab~\ref{subsec:ketidakpastian-pembacaan}), sehingga keluaran yang berbeda dari
+        edisi tidak selalu merupakan kesalahan pengenalan.
+  \item \textbf{Risiko koreksi berbasis konteks.} Model bahasa dapat mengubah karakter yang
+        sudah benar, menyisipkan karakter yang tidak ada, atau menormalisasi ejaan langka ke
+        bentuk yang lebih umum (Subbab~\ref{sec:koreksi}). Penurunan CER rata-rata dapat
+        menyembunyikan kerusakan tersebut, sehingga diperlukan FCR dan hitungan sisipan
+        palsu (Persamaan~\ref{eq:fcr}).
+\end{enumerate}
+
+Tabel~\ref{tab:alternatif} merangkum alternatif untuk dua keputusan rancangan utama
+beserta alasan pemilihannya.
+
+\begin{table}[htbp]
+\caption{Alternatif rancangan dan alasan pemilihan}
+\label{tab:alternatif}
+\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.2\textwidth} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Alternatif} & \textbf{Analisis} \\
+\midrule
+\multicolumn{2}{l}{\textit{Unit pengenalan}} \\
+Klasifikasi glif & Bergantung pada segmentasi glif yang benar, dan glif tumpuk mempersulit
+  segmentasi \cite{hadi2025digital}. \\
+Deteksi objek & Memerlukan anotasi kotak per karakter yang mahal, dan kelasnya berupa
+  kombinasi glif, bukan titik kode \cite{santoso2020kawi}. \\
+\textbf{Pengenalan baris CTC} (dipilih) & Hanya memerlukan alih aksara per baris, yang
+  dapat diturunkan dari edisi, dan langsung menghasilkan urutan titik kode Unicode
+  beserta kandidat \textit{beam search} untuk koreksi \cite{shi2017crnn, graves2006ctc}. \\
+\midrule
+\multicolumn{2}{l}{\textit{Koreksi kontekstual}} \\
+Tanpa koreksi & Menjadi pembanding wajib ($\lambda = 0$ pada
+  Persamaan~\ref{eq:rescoring}) dan pilihan akhir bila koreksi tidak memenuhi syarat. \\
+\textbf{N-gram karakter} (dipilih, utama) & Dapat dilatih dari korpus berukuran ratusan
+  ribu titik kode, hanya memilih di antara kandidat pengenal sehingga tidak mengarang
+  teks baru, dan bobot $\lambda$-nya mengendalikan tarik-ulur CER dan FCR. \\
+\textbf{ByT5} (dipilih, pembanding) & Model tingkat bita yang terbukti pada koreksi
+  Sanskerta \cite{xue2022byt5, maheshwari2022sanskrit}. Model di-\textit{fine-tune} pada
+  alih aksara Latin dengan derau sintetis dari matriks kebingungan pengenal, karena konversi
+  Latin--Unicode bersifat pasti dua arah. Risiko normalisasi berlebihannya lebih besar. \\
+LLM & Tidak dipakai, karena teks Jawa Kuno beraksara Kawi diduga sangat jarang muncul
+  dalam data pelatihannya sehingga risiko normalisasi tinggi (Subbab~\ref{sec:koreksi}). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Gambaran Umum Solusi}
+\label{sec:gambaran-solusi}
+
+Solusi yang diusulkan adalah alur pengenalan tingkat baris dengan koreksi kontekstual
+bersyarat dan skor kepercayaan terkalibrasi. Tabel~\ref{tab:komponen-solusi} memuat
+komponen solusi beserta masukan dan keluarannya. Komponen 1--5 tersusun berurutan,
+sedangkan komponen 6 mengevaluasi keluaran komponen 3--5.
+
+\begin{table}[htbp]
+\caption{Komponen solusi beserta masukan dan keluarannya}
+\label{tab:komponen-solusi}
+\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.2\textwidth}
+  >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Komponen} & \textbf{Masukan} & \textbf{Keluaran} \\
+\midrule
+1. Penyusunan \textit{dataset} & Katalog prasasti, citra, dan edisi TEI/EpiDoc DHARMA &
+  Pasangan citra baris--teks Unicode Kawi hasil penjajaran manual, penanda ketidakpastian
+  dari \texttt{<unclear>} dan \texttt{<gap>}, serta pemisahan per prasasti \\
+2. Pembangkit data sintetis & Teks Unicode non-uji, Noto Sans Kawi, dan \textit{font}
+  bentuk aksara prasasti & Citra baris sintetis berdegradasi beserta labelnya \\
+3. Pengenal baris CTC & Citra baris nyata dan sintetis & $N$ kandidat terbaik beserta
+  skor $\log P(\mathbf{y}\mid\mathbf{x})$ \\
+4. Koreksi kontekstual bersyarat & Kandidat $N$-best dan model bahasa dari korpus
+  non-uji & Kandidat yang dinilai ulang dengan Persamaan~\ref{eq:rescoring}, dengan ByT5
+  sebagai pembanding \\
+5. Kalibrasi skor & Skor kandidat dan data kalibrasi terpisah & Kandidat berperingkat
+  dengan skor terkalibrasi (\textit{temperature scaling}) dan penanda ``perlu diperiksa''
+  bila skor di bawah ambang \\
+6. Protokol evaluasi lintas-prasasti & Keluaran komponen 3--5 dan referensi lapisan
+  diplomatik prasasti uji & CER per prasasti dan rata-rata per prasasti, FCR dan jumlah
+  sisipan palsu, ECE, serta AUROC atau kurva risiko-cakupan \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Korpus model bahasa diambil dari repositori DHARMA pada \textit{commit} yang dibekukan,
+lalu dipilah sehingga prasasti uji dan validasi beserta salinannya tidak masuk ke korpus
+latih model bahasa, korpus teks sintetis, maupun data kalibrasi. Penanda ketidakpastian
+dari edisi dibawa sampai tahap evaluasi agar galat pada bacaan tidak pasti dapat
+dilaporkan terpisah dari galat pada bacaan pasti.
+% TODO: putuskan apakah posisi <unclear> dikeluarkan dari CER utama atau hanya
+% dilaporkan sebagai rincian.
+
+Koreksi kontekstual merupakan tahap bersyarat. Tahap ini dilanjutkan hanya apabila pada
+data validasi bacaan yang benar cukup sering termuat dalam kandidat $N$-best, dan koreksi
+lebih banyak memperbaiki daripada merusak dengan FCR di bawah batas yang ditetapkan
+sebelum evaluasi. Bila syarat tersebut tidak terpenuhi, keluaran pengenal tanpa koreksi
+dipakai sebagai keluaran akhir. Hasil negatif, baik pada koreksi, data sintetis, maupun
+kalibrasi, tetap dilaporkan sebagai temuan sesuai kriteria ketercapaian pada
+Subbab~\ref{sec:tujuan}.
+% TODO: tetapkan batas FCR, ambang cakupan N-best (oracle CER), dan nilai N sebelum
+% evaluasi.
