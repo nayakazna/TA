@@ -1,0 +1,42 @@
+% Gambar contoh penjajaran untuk FCR dan sisipan palsu (karaṇa -> kāraṇa)
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      sel/.style={draw, minimum width=1.25cm, minimum height=0.95cm, align=center,
+        font=\footnotesize, inner sep=1pt},
+      benar/.style={sel, fill=gray!8},
+      salah/.style={sel, fill=gray!45},
+      sisip/.style={sel, pattern=north east lines, pattern color=gray!35},
+      kosong/.style={sel, draw=gray, dashed, text=gray}]
+    \def\cp#1#2{#1\\[-2pt]{\tiny\texttt{#2}}}
+    \foreach \lbl/\y in {Referensi/0, Sebelum koreksi/-1.2, Sesudah koreksi/-2.4} {
+      \node[anchor=east, font=\footnotesize] at (-0.8,\y) {\lbl};
+    }
+    % referensi
+    \node[benar]  at (0,0)      {\cp{ka}{11F12}};
+    \node[kosong] at (1.4,0)    {--};
+    \node[benar]  at (2.8,0)    {\cp{ra}{11F2C}};
+    \node[benar]  at (4.2,0)    {\cp{ṇa}{11F20}};
+    % sebelum koreksi
+    \node[benar]  at (0,-1.2)   {\cp{ka}{11F12}};
+    \node[kosong] at (1.4,-1.2) {--};
+    \node[benar]  at (2.8,-1.2) {\cp{ra}{11F2C}};
+    \node[salah]  at (4.2,-1.2) {\cp{na}{11F25}};
+    % sesudah koreksi
+    \node[benar]  at (0,-2.4)   {\cp{ka}{11F12}};
+    \node[sisip]  at (1.4,-2.4) {\cp{ā}{11F34}};
+    \node[benar]  at (2.8,-2.4) {\cp{ra}{11F2C}};
+    \node[benar]  at (4.2,-2.4) {\cp{ṇa}{11F20}};
+    % teks utuh
+    \foreach \t/\k/\y in {karaṇa/𑼒𑼬𑼠/0, karana/𑼒𑼬𑼥/-1.2, kāraṇa/𑼒𑼴𑼬𑼠/-2.4} {
+      \node[anchor=west, font=\footnotesize] at (5.2,\y) {{\large\kawi{\k}}\quad\textit{\t}};
+    }
+    % keterangan
+    \node[anchor=north, font=\scriptsize, align=center] at (1.4,-3.0) {sisipan palsu};
+    \node[anchor=north, font=\scriptsize, align=center] at (4.2,-3.0) {diperbaiki};
+  \end{tikzpicture}
+  \caption{Contoh penjajaran untuk menghitung FCR dan sisipan palsu. Setiap kotak adalah
+    satu titik kode Unicode. Sel abu-abu tua salah, sel bergaris adalah sisipan, dan sel
+    putus-putus menandai posisi yang kosong pada baris tersebut.}
+  \label{fig:fcr}
+\end{figure}

@@ -1,0 +1,57 @@
+% Gambar ilustrasi kalibrasi (diagram reliabilitas) dan kemampuan memilah (risiko-cakupan).
+% Angka pada gambar ini rekaan untuk ilustrasi, bukan hasil eksperimen.
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[
+          width=\linewidth, height=0.95\linewidth,
+          xmin=0, xmax=1, ymin=0, ymax=1,
+          xlabel={skor kepercayaan}, ylabel={akurasi},
+          xtick={0,0.2,...,1}, ytick={0,0.2,...,1},
+          ybar stacked, bar width=0.17,
+          tick label style={font=\scriptsize}, label style={font=\footnotesize},
+          legend style={font=\scriptsize, at={(0.03,0.97)}, anchor=north west,
+            draw=none, fill=white, fill opacity=0.8, text opacity=1},
+          legend cell align=left,
+          /pgf/number format/use comma,
+        ]
+        \addplot[fill=gray!45, draw=black] coordinates
+          {(0.1,0.06) (0.3,0.19) (0.5,0.33) (0.7,0.50) (0.9,0.68)};
+        \addplot[fill=white, draw=black, postaction={pattern=north east lines}] coordinates
+          {(0.1,0.04) (0.3,0.11) (0.5,0.17) (0.7,0.20) (0.9,0.22)};
+        \legend{akurasi per \textit{bin}, selisih (dasar ECE)}
+        \draw[dashed, thick] (axis cs:0,0) -- (axis cs:1,1);
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Diagram reliabilitas. Garis putus-putus menunjukkan kalibrasi sempurna.}
+    \label{fig:reliabilitas}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[
+          width=\linewidth, height=0.95\linewidth,
+          xmin=0, xmax=1, ymin=0, ymax=0.4,
+          xlabel={cakupan}, ylabel={galat pada bagian yang diterima},
+          xtick={0,0.2,...,1}, ytick={0,0.1,...,0.4},
+          tick label style={font=\scriptsize}, label style={font=\footnotesize},
+          legend style={font=\scriptsize, at={(0.03,0.97)}, anchor=north west, draw=none},
+          legend cell align=left,
+          /pgf/number format/use comma,
+        ]
+        \addplot[thick, smooth] coordinates
+          {(0.05,0.02) (0.2,0.03) (0.4,0.06) (0.6,0.10) (0.8,0.17) (1,0.30)};
+        \addplot[thick, dashed] coordinates {(0.05,0.30) (1,0.30)};
+        \legend{skor yang memilah, skor yang tidak memilah}
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Kurva risiko-cakupan. Keluaran diurutkan menurut skor, lalu galat dihitung
+      pada bagian yang diterima.}
+    \label{fig:risiko-cakupan}
+  \end{subfigure}
+  \caption{Ilustrasi dua sifat skor kepercayaan dengan data rekaan}
+  \label{fig:kalibrasi}
+\end{figure}
