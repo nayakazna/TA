@@ -7,86 +7,117 @@
 \cleardoublepage
 \chapter{RENCANA PELAKSANAAN}
 \label{chap:rencana-pelaksanaan}
+\raggedbottom % cegah spasi vertikal meregang saat halaman tidak penuh karena [H]
 
 \section{Jadwal}
 \label{sec:jadwal}
 
-% Sel terisi: tulis \blok pada kolom minggu yang bersangkutan. Sel kosong: biarkan kosong.
-\providecommand{\blok}{\cellcolor{gray!70}}
-% Judul bulan: 4 minggu per bulan. Ubah nama bulan dan nomor minggu sesuai kebutuhan.
-\newcommand{\kepalajadwal}[4]{%
-  \textbf{Aktivitas} & \textbf{\textit{Deliverables}} &
-  \multicolumn{4}{c|}{\textbf{#1}} & \multicolumn{4}{c|}{\textbf{#2}} &
-  \multicolumn{4}{c}{\textbf{#3}} \\
-  & & 1 & 2 & 3 & 4 & 1 & 2 & 3 & 4 & 1 & 2 & 3 & 4 \\ \hline}
+Pengerjaan tugas akhir (TA) ini direncanakan berlangsung selama 9 bulan, yakni dari Oktober 2026
+hingga Juni 2027. Jadwal pelaksanaan secara garis besar tersusun atas perancangan proposal
+yang telah berlangsung sejak Oktober 2026, diikuti dengan pengerjaan tugas akhir yang dimulai pada Januari 2027, 
+dan diakhiri dengan penyusunan buku Tugas Akhir yang direncanakan selesai pada Juni 2027.
 
-[Paragraf pengantar jadwal: rentang waktu pengerjaan dari penyusunan proposal hingga
-penyusunan buku Tugas Akhir, dan rujukan ke Tabel~\ref{tab:jadwal-1},
-Tabel~\ref{tab:jadwal-2}, dan Tabel~\ref{tab:jadwal-3}.]
+{\emergencystretch=3em
+Rincian jadwal pelaksanaan tugas akhir disajikan pada Gambar~\ref{fig:jadwal-1} (Oktober--\allowbreak Desember 2026), 
+Gambar~\ref{fig:jadwal-2} (Januari--\allowbreak Maret 2027), dan Gambar~\ref{fig:jadwal-3} (April--\allowbreak Juni 2027) dalam bentuk
+diagram Gantt. Aktivitas berkode P merupakan aktivitas penyusunan proposal, sedangkan aktivitas
+berkode A merupakan aktivitas pengerjaan tugas akhir. Blok abu-abu pada setiap gambar menunjukkan
+minggu pelaksanaan aktivitas, dan nomor minggu dihitung dalam bulan yang bersesuaian.
+Hasil keluaran (\textit{deliverables}) tiap aktivitas dalam jadwal pelaksanaan tugas akhir
+dirinci pada Tabel~\ref{tab:deliverables}.\par}
 
-\begin{table}[htbp]
-\caption{Jadwal pelaksanaan Tugas Akhir bagian 1 [rentang bulan]}
-\label{tab:jadwal-1}
+\begin{figure}[H]
+  \centering
+  \input{diagrams/gantt-1}
+  \caption{Jadwal pelaksanaan Tugas Akhir bagian 1 (Oktober--Desember 2026)}
+  \label{fig:jadwal-1}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \input{diagrams/gantt-2}
+  \caption{Jadwal pelaksanaan Tugas Akhir bagian 2 (Januari--Maret 2027)}
+  \label{fig:jadwal-2}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \input{diagrams/gantt-3}
+  \caption{Jadwal pelaksanaan Tugas Akhir bagian 3 (April--Juni 2027)}
+  \label{fig:jadwal-3}
+\end{figure}
+
+\begingroup
 \small
-\centering
 \renewcommand{\arraystretch}{1.1}
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{|p{3.2cm}|p{2.6cm}|*{12}{c|}}
-\hline
-\kepalajadwal{[Bulan 1]}{[Bulan 2]}{[Bulan 3]}{}
-[Aktivitas 1] & [Deliverables 1] & \blok & \blok & & & & & & & & & & \\ \hline
-[Aktivitas 2] & [Deliverables 2] & & & \blok & \blok & & & & & & & & \\ \hline
-[Aktivitas 3] & [Deliverables 3] & & & & & \blok & \blok & & & & & & \\ \hline
-[Aktivitas 4] & [Deliverables 4] & & & & & & & \blok & \blok & & & & \\ \hline
-[Aktivitas 5] & [Deliverables 5] & & & & & & & & & \blok & \blok & \blok & \blok \\ \hline
-\end{tabular}
-\end{table}
+\begin{longtable}{@{}l >{\raggedright\arraybackslash}p{0.38\textwidth} @{\hspace{1.5em}} l >{\raggedright\arraybackslash}p{0.38\textwidth}@{}}
+\caption{\textit{Deliverables} tiap aktivitas} \label{tab:deliverables} \\
+\toprule
+\textbf{Kode} & \textbf{\textit{Deliverables}} & \textbf{Kode} & \textbf{\textit{Deliverables}} \\
+\midrule
+\endfirsthead
 
-\begin{table}[htbp]
-\caption{Jadwal pelaksanaan Tugas Akhir bagian 2 [rentang bulan]}
-\label{tab:jadwal-2}
-\small
-\centering
-\renewcommand{\arraystretch}{1.1}
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{|p{3.2cm}|p{2.6cm}|*{12}{c|}}
-\hline
-\kepalajadwal{[Bulan 4]}{[Bulan 5]}{[Bulan 6]}{}
-[Aktivitas 6] & [Deliverables 6] & \blok & & & & & & & & & & & \\ \hline
-[Aktivitas 7] & [Deliverables 7] & & \blok & \blok & \blok & \blok & & & & & & & \\ \hline
-[Aktivitas 8] & [Deliverables 8] & & & & & & \blok & \blok & & & & & \\ \hline
-[Aktivitas 9] & [Deliverables 9] & & & & & & & & \blok & \blok & & & \\ \hline
-[Aktivitas 10] & [Deliverables 10] & & & & & & & & & & \blok & \blok & \blok \\ \hline
-\end{tabular}
-\end{table}
+\multicolumn{4}{c}{\tablename\ \thetable\ \textit{Deliverables} tiap aktivitas (lanjutan)} \\
+\toprule
+\textbf{Kode} & \textbf{\textit{Deliverables}} & \textbf{Kode} & \textbf{\textit{Deliverables}} \\
+\midrule
+\endhead
 
-\begin{table}[htbp]
-\caption{Jadwal pelaksanaan Tugas Akhir bagian 3 [rentang bulan]}
-\label{tab:jadwal-3}
-\small
-\centering
-\renewcommand{\arraystretch}{1.1}
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{|p{3.2cm}|p{2.6cm}|*{12}{c|}}
-\hline
-\kepalajadwal{[Bulan 7]}{[Bulan 8]}{[Bulan 9]}{}
-[Aktivitas 11] & [Deliverables 11] & \blok & \blok & & & & & & & & & & \\ \hline
-[Aktivitas 12] & [Deliverables 12] & & & \blok & \blok & \blok & & & & & & & \\ \hline
-[Aktivitas 13] & [Deliverables 13] & & & & & & \blok & \blok & \blok & & & & \\ \hline
-[Aktivitas 14] & [Deliverables 14] & & & & & & & & & \blok & \blok & & \\ \hline
-[Penyusunan buku TA] & [Buku TA] & \blok & \blok & \blok & \blok & \blok & \blok & \blok & \blok & \blok & \blok & \blok & \blok \\ \hline
-\end{tabular}
-\end{table}
+\bottomrule
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+P1 & Bab II Proposal TA &
+P4 & Buku Proposal TA (Bab I--IV) \\
+P2 & Bab I Proposal TA &
+P5 & Seminar proposal \\
+P3 & Bab III Proposal TA &
+& \\
+\midrule
+A1 & \textit{Dataset} pasangan citra baris--teks Unicode Kawi dari berbagai prasasti &
+A5 & Model ByT5 sebagai pembanding koreksi \\
+A2 & Pembangkit data sintetis beserta data sintetis berdegradasi &
+A6 & Hasil evaluasi lintas prasasti dan analisis galat \\
+A3 & Model pengenal baris CTC (data nyata, sintetis, dan gabungan) dan $N$ kandidat terbaik &
+A7 & Buku TA \\
+A4 & Modul penilaian ulang $n$-gram karakter dan kalibrasi skor &
+& \\
+\end{longtable}
+\endgroup
 
 \section{Risiko}
 \label{sec:risiko}
-
-[Kalimat pengantar: risiko yang mungkin dihadapi selama pengerjaan tugas akhir beserta
-rencana mitigasinya.]
+Terdapat beberapa risiko yang mungkin dihadapi sepanjang pengerjaan tugas akhir ini. 
+Risiko-risiko tersebut beserta rencana mitigasinya dijelaskan sebagai berikut.
 \begin{enumerate}
-  \item [Risiko 1 dan mitigasinya.]
-  \item [Risiko 2 dan mitigasinya.]
-  \item [Risiko 3 dan mitigasinya.]
-  \item [Risiko 4 dan mitigasinya.]
-  \item [Risiko 5 dan mitigasinya.]
+  \item Risiko pertama adalah keterbatasan data dan keterlambatan akses. Penelusuran penulis
+        belum menemukan \textit{dataset} publik yang berisi citra prasasti beraksara Kawi
+        beserta alih aksaranya, sehingga \textit{dataset} harus disusun sendiri dari citra yang
+        sebagian besar dikelola instansi, dan proses korespondensi serta perizinan dapat
+        menunda pengerjaannya. Mitigasi dilakukan dengan memetakan sejak sekarang pihak yang
+        dapat dihubungi, yaitu Museum Nasional Indonesia, FIB UGM, FIB UI, dan BRIN, serta 
+        menambah data dengan data sintetis. 
+  \item Risiko kedua adalah kualitas dan keseimbangan data. Sebaran karakter, prasasti, dan
+        abad dapat timpang, dan citra dari perangkat akuisisi yang berbeda bervariasi dalam
+        pencahayaan, resolusi, derau, dan detail. Ketimpangan diatasi dengan augmentasi pada
+        data latih dan pemilihan prasasti uji yang mewakili abad, wilayah, dan media, dengan
+        pemisahan data tetap per prasasti. Variasi citra diatasi dengan prapemrosesan yang
+        menormalkan pencahayaan, derau, dan kontras.
+  \item Risiko ketiga adalah kekeliruan pada pemasangan tiap baris citra dengan alih
+        aksaranya. Pemasangan antara citra dan teks dibuat secara manual,
+        sehingga kekeliruan dapat memengaruhi seluruh pelatihan dan evaluasi. Mitigasi
+        dilakukan dengan meminta epigraf memeriksa sampel hasil pemasangan dan penanda
+        tersebut.
+  \item Risiko keempat adalah keterbatasan sumber daya komputasi (khususnya GPU). Mitigasi 
+        dilakukan dengan memanfaatkan perangkat pribadi berGPU NVIDIA RTX, dengan layanan
+        GPU gratis atau khusus pelajar seperti Google Colab sebagai cadangan.
+  \item Risiko kelima adalah kinerja model yang rendah. Penelusuran penulis belum menemukan
+        model prapelatihan untuk aksara Kawi atau aksara Nusantara lain, sehingga model dilatih
+        dengan data yang terbatas. Mitigasi dilakukan dengan memakai \textit{backbone} berbobot
+        ImageNet, melatih awal model pada data sintetis, dan menjajaki inisialisasi dari
+        pengenal aksara Brahmik lain seperti Devanagari sebagai ablasi.
 \end{enumerate}
+\clearpage
+\flushbottom
