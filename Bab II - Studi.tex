@@ -1,0 +1,1375 @@
+\cleardoublepage
+\setcounter{chapter}{1} %ini ntar hapus ye
+\chapter{STUDI LITERATUR}
+\label{chap:studi-literatur}
+
+Subbab \ref{sec:kawi} dan \ref{sec:edisi} membahas objek kajian, yaitu aksara Kawi
+pada prasasti dan cara epigraf menyajikan hasil pembacaannya. Subbab \ref{sec:pengenalan} hingga \ref{sec:kalibrasi}
+membahas landasan teori pengenalan teks dari citra, pembelajaran dengan data berlabel
+terbatas, koreksi kontekstual, dan estimasi ketidakpastian. Subbab \ref{sec:metrik}
+merumuskan metrik evaluasi, dan Subbab \ref{sec:terkait} membahas penelitian terdahulu
+per kelompok, membandingkannya, dan menentukan posisi penelitian ini.
+
+%==========================================================
+\section{Aksara Kawi dan Prasasti}
+\label{sec:kawi}
+
+\subsection{Sejarah, Sebaran, dan Bahasa}
+Aksara Kawi adalah aksara turunan Brāhmī selatan akhir yang menjadi aksara utama di Jawa
+dari abad ke-8 hingga ke-15. Aksara ini juga ditemukan pada prasasti dan artefak di
+wilayah lain di kepulauan Asia Tenggara hingga abad ke-16
+\parencites[7--8]{sastrawan2026precarious}{perdana2020kawi}. Aksara ini
+berkembang secara bertahap dari aksara Pallava dan, berbeda dengan pendahulunya yang
+bergaya monumental, menunjukkan pengaruh teknik penulisan pada daun lontar
+\cite{perdana2020kawi}. Kawi paling sering dikaitkan dengan bahasa Jawa Kuno, tetapi
+juga digunakan untuk menulis Sanskerta, Melayu Kuno, Bali Kuno, dan Sunda Kuno
+\parencites[7--8]{sastrawan2026precarious}{perdana2020kawi}. Dengan demikian, satu aksara dapat dipakai untuk menulis beberapa
+bahasa. Hal ini relevan bagi koreksi kontekstual karena model bahasa yang sesuai
+bergantung pada bahasa teks yang sedang dibaca.
+
+Kronologi prasasti berbahasa Jawa Kuno masih terus direvisi. \textcite{griffiths2025earliest}
+menunjukkan bahwa prasasti Disunuh (709 Śaka/787 M) dan batu Kesongo (685 Śaka) lebih tua
+daripada prasasti Harinjing A yang selama ini dianggap sebagai bukti tertulis tertua bahasa
+Jawa Kuno. Mereka juga menunjukkan bahwa Harinjing A merupakan terbitan ulang abad ke-10
+atas teks abad ke-8, dan penanggalannya yang lazim dikutip (726 Śaka) merupakan hasil
+koreksi oleh penyunting, bukan pembacaan langsung atas angka yang tertulis.
+
+\subsection{Struktur Aksara dan Pengodean Unicode}
+Kawi adalah aksara \textit{abugida}: setiap konsonan dasar membawa vokal inheren
+\textit{a} yang dapat diubah atau dimatikan dengan tanda vokal (\textit{sandhangan}), dan
+konsonan dapat membentuk gugus melalui bentuk tumpuk. Akibatnya, satu satuan visual
+(grafem atau gugus) tidak selalu berpadanan satu-satu dengan satu huruf Latin pada
+alih aksara. Sejak Unicode 15.0 \cite{unicode2022v15}, Kawi memiliki blok sendiri
+(U+11F00--U+11F5F) berdasarkan usulan \textcite{perdana2020kawi}. Ketersediaan pengodean baku ini memungkinkan
+keluaran pengenalan dinyatakan sebagai urutan titik kode Unicode, bukan label kelas
+buatan sendiri, sehingga hasil penelitian dapat dibandingkan dan digunakan ulang.
+
+Pada Unicode 15.0, blok Kawi memuat 86 karakter, yaitu tanda \textit{candrabindu}, \textit{anusvara},
+\textit{repha}, dan \textit{visarga} (U+11F00--U+11F03), huruf vokal mandiri (U+11F04--U+11F10), huruf
+konsonan (U+11F12--U+11F33), tanda vokal dependen (U+11F34--U+11F3A dan
+U+11F3E--U+11F40), tanda pemati vokal (\textit{killer}, U+11F41), penghubung gugus
+(\textit{conjoiner}, U+11F42), tanda baca (U+11F43--U+11F4F), dan angka
+(U+11F50--U+11F59). Unicode 16.0 menambahkan tanda \textit{nukta} (U+11F5A) untuk menandai bunyi
+serapan \cite{unicode2024v16}. Penelitian ini memakai inventaris Unicode 15.0, dan \textit{nukta}
+berada di luar inventaris keluaran kecuali tanda tersebut ditemukan pada data. Unicode mengodekan teks dalam \textit{urutan logis}, yaitu
+urutan pelafalan, bukan urutan visual. Bentuk tampilan, seperti tanda vokal yang muncul
+di kiri konsonan atau konsonan yang ditumpuk di bawah konsonan lain, disusun oleh mesin
+\textit{shaping}, yaitu perangkat lunak yang mengatur penempatan glif dari \textit{font}. Tabel \ref{tab:kawi-aksara} menyusun huruf konsonan dan
+vokal mandiri menurut tempat dan cara artikulasi, mengikuti susunan fonetis aksara
+turunan Brahmi, sedangkan Tabel \ref{tab:kawi-sandhangan} memuat tanda dependen dan
+angka. Tabel \ref{tab:unicode-kawi} kemudian memberikan contoh pengodean beberapa
+satuan visual.
+
+\begin{table}[htbp]
+\caption{Aksara wyañjana (konsonan) dan aksara swara (vokal mandiri) Kawi menurut tempat
+artikulasi (glif dirender dengan font Noto Sans Kawi; angka di bawah transliterasi adalah
+titik kode tanpa awalan U+)}
+\label{tab:kawi-aksara}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{threeparttable}
+\begin{tabular}{l *{9}{c}}
+\toprule
+& \multicolumn{4}{c}{\textbf{Pañcawalimukha}} & & & & \multicolumn{2}{c}{\textbf{Swara}} \\
+\cmidrule(lr){2-5}\cmidrule(lr){9-10}
+& \multicolumn{2}{c}{\textbf{Aghoṣa}} & \multicolumn{2}{c}{\textbf{Ghoṣa}}
+  & \textbf{Anu-} & \textbf{Ardha-} & \textbf{Ūṣma} & \textbf{Hraswa} & \textbf{Dirgha} \\
+& \multicolumn{2}{c}{\scriptsize(tak bersuara)} & \multicolumn{2}{c}{\scriptsize(bersuara)}
+  & \textbf{nāsika} & \textbf{swara} & & & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\textbf{Tempat} & \scriptsize Alpa- & \scriptsize Mahā- & \scriptsize Alpa- & \scriptsize Mahā-
+  & \scriptsize(sengau) & \scriptsize(semivokal) & \scriptsize(desis) & \scriptsize(pendek) & \scriptsize(panjang) \\
+\textbf{artikulasi} & \scriptsize prāṇa & \scriptsize prāṇa & \scriptsize prāṇa & \scriptsize prāṇa & & & & & \\
+\midrule
+\begin{tabular}[c]{@{}l@{}}\textbf{Kaṇṭhya}\\\scriptsize(tenggorokan)\end{tabular}
+  & \kawisel{𑼒}{ka}{11F12}
+  & \kawisel{𑼓}{kha}{11F13}
+  & \kawisel{𑼔}{ga}{11F14}
+  & \kawisel{𑼕}{gha}{11F15}
+  & \kawisel{𑼖}{ṅa}{11F16}
+  & 
+  & \kawisel{𑼲}{ha}{11F32}
+  & \kawisel{𑼄}{a}{11F04}
+  & \kawisel{𑼅}{ā}{11F05} \\[2pt]
+\begin{tabular}[c]{@{}l@{}}\textbf{Tālawya}\\\scriptsize(langit-langit)\end{tabular}
+  & \kawisel{𑼗}{ca}{11F17}
+  & \kawisel{𑼘}{cha}{11F18}
+  & \kawisel{𑼙}{ja}{11F19}
+  & \kawisel{𑼚}{jha}{11F1A}
+  & \kawisel{𑼛}{ña}{11F1B}
+  & \kawisel{𑼫}{ya}{11F2B}
+  & \kawisel{𑼯}{śa}{11F2F}
+  & \kawisel{𑼆}{i}{11F06}
+  & \kawisel{𑼇}{ī}{11F07} \\[2pt]
+\begin{tabular}[c]{@{}l@{}}\textbf{Mūrdhanya}\\\scriptsize(langit-langit atas)\end{tabular}
+  & \kawisel{𑼜}{ṭa}{11F1C}
+  & \kawisel{𑼝}{ṭha}{11F1D}
+  & \kawisel{𑼞}{ḍa}{11F1E}
+  & \kawisel{𑼟}{ḍha}{11F1F}
+  & \kawisel{𑼠}{ṇa}{11F20}
+  & \kawisel{𑼬}{ra}{11F2C}
+  & \kawisel{𑼰}{ṣa}{11F30}
+  & \kawisel{𑼊}{ṛ}{11F0A}
+  & \kawisel{𑼋}{ṝ}{11F0B} \\[2pt]
+\begin{tabular}[c]{@{}l@{}}\textbf{Dantya}\\\scriptsize(gigi)\end{tabular}
+  & \kawisel{𑼡}{ta}{11F21}
+  & \kawisel{𑼢}{tha}{11F22}
+  & \kawisel{𑼣}{da}{11F23}
+  & \kawisel{𑼤}{dha}{11F24}
+  & \kawisel{𑼥}{na}{11F25}
+  & \kawisel{𑼭}{la}{11F2D}
+  & \kawisel{𑼱}{sa}{11F31}
+  & \kawisel{𑼌}{ḷ}{11F0C}
+  & \kawisel{𑼍}{ḹ}{11F0D} \\[2pt]
+\begin{tabular}[c]{@{}l@{}}\textbf{Oṣṭhya}\\\scriptsize(bibir)\end{tabular}
+  & \kawisel{𑼦}{pa}{11F26}
+  & \kawisel{𑼧}{pha}{11F27}
+  & \kawisel{𑼨}{ba}{11F28}
+  & \kawisel{𑼩}{bha}{11F29}
+  & \kawisel{𑼪}{ma}{11F2A}
+  & \kawisel{𑼮}{wa}{11F2E}
+  & 
+  & \kawisel{𑼈}{u}{11F08}
+  & \kawisel{𑼉}{ū}{11F09} \\[2pt]
+\midrule
+\begin{tabular}[c]{@{}l@{}}\textbf{Kaṇṭha-tālawya}\\\scriptsize(tenggorokan dan langit-langit)\end{tabular} & & & & & & & & \kawisel{𑼎}{e}{11F0E} & \kawisel{𑼏}{ai}{11F0F} \\[2pt]
+\begin{tabular}[c]{@{}l@{}}\textbf{Kaṇṭha-oṣṭhya}\\\scriptsize(tenggorokan dan bibir)\end{tabular} & & & & & & & & \kawisel{𑼐}{o}{11F10} & \kawisel{𑼐𑼴}{au}{\begin{tabular}[t]{@{}c@{}}11F10\\[-2pt]11F34\end{tabular}} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item Pañcawalimukha mencakup kolom aghoṣa, ghoṣa, dan anunāsika. Alpaprāṇa berarti tidak
+  beraspirasi, mahāprāṇa berarti beraspirasi. Huruf \textit{ha} ditempatkan pada kolom ūṣma.
+  Huruf \textit{wa} ditransliterasikan sebagai \textit{v} pada edisi DHARMA.
+\item Vokal mandiri \textit{au} tidak memiliki titik kode sendiri dan dikodekan sebagai
+  \textit{o} diikuti tanda vokal \textit{ā} \cite{unicode2022v15}. Huruf \textit{jña}
+  (\kawi{𑼳}, U+11F33) dikodekan tersendiri sebagai penyederhanaan
+  gugus \textit{ja} dan \textit{ña}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[htbp]
+\caption{Sandhangan (tanda dependen) dan angka Kawi, dicontohkan pada konsonan
+\textit{ka} (angka di bawah transliterasi adalah titik kode tanda yang ditambahkan)}
+\label{tab:kawi-sandhangan}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{threeparttable}
+\begin{tabular}{l *{10}{>{\centering\arraybackslash}m{1.02cm}}}
+\toprule
+\begin{tabular}[c]{@{}l@{}}\textbf{Sandhangan}\\\textbf{swara}\\\scriptsize(tanda vokal)\end{tabular}
+  & \kawisel{𑼒}{ka\textsuperscript{a}}{11F12}
+  & \kawisel{𑼒𑼴}{kā}{11F34}
+  & \kawisel{𑼒𑼵}{kā\textsuperscript{b}}{11F35}
+  & \kawisel{𑼒𑼶}{ki}{11F36}
+  & \kawisel{𑼒𑼷}{kī}{11F37}
+  & \kawisel{𑼒𑼸}{ku}{11F38}
+  & \kawisel{𑼒𑼹}{kū}{11F39}
+  & \kawisel{𑼒𑼺}{kṛ}{11F3A}
+  & \kawisel{𑼒𑼾}{ke}{11F3E}
+  & \kawisel{𑼒𑼿}{kai}{11F3F} \\[2pt]
+
+  & \kawisel{𑼒𑼾𑼴}{ko}{\begin{tabular}[t]{@{}c@{}}11F3E\\[-2pt]11F34\end{tabular}}
+  & \kawisel{𑼒𑼿𑼴}{kau}{\begin{tabular}[t]{@{}c@{}}11F3F\\[-2pt]11F34\end{tabular}}
+  & \kawisel{𑼒𑽀}{kĕ}{11F40}
+  & 
+  & 
+  & 
+  & 
+  & 
+  & 
+  &  \\[2pt]
+\midrule
+\begin{tabular}[c]{@{}l@{}}\textbf{Sandhangan}\\\textbf{lain}\\\scriptsize(tanda bunyi\\\scriptsize dan gugus)\end{tabular}
+  & \kawisel{𑼒𑼁}{kaṁ}{11F01}
+  & \kawisel{𑼒𑼀}{kam̐}{11F00}
+  & \kawisel{𑼒𑼃}{kaḥ}{11F03}
+  & \kawisel{𑼂𑼒}{rka}{11F02}
+  & \kawisel{𑼒𑽁}{k·}{11F41}
+  & \kawisel{𑼒𑽂𑼰}{kṣa}{\begin{tabular}[t]{@{}c@{}}11F42\\[-2pt]11F30\end{tabular}}
+  & 
+  & 
+  & 
+  &  \\[2pt]
+\midrule
+\textbf{Angka}
+  & \kawisel{𑽐}{0}{11F50}
+  & \kawisel{𑽑}{1}{11F51}
+  & \kawisel{𑽒}{2}{11F52}
+  & \kawisel{𑽓}{3}{11F53}
+  & \kawisel{𑽔}{4}{11F54}
+  & \kawisel{𑽕}{5}{11F55}
+  & \kawisel{𑽖}{6}{11F56}
+  & \kawisel{𑽗}{7}{11F57}
+  & \kawisel{𑽘}{8}{11F58}
+  & \kawisel{𑽙}{9}{11F59} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item \textsuperscript{a}Kode \texttt{11F12} pada kolom pertama adalah konsonan \textit{ka}
+  tanpa tanda.
+\item \textsuperscript{b}Bentuk alternatif tanda \textit{ā} (U+11F35), dikodekan tersendiri
+  untuk menghindari kerancuan bentuk.
+\item Tanda vokal \textit{o} dan \textit{au} tidak memiliki titik kode sendiri dan dikodekan
+  sebagai tanda \textit{e} atau \textit{ai} yang diikuti tanda \textit{ā}. Repha
+  (\textit{rka}) dikodekan sebelum konsonan yang ditumpanginya, sedangkan gugus
+  (\textit{kṣa}) dibentuk dengan penghubung gugus (U+11F42) sebelum konsonan kedua
+  \cite{unicode2022v15}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[htbp]
+\caption{Contoh pengodean Unicode aksara Kawi (titik kode ditulis tanpa awalan U+;
+glif dirender dengan \textit{font} Noto Sans Kawi)}
+\label{tab:unicode-kawi}
+\small
+\begin{tabular}{c l l p{0.42\textwidth}}
+\hline
+\textbf{Glif} & \textbf{Translit.} & \textbf{Urutan titik kode} & \textbf{Keterangan}\\
+\hline
+\kawi{𑼒} & \textit{ka} & \texttt{11F12} & Konsonan dasar dengan vokal inheren \textit{a} \\
+\kawi{𑼒𑼶} & \textit{ki} & \texttt{11F12 11F36} & Tanda vokal \textit{i} di atas konsonan \\
+\kawi{𑼒𑼸} & \textit{ku} & \texttt{11F12 11F38} & Tanda vokal \textit{u} di bawah konsonan \\
+\kawi{𑼒𑼾} & \textit{ke} & \texttt{11F12 11F3E} & Tanda vokal \textit{e} ditulis di kiri, tetapi dikodekan sesudah konsonan \\
+\kawi{𑼒𑼁} & \textit{kaṁ} & \texttt{11F12 11F01} & \textit{Anusvara} (nasal akhir suku) \\
+\kawi{𑼒𑽁} & \textit{k·} & \texttt{11F12 11F41} & Tanda pemati (\textit{killer}) menghapus vokal inheren \\
+\kawi{𑼥𑽂𑼣} & \textit{nda} & \texttt{11F25 11F42 11F23} & Gugus konsonan, dengan \textit{da} ditumpuk di bawah \textit{na} melalui \textit{conjoiner} \\
+\kawi{𑼯𑽂𑼬𑼷} & \textit{śrī} & \texttt{11F2F 11F42 11F2C 11F37} & Satu gugus visual, empat titik kode, tiga huruf Latin \\
+\kawi{𑼤𑼂𑼪} & \textit{dharma} & \texttt{11F24 11F02 11F2A} & \textit{Repha} (\textit{r}) ditulis di atas \textit{ma}, tetapi dikodekan sebelumnya \\
+\hline
+\end{tabular}
+\end{table}
+
+Contoh pada Tabel \ref{tab:unicode-kawi} berdampak pada rancangan sistem dalam tiga
+hal. Pertama, jumlah titik kode, jumlah glif yang tampak, dan jumlah huruf
+alih aksara Latin dapat berbeda untuk satuan yang sama (misalnya \textit{śrī}). Kedua,
+urutan spasial pada citra tidak selalu sama dengan urutan pengodean (tanda vokal
+\textit{e} dan \textit{repha}). Model pengenalan tingkat baris harus mempelajari pemetaan ini,
+sedangkan pendekatan klasifikasi glif harus menyusun ulang urutannya secara eksplisit.
+Ketiga, karena gugus dibentuk dari komponen, keluaran berbasis titik kode dapat
+menyatakan kombinasi yang belum pernah muncul di data latih, berbeda dengan pendekatan yang
+menjadikan setiap kombinasi sebagai satu kelas.
+
+\subsection{Variasi Paleografis}
+Bentuk huruf Kawi berubah secara signifikan sepanjang kurang lebih 800 tahun
+penggunaannya dan bervariasi menurut wilayah, media, serta gaya penulis
+\cite{decasparis1975, perdana2020kawi}. Meski demikian, struktur dasarnya dinilai cukup
+koheren untuk direpresentasikan sebagai satu aksara \cite{perdana2020kawi}. Bagi sistem
+pengenalan visual, variasi ini menjadi sumber pergeseran distribusi (\textit{distribution
+shift}): model yang dilatih pada satu prasasti belum tentu berlaku pada prasasti lain.
+\textcite{santoso2020kawi} melaporkan gejala ini secara langsung. Model YOLOv3-tiny yang
+dilatih pada Prasasti Waruṅgahan (1305 M) gagal mendeteksi banyak karakter pada Prasasti
+Adan-Adan (1301 M) dan Munduan (806 M), dan penulisnya mengaitkan kegagalan itu dengan
+perbedaan gaya penulisan, meskipun Waruṅgahan dan Adan-Adan berasal dari era yang sama.
+Menurut penulis tersebut, gaya tulisan juga berbeda antarpenulis prasasti dalam satu
+era. Dugaan penyebab tersebut belum diuji secara terkontrol, karena kondisi lempeng dan
+citra pada kedua prasasti uji tambahan juga berbeda.
+
+\subsection{Media Prasasti dan Degradasi Citra}
+Prasasti Kawi ditulis pada batu, lempeng tembaga, dan media lain. Masing-masing
+menghasilkan tantangan visual yang berbeda: aksara pada batu berupa pahatan dengan
+kontras rendah yang bergantung pada arah cahaya, sedangkan lempeng tembaga sering
+tertutup patina \cite{santoso2020kawi}. Pembacaan epigrafis juga sering memakai
+\textit{estampage} (cetakan kertas) atau ortofoto hasil fotogrametri, bukan foto biasa. Contohnya, edisi batu Kesongo disusun dari \textit{estampage} EFEO,
+sedangkan edisi Disunuh dan Harinjing A disusun dari ortofoto fotogrametri
+\cite{griffiths2025earliest}. Edisi lama bahkan dapat bersumber dari cetakan gosok
+(\textit{rubbing}) saja, seperti edisi Brandes atas prasasti Mpu Mano
+\cite{griffiths2020mano}. Jenis rekaman tersebut (foto, \textit{estampage}, ortofoto, atau
+cetakan gosok) mengubah karakteristik visual masukan, sehingga perlu dicatat sebagai
+variabel dalam penyusunan dataset.
+
+Gambar \ref{fig:media-prasasti} memperlihatkan perbedaan kedua media tersebut. Pada
+prasasti batu (Gambar \ref{fig:prasasti-batu}), aksara terbentuk dari pahatan dangkal
+dengan warna yang sama dengan permukaan batu, sehingga keterbacaannya bergantung pada
+bayangan yang dihasilkan pencahayaan miring. Permukaan batu yang aus dan berbintik juga
+menghasilkan tekstur yang mirip goresan. Pada lempeng tembaga
+(Gambar \ref{fig:prasasti-tembaga}), aksara lebih tegas, tetapi permukaan logam yang
+melengkung, mengilap, dan tertutup patina menghasilkan pantulan cahaya dan perubahan warna
+yang tidak berkaitan dengan bentuk aksara.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.34\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{images/prasasti-batu-panataran.jpg}
+    \caption{Prasasti batu di kompleks Candi Panataran, Blitar (foto Isidore van
+    Kinsbergen, 1867; domain publik, koleksi KITLV)}
+    \label{fig:prasasti-batu}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.6\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{images/prasasti-tembaga-laguna.jpg}
+    \caption{Prasasti Lempeng Tembaga Laguna, sekitar 900 M, beraksara Kawi (foto
+    Chipmunkdavis, CC BY-SA 4.0)}
+    \label{fig:prasasti-tembaga}
+  \end{subfigure}
+  \caption{Contoh media prasasti beraksara Kawi (sumber: Wikimedia Commons)}
+  \label{fig:media-prasasti}
+\end{figure}
+
+\subsection{Korpus Digital Prasasti Kawi}
+\label{subsec:korpus}
+
+Sebuah prasasti yang telah disunting dapat dipandang sebagai tiga lapisan data yang saling
+berkaitan: (1) \textbf{tulisan Kawi} sebagaimana tampak pada artefak, yang tersedia dalam
+bentuk foto, \textit{estampage}, atau ortofoto; (2) \textbf{alih aksara} ke huruf Latin
+oleh penyunting; dan (3) \textbf{terjemahan} ke bahasa modern. Bagi penelitian ini,
+pasangan lapisan (1) dan (2) menjadi data latih dan uji pengenalan visual, lapisan (2)
+menjadi korpus untuk model bahasa pada tahap koreksi kontekstual, dan lapisan (3)
+membantu menafsirkan kesalahan. Ketiga lapisan ini jarang tersedia lengkap di satu
+tempat. Tabel \ref{tab:korpus} merangkum sumber yang dapat diakses secara daring beserta
+lapisan yang disediakan masing-masing.
+
+\begin{table}[htbp]
+\caption{Sumber korpus prasasti Kawi yang tersedia daring
+($\checkmark$: tersedia; --: tidak tersedia)}
+\label{tab:korpus}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.34\textwidth} c c c >{\raggedright\arraybackslash}p{0.11\textwidth}}
+\hline
+\textbf{Sumber} & \textbf{Isi} & \textbf{Citra} & \textbf{Alih aks.} & \textbf{Terj.} & \textbf{Akses}\\
+\hline
+Korpus Nusantara proyek DHARMA \cite{dharma2026nusantara} &
+  310 berkas edisi TEI/EpiDoc. Sekitar 210 berkas memuat teks edisi (166 berbahasa Jawa
+  Kuno; sisanya Sanskerta, Melayu Kuno, dan Sunda Kuno), sekitar 180 memuat terjemahan
+  Inggris, dilengkapi aparatus dan komentar\textsuperscript{a} &
+  -- & $\checkmark$ & $\checkmark$ & GitHub, CC BY 4.0 \\
+% TODO: README repo DHARMA menyatakan CC BY 4.0, tetapi header tiap berkas XML menulis
+% CC BY-SA 4.0. Konfirmasi ke proyek sebelum menulis lisensi final.
+Edisi prasasti Mpu Mano, 888 Śaka \cite{griffiths2020mano} &
+  Foto kedua sisi lempeng 1, edisi dengan aparatus terhadap bacaan Brandes, dan
+  terjemahan Inggris & $\checkmark$ & $\checkmark$ & $\checkmark$ & Akses terbuka \\
+Edisi Kesongo, Disunuh, dan Harinjing A \cite{griffiths2025earliest} &
+  \textit{Estampage} atau ortofoto fotogrametri, edisi, dan terjemahan Inggris &
+  $\checkmark$ & $\checkmark$ & $\checkmark$ & Akses terbuka \\
+Kajian Prasasti Babahan \cite{prihatmoko2016babahan} &
+  Foto lempeng, alih aksara diplomatik, dan alih bahasa ke bahasa Indonesia &
+  $\checkmark$ & $\checkmark$ & $\checkmark$ & Akses terbuka \\
+Arsip foto (Wikimedia Commons, koleksi KITLV) &
+  Foto artefak, sebagian dari abad ke-19 (misalnya Gambar \ref{fig:prasasti-batu}) &
+  $\checkmark$ & -- & -- & Domain publik atau CC \\
+\textit{Old Javanese-English Dictionary} \cite{zoetmulder1982} &
+  Leksikon Jawa Kuno; bukan korpus prasasti, tetapi dapat menjadi sumber leksikon &
+  -- & -- & -- & Daring (SEAlang) \\
+\hline
+\end{tabular}
+\begin{flushleft}\footnotesize
+\textsuperscript{a}Jumlah dihitung penulis dari repositori per 30 Oktober 2026; berkas
+yang hanya berisi metadata tidak dihitung sebagai memuat teks edisi.
+\end{flushleft}
+\end{table}
+
+Tabel \ref{tab:korpus} memperlihatkan ketimpangan antarlapisan. Korpus DHARMA menyediakan
+alih aksara dan terjemahan dalam jumlah paling besar dan dalam format yang dapat dibaca
+mesin, tetapi tidak menyertakan citra. Sebaliknya, arsip foto menyediakan citra tanpa
+teks. Pasangan citra dan alih aksara yang dibutuhkan untuk melatih pengenalan visual
+hanya tersedia pada artikel edisi, dan jumlahnya sedikit. Dengan demikian, penyusunan
+dataset dalam penelitian ini perlu memasangkan foto dari satu sumber dengan alih aksara
+dari sumber lain. Proses ini memerlukan penjajaran per baris, yang dimungkinkan karena
+edisi DHARMA menandai awal setiap baris pada artefak (\texttt{<lb n="1r1"/>},
+\texttt{<lb n="1r2"/>}, dan seterusnya).
+
+Tabel \ref{tab:tiga-lapisan} memberikan contoh ketiga lapisan untuk baris pertama
+prasasti Mpu Mano. Lapisan Kawi pada tabel ini dirender dengan \textit{font} Unicode, bukan
+diambil dari citra prasasti. Perbedaan antara bentuk \textit{font} ini dan bentuk aksara pada
+lempengnya merupakan contoh kesenjangan render yang dibahas pada
+Subbab \ref{sec:terbatas}.
+% TODO: cek pada griffiths2020mano apakah lempeng Mpu Mano merupakan salinan (tinulad)
+% yang lebih muda daripada tahun 888 Śaka (rekap §4.1), lalu catat masa pembuatannya.
+
+\begin{table}[htbp]
+\caption{Contoh tiga lapisan data untuk penggalan baris 1r1 prasasti Mpu Mano}
+\label{tab:tiga-lapisan}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.2\textwidth} >{\raggedright\arraybackslash}p{0.72\textwidth}}
+\hline
+\textbf{Lapisan} & \textbf{Isi}\\
+\hline
+Tulisan Kawi\textsuperscript{a} & {\large\kawi{𑼱𑽂𑼮𑼱𑽂𑼡𑼶 𑼯𑼒𑼮𑼂𑼰𑼴𑼡𑼷𑼡 𑽘𑽘𑽘}} \\[6pt]
+Titik kode Unicode & \texttt{11F31 11F42 11F2E 11F31 11F42 11F21 11F36 \textbar{} 11F2F 11F12
+  11F2E 11F02 11F30 11F34 11F21 11F37 11F21 \textbar{} 11F58 11F58 11F58} \\
+Alih aksara \cite{griffiths2020mano} & \textit{svasti śakavarṣātīta, 888,} \\
+Terjemahan Inggris \cite{griffiths2020mano} & \textit{Hail! Elapsed Śaka year 888,} \\
+Terjemahan Indonesia\textsuperscript{b} & Selamat! Tahun Śaka yang telah lewat 888, \\
+\hline
+\end{tabular}
+\begin{flushleft}\footnotesize
+\textsuperscript{a}Disusun ulang oleh penulis dari alih aksara menggunakan \textit{font} Noto Sans
+Kawi; tanda baca koma pada edisi tidak dikodekan.
+\textsuperscript{b}Terjemahan bebas oleh penulis dari terjemahan Inggris.
+\end{flushleft}
+\end{table}
+
+Beberapa konvensi alih aksara DHARMA perlu dipetakan kembali ke Unicode
+\cite{griffiths2020mano, balogh2020dharma}. Huruf \textit{v} dipakai untuk aksara
+\textit{wa} (\textit{svasti}, \textit{varṣa}). Tanda titik tengah
+(\textit{·}, misalnya \textit{lor·}) menandai konsonan mati yang dalam Unicode dikodekan
+dengan tanda pemati (U+11F41). Huruf kapital vokal (misalnya \textit{Ikaṁ}) menandai
+aksara vokal mandiri (U+11F04--U+11F10), bukan tanda vokal yang melekat pada konsonan.
+Karena konvensi ini konsisten, alih aksara DHARMA pada umumnya dapat dikonversi menjadi urutan titik kode Unicode
+dengan seperangkat aturan, sehingga keluaran sistem dapat dibandingkan langsung dengan edisi.
+
+%==========================================================
+\section{Edisi Epigrafis dan Ketidakpastian Pembacaan}
+\label{sec:edisi}
+
+\textit{Ground truth} dalam penelitian ini diambil dari edisi epigrafis yang disusun para ahli.
+Karena itu, subbab ini menjelaskan terlebih dahulu
+istilah dalam penyuntingan prasasti, kemudian menunjukkan mengapa ketidakpastian
+pembacaan harus diperhitungkan dalam evaluasi.
+
+\subsection{Istilah dalam Penyuntingan Prasasti}
+\label{subsec:istilah-edisi}
+
+\textit{Epigrafi} adalah bidang ilmu yang mengkaji tulisan pada bahan keras seperti batu
+dan logam, meliputi pembacaan, penanggalan, dan penafsirannya. Ahlinya disebut
+\textit{epigraf}. Hasil kerja seorang epigraf atas suatu prasasti disajikan dalam bentuk
+\textit{edisi}, yaitu teks prasasti yang telah dibaca dan disunting sehingga dapat
+digunakan peneliti lain. Beberapa istilah yang dipakai dalam penelitian ini dijelaskan
+sebagai berikut.
+\begin{enumerate}[a.]
+  \item \textbf{Alih aksara} (transliterasi) adalah penggantian aksara asli dengan aksara Latin
+        secara huruf demi huruf menurut sistem konversi tertentu, sehingga setiap tanda
+        Latin dapat dikembalikan ke tanda aksara asalnya. Contohnya adalah penulisan
+        \textit{ś}, \textit{ṣ}, dan \textit{ṁ} untuk membedakan huruf yang dalam ejaan modern
+        ditulis sama. Alih aksara berbeda dari \textit{alih bahasa} (terjemahan), yang
+        mengubah isi teks ke bahasa lain \cite{prihatmoko2016babahan}.
+  \item \textbf{Edisi epigrafis} adalah istilah umum untuk penyajian ilmiah teks suatu
+        prasasti yang disusun oleh epigraf berdasarkan pemeriksaan artefak, \textit{estampage}, atau
+        foto. Edisi ini biasanya terdiri atas alih aksara, catatan penyunting
+        (\textit{aparatus}), terjemahan, dan komentar. Edisi epigrafis dapat disajikan
+        sebagai edisi diplomatik, edisi standar, atau keduanya.
+  \item \textbf{Edisi diplomatik} adalah penyuntingan teks tanpa mengadakan perubahan apa
+        pun terhadap apa yang tertulis \cite{prihatmoko2016babahan}. Kesalahan tulis oleh penulis
+        prasasti, ejaan yang tidak baku, dan bentuk-bentuk tidak lazim dipertahankan.
+        Campur tangan penyunting hanya berupa penanda, misalnya untuk bagian yang rusak,
+        hilang, atau terbaca tidak pasti \cite{balogh2020dharma}. Dalam praktiknya,
+        pembetulan tetap dapat dicantumkan, tetapi tanpa menghapus bentuk aslinya.
+        \textcite{prihatmoko2016babahan}, misalnya, menuliskan \textit{paŋḷyyĕ (seharusnya
+        paŋḷyĕ)} di dalam teks.
+  \item \textbf{Edisi standar} adalah penyuntingan dengan membetulkan kesalahan kecil dan
+        ketidakkonsistenan, serta menyesuaikan ejaan dengan ketentuan yang berlaku
+        \cite{prihatmoko2016babahan}. Edisi ini lebih mudah dibaca dan ditafsirkan,
+        tetapi tidak lagi mencerminkan secara persis apa yang tertulis.
+  \item \textbf{Aparatus} adalah catatan penyunting yang mendokumentasikan bacaan alternatif,
+        bacaan penyunting terdahulu, dan usulan pembetulan (\textit{emendasi}). Misalnya,
+        edisi prasasti Mpu Mano mempertahankan bacaan \textit{linbas} di dalam teks, lalu
+        mencatat di aparatus bahwa Brandes membacanya \textit{linbus} dan bahwa bentuk yang
+        seharusnya adalah \textit{tinbus} \cite{griffiths2020mano}.
+  \item \textbf{Lakuna} adalah bagian teks yang hilang karena kerusakan fisik, misalnya batu
+        yang pecah atau permukaan yang aus. Lakuna dapat dibiarkan kosong atau diisi
+        penyunting berdasarkan konteks (restorasi).
+\end{enumerate}
+
+Perbedaan antara edisi diplomatik dan edisi standar penting bagi penelitian ini. Sistem
+pengenalan visual hanya dapat mengetahui apa yang tampak pada citra, sehingga yang
+sesuai sebagai \textit{ground truth} bagi tahap pengenalan adalah lapisan diplomatik. Koreksi
+kontekstual dalam penelitian ini (Subbab \ref{sec:koreksi}) memperbaiki salah baca
+model, bukan salah tulis penulis prasasti, sehingga keluarannya juga dinilai terhadap
+lapisan diplomatik. Pembetulan dan restorasi pada edisi standar merupakan hasil
+penalaran kontekstual penyunting. Dalam penelitian ini, pembetulan semacam itu hanya
+dapat muncul sebagai saran emendasi yang tidak menimpa bacaan dan tidak dihitung dalam
+metrik.
+
+Untuk menandai campur tangannya, penyunting memakai tanda-tanda yang mengikuti konvensi
+tertentu. Pada edisi
+cetak, tanda ini berupa tanda kurung dan simbol, sedangkan pada edisi digital tanda-tanda
+tersebut dikodekan sebagai elemen XML. Panduan DHARMA mengatur pengodean XML berbasis
+TEI/EpiDoc untuk edisi diplomatik prasasti Asia Selatan dan Tenggara, termasuk penanda
+untuk karakter yang dipulihkan penyunting, lakuna, dan pembacaan yang tidak pasti
+\cite{balogh2020dharma}. Tabel \ref{tab:tanda-edisi} merangkum tanda yang ditemui pada
+edisi-edisi yang dikaji, beserta usulan perlakuannya dalam penelitian ini.
+
+\begin{table}[htbp]
+\caption{Tanda penyuntingan pada edisi berkonvensi DHARMA dan usulan perlakuannya
+sebagai \textit{ground truth}}
+\label{tab:tanda-edisi}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.13\textwidth} >{\raggedright\arraybackslash}p{0.19\textwidth} >{\raggedright\arraybackslash}p{0.26\textwidth} >{\raggedright\arraybackslash}p{0.3\textwidth}}
+\hline
+\textbf{Tanda cetak} & \textbf{Elemen XML} & \textbf{Arti dan contoh} & \textbf{Usulan perlakuan}\\
+\hline
+\texttt{[abc]} & \texttt{<supplied reason= "lost">} & Aksara hilang secara fisik
+  dan dipulihkan penyunting, misalnya \textit{maṁṅuhu[r]i} & Tidak tampak pada citra; dikeluarkan dari
+  evaluasi pengenalan \\
+\texttt{[1×]}, \texttt{[**]} & \texttt{<gap reason= "lost">} & Aksara hilang dan tidak dipulihkan;
+  jumlahnya diperkirakan & Dikeluarkan dari perhitungan metrik \\
+\texttt{(abc)} & \texttt{<unclear>} & Bacaan tidak pasti, misalnya \textit{śr(ī)} & Dipertahankan
+  sebagai label, tetapi ditandai tidak pasti \\
+\texttt{*} & \texttt{<gap reason= "illegible">} & Aksara tampak, tetapi tidak terbaca,
+  misalnya \textit{mahāla*} & Dikeluarkan dari perhitungan metrik; karena goresannya tetap tampak,
+  baris tersebut dibuang dari data latih atau bagian citranya ditutupi
+  (\textit{masking}) \\
+$\langle$\texttt{abc}$\rangle$ & \texttt{<supplied reason= "omitted">} & Aksara yang
+  terlewat oleh penulis prasasti, ditambahkan penyunting & Tidak ada pada citra;
+  dikeluarkan dari \textit{ground truth} dan hanya dicatat sebagai emendasi \\
+di aparatus & \texttt{<choice><sic>} \texttt{<corr>} & Kesalahan tulis dan pembetulannya,
+  misalnya \textit{linbas} $\rightarrow$ \textit{tinbus} & \textit{Ground truth} pengenalan dan koreksi
+  memakai \texttt{<sic>}; \texttt{<corr>} hanya dicatat sebagai saran emendasi \\
+di aparatus & \texttt{<choice><orig>} \texttt{<reg>} & Ejaan asli dan normalisasinya,
+  misalnya \textit{karaṇa} $\rightarrow$ \textit{kāraṇa} & \textit{Ground truth} pengenalan memakai
+  \texttt{<orig>} \\
+\hline
+\end{tabular}
+\begin{flushleft}\footnotesize
+Contoh diambil dari \textcite{griffiths2025earliest}, \textcite{griffiths2020mano}, dan
+berkas XML prasasti Mpu Mano pada korpus DHARMA \cite{dharma2026nusantara}. Pada edisi
+cetak, nomor baris ditulis sebagai $\langle$\texttt{3}$\rangle$ \cite{griffiths2025earliest}
+atau \texttt{(3)} \cite{griffiths2020mano}, sehingga notasi kurung perlu dibaca menurut
+konvensi masing-masing edisi.
+\end{flushleft}
+\end{table}
+
+Berdasarkan Tabel \ref{tab:tanda-edisi}, satu berkas edisi DHARMA memuat dua teks
+sekaligus: teks yang tertulis (\texttt{<sic>}, \texttt{<orig>}) dan teks yang
+dikehendaki penyunting (\texttt{<corr>}, \texttt{<reg>}, \texttt{<supplied>}). Dengan
+memilih elemen yang sesuai, \textit{ground truth} lapisan diplomatik dapat diekstraksi secara
+otomatis, sedangkan teks yang dikehendaki penyunting disimpan terpisah sebagai anotasi
+emendasi.
+% TODO: periksa apakah korpus memakai <del>, <add>, <subst>, <surplus>, atau <g>, lalu
+% tetapkan perlakuannya. Tetapkan juga lapisan teks yang dipakai untuk model bahasa.
+
+\subsection{Ketidakpastian Pembacaan}
+\label{subsec:ketidakpastian-pembacaan}
+
+Bacaan yang tidak pasti lazim dijumpai dalam edisi prasasti. Penulis menghitung elemen
+penanda pada bagian edisi dari 310 berkas di korpus Nusantara proyek DHARMA
+\cite{dharma2026nusantara} per 30 Oktober 2026. Hasilnya adalah 3.147 elemen bacaan
+tidak pasti (\texttt{<unclear>}), 1.234 elemen bagian hilang yang dipulihkan penyunting
+(\texttt{<supplied reason="lost">}), 738 elemen lakuna yang tidak dipulihkan dan 246
+elemen bagian tak terbaca (\texttt{<gap>}), 569 elemen bagian terlewat yang ditambahkan
+penyunting, serta 564 elemen kesalahan tulis yang dibetulkan (\texttt{<sic>}). Angka
+tersebut menghitung elemen, bukan aksara, karena satu elemen dapat mencakup beberapa
+aksara. Hitungan ini juga belum disaring menurut aksara, sehingga mencakup prasasti yang
+tidak beraksara Kawi.
+% TODO: hitung ulang per aksara dan saring ke prasasti beraksara Kawi.
+Beberapa contoh dari literatur yang dikaji adalah sebagai berikut.
+\begin{enumerate}[a.]
+  \item \textcite{prihatmoko2016babahan} mengoreksi beberapa pembacaan \textcite{goris1954}
+        pada Prasasti Babahan, misalnya \textit{tirthāña} yang sebelumnya dibaca
+        \textit{tibaña}, sehingga pembacaan yang dianggap \textit{ground truth} pun dapat berubah.
+  \item \textcite{griffiths2025earliest} membaca angka tahun Harinjing A sebagai 706 Śaka,
+        sejalan dengan Damais, tetapi menolak koreksi Damais menjadi 726 dan mengajukan
+        hipotesis kesalahan penyalinan pada unsur \textit{pawukon}. Contoh ini memperlihatkan
+        bahwa penyunting memisahkan secara eksplisit apa yang terbaca pada artefak dari
+        tafsirannya sendiri.
+  \item Pada prasasti Disunuh, satu aksara pada kata \textit{mahāla*} ditandai tidak
+        terbaca. Para penyunting mencatat sejumlah kandidat (\textit{mahālaśā},
+        \textit{mahālas·}, \textit{mahālap·}, dan lainnya) tanpa memilih salah satunya,
+        karena tidak ada yang menghasilkan kata yang masuk akal. Edisi yang sama juga
+        merevisi tiga bacaan dari terbitan mereka sendiri sebelumnya
+        \cite{griffiths2025earliest}.
+  \item Pada prasasti Mpu Mano, edisi baru yang disusun dari foto lempeng mengoreksi
+        bacaan Brandes di belasan tempat. Brandes sebelumnya hanya bekerja dari cetakan
+        gosok. Salah satu koreksi, \textit{kr̥ṣṇapakṣa} yang sebelumnya dibaca
+        \textit{śuklapakṣa}, mengubah hasil konversi tanggal prasasti
+        \cite{griffiths2020mano}.
+\end{enumerate}
+
+Bagi penelitian ini, keluaran sistem yang berbeda dari edisi tidak selalu berarti
+kesalahan pengenalan, dan sistem koreksi yang memaksa satu jawaban dapat
+menghapus ketidakpastian yang sah. Penelitian Ithaca
+menunjukkan bahwa model dapat membantu kerja ahli. Pada tugas restorasi teks prasasti Yunani,
+akurasi sejarawan meningkat dari 25\% menjadi 72\% ketika dibantu model yang menyajikan
+beberapa hipotesis berperingkat, lebih tinggi daripada akurasi model sendiri (62\%)
+\cite{assael2022ithaca}. Perbandingan tersebut adalah antara bekerja dengan dan tanpa
+model, sehingga tidak menunjukkan bahwa penyajian berperingkat lebih baik daripada
+penyajian satu jawaban.
+
+%==========================================================
+\section{Pengenalan Teks dari Citra}
+\label{sec:pengenalan}
+
+Subbab sebelumnya menjelaskan apa yang harus dibaca: aksara Kawi dengan struktur
+\textit{abugida}, variasi paleografis, dan media yang terdegradasi, serta \textit{ground truth} yang
+mengandung ketidakpastian. Subbab ini membahas cara mesin membacanya. Sistem pengenalan
+teks dari citra (\textit{optical character recognition}, OCR) secara umum terdiri atas
+tiga tahap berurutan. Pertama, prapemrosesan diterapkan pada citra masukan untuk menonjolkan
+bentuk aksara dan menekan variasi yang tidak relevan, seperti pencahayaan dan tekstur
+permukaan. Kedua, model pengenalan memetakan citra menjadi label. Unit label ini dapat
+berupa satu glif, satu kotak deteksi, atau satu baris teks utuh, dan pilihan unit
+menentukan apakah segmentasi karakter diperlukan. Ketiga, keluaran model diubah
+menjadi urutan teks, yang pada penelitian ini berupa urutan titik kode Unicode
+(Subbab \ref{sec:kawi}).
+
+Ketiga tahap ini dibahas berturut-turut. Subbab \ref{subsec:prapemrosesan} membahas
+teknik prapemrosesan untuk citra dokumen historis. Subbab \ref{subsec:tingkat-pengenalan}
+membandingkan tingkat pengenalan, dari klasifikasi glif terisolasi hingga model
+Transformer \textit{end-to-end}, beserta kelebihan dan kekurangan masing-masing bagi aksara
+\textit{abugida}. Subbab \ref{subsec:ctc} merumuskan CTC, yaitu fungsi objektif yang memungkinkan
+pengenalan tingkat baris tanpa informasi posisi setiap karakter pada citra. CTC juga
+menghasilkan beberapa kandidat transkripsi yang dibutuhkan tahap koreksi kontekstual.
+
+\subsection{Prapemrosesan Citra}
+\label{subsec:prapemrosesan}
+Prapemrosesan bertujuan mengurangi variasi yang tidak relevan dengan bentuk aksara.
+Langkah yang umum dipakai pada citra dokumen historis adalah konversi ke skala abu-abu,
+penapisan derau (misalnya dengan tapis Gaussian), peningkatan kontras lokal dengan CLAHE
+\cite{zuiderveld1994clahe}, dan binarisasi adaptif seperti metode Sauvola
+\cite{sauvola2000}. \textcite{permanasari2026osmd} melaporkan bahwa menghilangkan CLAHE
+menurunkan akurasi CNN dari 0{,}842 menjadi 0{,}801 pada naskah Sunda Kuno berbahan
+kertas yang tintanya memudar. Namun, binarisasi berisiko menghapus goresan tipis pada
+citra yang sangat terdegradasi, sehingga pengaruhnya perlu dibandingkan dengan masukan
+skala abu-abu tanpa binarisasi. Agar hasil pada prasasti baru tetap sahih, prapemrosesan
+diperlakukan sebagai bagian tetap dari alur model. Parameternya dipilih dari data
+validasi, goresan pada citra uji tidak diperbaiki secara manual, dan hasil dengan serta
+tanpa prapemrosesan dibandingkan.
+
+\subsection{Tingkat Pengenalan}
+\label{subsec:tingkat-pengenalan}
+Penelitian pengenalan aksara dapat dibedakan menurut unit keluarannya.
+\begin{enumerate}
+  \item \textbf{Klasifikasi karakter terisolasi.} Citra satu glif dipetakan ke satu kelas.
+        Pendekatan ini dipakai oleh \textcite{saleh2019kawi} (CNN pada Kawi tulisan
+        tangan modern), \textcite{permanasari2026osmd} (HOG+SVM dan CNN), dan
+        \textcite{hadi2025digital} (MobileNetV2 \cite{sandler2018mobilenetv2}).
+        Kelemahannya adalah ketergantungan pada segmentasi yang benar. Untuk mengatasinya,
+        \textcite{hadi2025digital} memakai segmentasi berbasis poligon, karena kotak
+        pembatas tidak dapat mengikuti kontur glif yang tidak beraturan.
+  \item \textbf{Deteksi objek.} Lokasi dan kelas setiap karakter diprediksi sekaligus
+        dari citra utuh, misalnya dengan YOLO \cite{redmon2016yolo}.
+        \textcite{santoso2020kawi} memakai YOLOv3-tiny dengan 657 kelas karakter Kawi pada
+        lempeng tembaga. Kelas tersebut mencakup konsonan, vokal, angka, simbol, tanda
+        baca, dan kombinasinya.
+  \item \textbf{Pengenalan tingkat baris.} Citra satu baris dipetakan langsung ke urutan
+        karakter tanpa segmentasi per karakter. CRNN \cite{shi2017crnn} menggabungkan
+        ekstraktor fitur konvolusional dengan BiLSTM dan dilatih dengan
+        \textit{Connectionist Temporal Classification} (CTC) \cite{graves2006ctc}.
+  \item \textbf{Model Transformer \textit{end-to-end}.} TrOCR \cite{li2023trocr} memakai \textit{encoder}
+        visual Transformer dan \textit{decoder} teks yang telah dilatih sebelumnya.
+\end{enumerate}
+
+Pada prasasti, pengenalan tingkat baris menghadapi dua masalah tambahan yang tidak
+muncul pada dokumen modern. Pertama, urutan baris pada artefak tidak selalu sama dengan
+urutan baca. Teks prasasti Disunuh dimulai dari baris ketiga hingga baris ke-12, lalu
+dilanjutkan pada dua baris teratas yang ditambahkan karena ruang di bawah tidak cukup
+\cite{griffiths2025earliest}. Kedua, satu suku kata dapat terpotong oleh pergantian baris.
+Pada prasasti Mpu Mano, tanda vokal \textit{taling} yang mengawali suatu suku kata ditulis
+di akhir satu baris dan diulang di awal baris berikutnya
+\cite{griffiths2020mano}. Akibatnya, satu tanda tampak dua kali pada citra, tetapi hanya
+muncul sekali dalam alih aksara. Kedua gejala ini perlu ditangani pada tahap penjajaran
+citra baris dengan alih aksara.
+
+\subsection{\textit{Connectionist Temporal Classification}}
+\label{subsec:ctc}
+CTC memungkinkan model dilatih hanya dengan teks per baris, tanpa informasi posisi setiap
+karakter pada citra. Model menghasilkan distribusi simbol pada setiap langkah waktu, yaitu
+setiap irisan vertikal citra baris $\mathbf{x}$. Untuk urutan simbol per langkah waktu
+$\pi = (\pi_1,\dots,\pi_T)$ dan fungsi $\mathcal{B}$ yang menghapus simbol kosong
+(\textit{blank}) serta pengulangan, peluang suatu transkripsi $\mathbf{y}$ adalah
+\begin{equation}
+  P(\mathbf{y}\mid \mathbf{x}) = \sum_{\pi \in \mathcal{B}^{-1}(\mathbf{y})}
+  \prod_{t=1}^{T} p_t(\pi_t \mid \mathbf{x}),
+  \label{eq:ctc}
+\end{equation}
+dan pelatihan meminimalkan $-\log P(\mathbf{y}\mid\mathbf{x})$ \cite{graves2006ctc}.
+Karena keluaran CTC berupa distribusi per langkah waktu, model ini dapat menghasilkan
+beberapa kandidat transkripsi berperingkat melalui \textit{beam search}. Sifat ini
+diperlukan sebagai masukan bagi koreksi kontekstual (Subbab \ref{sec:koreksi}).
+Gambar \ref{fig:crnn} memperlihatkan alur pengenal baris CRNN yang dilatih dengan CTC,
+sedangkan Gambar \ref{fig:ctc-b} memberi contoh kerja fungsi $\mathcal{B}$.
+
+\input{diagrams/crnn-ctc}
+
+CTC mengasumsikan penjajaran monoton, yaitu urutan simbol keluaran mengikuti urutan
+langkah waktu dari kiri ke kanan. CTC juga mensyaratkan jumlah langkah waktu $T$ paling
+sedikit sama dengan panjang $\mathbf{y}$ ditambah jumlah pasangan simbol berurutan yang
+identik \cite{graves2006ctc}. Kedua asumsi ini tidak selalu cocok dengan Kawi. Tanda
+vokal \textit{e} (\textit{taling}) tampak di kiri konsonan, tetapi dikodekan sesudahnya,
+sedangkan \textit{repha} berada di atas konsonan, tetapi dikodekan sebelumnya
+(Tabel \ref{tab:unicode-kawi}). Gugus tumpuk juga menempatkan beberapa titik kode pada
+rentang horizontal yang sempit. \textit{Encoder} dua arah seperti BiLSTM dapat memakai konteks di
+sekitar suatu posisi sehingga pergeseran lokal semacam ini mungkin masih dapat
+dipelajari, tetapi hal ini perlu diuji. Karena itu, galat perlu dianalisis per jenis
+gugus, yaitu \textit{taling}, \textit{repha}, dan aksara tumpuk. Pelatihan dengan label berurutan
+logis juga dapat dibandingkan dengan pelatihan dengan label berurutan visual yang
+kemudian dikonversi ke urutan logis dengan aturan yang tetap.
+
+%==========================================================
+\section{Pembelajaran dengan Data Berlabel Terbatas}
+\label{sec:terbatas}
+
+\subsection{Augmentasi Data}
+\label{subsec:augmentasi}
+Augmentasi memperbanyak variasi data latih dengan transformasi yang mempertahankan label.
+Untuk aksara, tidak semua transformasi valid. \textcite{santoso2024augmentasi} tidak
+memakai \textit{flipping} karena membalik glif dapat mengubah identitasnya, dan tidak
+memakai transformasi warna karena warna bukan ciri pembeda aksara. Teknik yang dipakai
+adalah translasi (100 piksel), rotasi kecil ($3^\circ$), \textit{zoom}, \textit{Gaussian blur}, dan
+kombinasinya. Augmentasi semacam ini menambah variasi geometris dan fotometris, tetapi
+menurut analisis penulis tidak menghadirkan gaya penulisan baru. Pada penelitian
+tersebut, 4.975 label hasil augmentasi berasal dari 285 label
+pada tiga citra satu lempeng, sehingga semuanya tetap mewakili gaya penulisan yang sama.
+
+\subsection{Data Sintetis}
+Data sintetis dibuat dengan merender teks menggunakan \textit{font}, lalu menambahkan degradasi.
+Pendekatan ini terbukti efektif untuk pengenalan teks pada citra alami
+\cite{jaderberg2014synthetic, gupta2016synthtext}. Untuk aksara Nusantara,
+\textcite{prasetiadi2023nusantara} memakai render \textit{font} Google Noto sebagai
+salah satu dari tiga sumber citra karakter, bersama tulisan tangan dan sumber daring,
+untuk sepuluh aksara termasuk Kawi. Penulisnya mencatat bahwa model terutama dilatih
+dengan karakter buatan komputer, dan menyarankan pelatihan pada tulisan tangan untuk
+meningkatkan generalisasi. Untuk aksara kuno di luar Nusantara, InscriptionOCR
+merender aksara Brahmi Asoka dengan \textit{font} NotoSansBrahmi, lalu menyimulasikan tekstur batu,
+lubang dan retakan akibat erosi, efek pahatan (\textit{beveling}), rotasi hingga
+$\pm 20^\circ$, dan derau. Hasilnya adalah 253.800 citra dalam 564 kelas
+\cite{khalane2026inscriptionocr}. Penelitian tersebut melaporkan akurasi uji 100\% untuk
+ResNet-50, tetapi pengujiannya dilakukan pada data sintetis yang dibuat dengan proses
+yang sama, sehingga kemampuan generalisasi ke citra prasasti nyata belum terukur.
+
+\subsection{\textit{Transfer Learning}}
+Model yang dilatih awal pada data berskala besar dapat disetel ulang untuk domain yang
+datanya sedikit.
+\textcite{hadi2025digital} menyetel ulang MobileNetV2 pada 2.500 dari total 3.527 glif
+aksara Sunda Kuno yang dianotasi, dan memperoleh akurasi Top-1 88{,}5\% serta Top-3
+94{,}2\%.
+% TODO: tambahkan literatur pengenalan baris berdata sedikit pada aksara historis
+% (transfer learning dan model pembanding), lalu nyatakan keputusan pemakaiannya.
+
+\subsection{Kesenjangan Domain Sintetis-ke-Nyata}
+Model yang dilatih pada data sintetis cenderung menurun kinerjanya pada data nyata karena
+perbedaan distribusi visual. \textcite{kang2020synthreal} menunjukkan bahwa pengenal kata
+tulisan tangan yang dilatih sepenuhnya dengan \textit{font} sintetis dapat diadaptasi ke penulis
+nyata tanpa label melalui adaptasi domain. Kerangka adaptasi domain berbasis adversarial
+\cite{ganin2016dann} melatih ekstraktor fitur agar fitur yang dihasilkannya tidak dapat
+dibedakan antara domain sumber dan domain target. Dalam konteks Kawi, terdapat dua kesenjangan sekaligus: kesenjangan
+render (\textit{font} versus pahatan) dan kesenjangan paleografis (gaya \textit{font} versus gaya prasasti
+pada periode tertentu). Untuk memisahkan keduanya, model yang dilatih dengan Noto Sans
+Kawi dapat dibandingkan dengan model yang dilatih dengan \textit{font} yang disusun dari
+bentuk aksara prasasti, pada data uji nyata yang sama.
+
+%==========================================================
+\section{Koreksi Kontekstual Hasil OCR}
+\label{sec:koreksi}
+
+\subsection{Formulasi Kanal Berderau}
+Koreksi pasca-OCR mengubah keluaran OCR yang berderau menjadi teks yang benar
+\cite{nguyen2021survey}. Dalam formulasi kanal berderau \cite{brill2000noisy}, untuk
+keluaran OCR $\mathbf{o}$, dicari teks $\hat{\mathbf{w}}$ yang memaksimalkan
+\begin{equation}
+  \hat{\mathbf{w}} = \arg\max_{\mathbf{w}} P(\mathbf{o}\mid\mathbf{w})\,P(\mathbf{w}),
+  \label{eq:noisy}
+\end{equation}
+dengan $P(\mathbf{o}\mid\mathbf{w})$ sebagai model kesalahan (seberapa mungkin teks
+$\mathbf{w}$ terbaca sebagai $\mathbf{o}$) dan $P(\mathbf{w})$ sebagai model bahasa.
+Model kesalahan dapat diestimasi dari matriks kebingungan karakter OCR, sedangkan model
+bahasa dapat berupa $n$-gram karakter, $n$-gram kata, atau model neural.
+
+Pada penelitian ini, kandidat berasal dari pengenal berbasis CTC yang langsung memberi
+skor $P(\mathbf{y}\mid\mathbf{x})$ atas citra (Persamaan \ref{eq:ctc}), bukan dari
+keluaran teks $\mathbf{o}$. Karena itu, model kesalahan pada Persamaan \ref{eq:noisy}
+digantikan oleh skor pengenal, dan kandidat hasil \textit{beam search} dinilai ulang
+dengan
+\begin{equation}
+  \hat{\mathbf{y}} = \arg\max_{\mathbf{y}}\;
+  \log P(\mathbf{y}\mid\mathbf{x}) + \lambda \log P_{\mathrm{LM}}(\mathbf{y}),
+  \label{eq:rescoring}
+\end{equation}
+dengan bobot $\lambda$ dipilih dari data validasi. Nilai $\lambda = 0$ berarti tanpa
+koreksi. Skor $P(\mathbf{y}\mid\mathbf{x})$ tidak sepenuhnya didasarkan pada bentuk
+visual, karena \textit{encoder} yang memakai konteks juga dapat mempelajari pola urutan
+karakter dari data latih.
+
+\subsection{Leksikon dan Model Bahasa Statistik}
+Leksikon membatasi kandidat pada kata yang tercatat, sedangkan model $n$-gram menilai
+kewajaran urutan. Untuk bahasa minim data, leksikon yang tidak lengkap berisiko
+mengoreksi kata langka yang sebenarnya benar. \textcite{zahra2026singapore} memodelkan
+peluang transisi antara dua ID grafem berurutan (bigram) pada Batu Singapura dan mengisi celah pendek dengan
+dekoding Viterbi. Akurasi pemulihan karakter yang ditutupi dilaporkan sebesar 0{,}533,
+jauh di atas \textit{baseline} modus (0{,}106), meskipun abstrak makalah tersebut menyebut angka
+yang sama sebagai \textit{error}. Penulisnya juga mencatat bahwa model cenderung mengisi celah
+dengan simbol yang sering muncul, sehingga grafem langka hampir tidak pernah diusulkan.
+
+\subsection{Pendekatan Neural}
+\textcite{rijhwani2020ocr} merancang model koreksi pasca-OCR untuk teks bahasa terancam
+punah yang memanfaatkan terjemahan dalam bahasa bersumber daya tinggi. Model ini
+menurunkan galat rata-rata 34\%. \textcite{rijhwani2021lexically} menambahkan \textit{self-training} pada citra tanpa label
+dan dekoding yang dibatasi leksikon berbasis \textit{weighted finite-state automata}, dengan
+penurunan galat relatif 15--29\%. Untuk Sanskerta, yang juga merupakan salah satu bahasa
+prasasti Kawi, \textcite{maheshwari2022sanskrit} merilis dataset koreksi pasca-OCR berskala besar
+dan menemukan bahwa ByT5 dengan pengodean fonetik SLP1 memberikan hasil terbaik.
+
+ByT5 \cite{xue2022byt5} adalah model Transformer \textit{encoder}--\textit{decoder}
+multibahasa yang dilatih awal dengan memproses teks langsung sebagai urutan \textit{byte}
+UTF-8, tanpa \textit{tokenizer} dan tanpa kosakata subkata. Karena setiap teks dapat
+dinyatakan sebagai urutan \textit{byte}, model ini tidak menghadapi kata di luar kosakata,
+dan salah eja hanya mengubah sedikit unsur masukan alih-alih memecah kata menjadi
+potongan subkata yang sama sekali berbeda. \textcite{xue2022byt5} menunjukkan bahwa ByT5
+lebih tahan terhadap derau tingkat karakter daripada mT5, padanannya yang berbasis token
+subkata. Sifat ini sesuai dengan masukan koreksi pasca-OCR, yang galatnya berupa
+substitusi, penghapusan, dan penyisipan karakter. \textcite{maheshwari2022sanskrit}
+memakai ByT5 untuk koreksi pasca-OCR Sanskerta dan memperoleh hasil terbaik ketika teks
+dinyatakan dalam SLP1, yaitu skema alih aksara Sanskerta yang hanya memakai huruf ASCII.
+
+Penelitian ini memakai ByT5 sebagai metode tambahan yang menjadi pembanding bagi metode
+koreksi utama, yaitu penilaian ulang kandidat \textit{beam search} dengan model bahasa
+$n$-gram karakter (Persamaan \ref{eq:rescoring}). ByT5 disetel ulang
+(\textit{fine-tuning}) sebagai korektor \textit{sequence-to-sequence} (seq2seq) yang
+menerima keluaran pengenal dan menghasilkan teks terkoreksi. Masukan dan keluaran
+korektor ini dinyatakan dalam alih aksara Latin, bukan dalam Unicode Kawi, karena dua
+alasan. Pertama, blok Kawi baru tersedia sejak Unicode 15.0 pada tahun 2022
+\cite{unicode2022v15}, sehingga teks beraksara Kawi hampir tidak pernah dijumpai ByT5
+selama pelatihan awal, sedangkan huruf Latin berdiakritik lazim dijumpai. Selain itu,
+setiap titik kode Kawi memerlukan empat \textit{byte} UTF-8, sedangkan huruf alih aksara
+memerlukan satu hingga tiga \textit{byte}, sehingga urutan Latin juga lebih pendek.
+Kedua, konversi antara alih aksara DHARMA dan Unicode Kawi sebagian besar dapat dilakukan
+dengan aturan (Subbab \ref{subsec:korpus}), sehingga keluaran korektor dapat dikembalikan
+ke Unicode Kawi. Kasus yang ambigu dicatat dan dilaporkan terpisah. Pilihan ini sejalan dengan
+temuan \textcite{maheshwari2022sanskrit} bahwa ByT5 memberikan hasil terbaik pada
+masukan berupa alih aksara SLP1. Pasangan keluaran pengenal dan teks benar dari citra
+prasasti sangat sedikit, sehingga pasangan latih korektor dibangkitkan dari teks
+DHARMA. Teks edisi dipakai sebagai sasaran, sedangkan masukannya adalah teks yang sama
+yang diberi derau sintetis berupa substitusi, penghapusan, dan penyisipan karakter
+dengan peluang yang meniru matriks kebingungan pengenal pada data validasi.
+% Disimpan untuk buku TA (arahan dosen pembimbing), tidak ditampilkan di proposal:
+% Gambar \ref{fig:koreksi} membandingkan alur kedua metode koreksi tersebut.
+% TODO: verifikasi bahwa konversi Latin<->Unicode memang satu-satu untuk seluruh korpus
+% (Subbab korpus masih menyebut "pada umumnya"), termasuk tanda baca dan penanda edisi.
+% TODO: tetapkan apakah masukan ByT5 hanya hipotesis teratas atau beberapa kandidat
+% beam, lapisan teks DHARMA yang dipakai sebagai sasaran, dan pastikan teks prasasti
+% uji dikeluarkan dari data latih $n$-gram maupun ByT5.
+
+% \input{diagrams/koreksi}
+
+Risiko utama pendekatan ini adalah normalisasi berlebihan. Penilaian ulang pada
+Persamaan \ref{eq:rescoring} hanya memilih di antara kandidat yang dihasilkan pengenal,
+sedangkan korektor seq2seq dapat menulis ulang karakter apa pun, termasuk karakter yang
+sudah benar, ke bentuk yang lebih sering dijumpai pada data latih. Pada lapisan
+diplomatik, perubahan semacam ini dapat menghapus ejaan asli yang sah, misalnya
+mengubah \textit{karaṇa} menjadi \textit{kāraṇa} (Tabel \ref{tab:tanda-edisi}).
+Korektor seq2seq juga dapat menyisipkan karakter yang tidak ada pada masukan. Karena
+itu, ByT5 dievaluasi dengan metrik yang sama dengan $n$-gram karakter, yaitu CER, FCR
+(Persamaan \ref{eq:fcr}), dan jumlah sisipan palsu (Subbab \ref{sec:metrik}), sehingga
+penurunan CER yang dicapainya dapat dibandingkan dengan jumlah karakter benar yang
+dirusaknya.
+
+Pendekatan berbasis model bahasa besar (LLM) juga mulai dipakai untuk koreksi teks
+historis. Penulis menduga bahwa teks Jawa Kuno dalam aksara Kawi sangat jarang muncul
+dalam data pelatihan model semacam ini, sehingga model berisiko menormalisasi ejaan ke
+bentuk yang lebih umum. Dugaan ini belum diuji dalam literatur yang dikaji.
+% TODO: cari sitasi atau uji kecil untuk dugaan ini.
+
+\subsection{Koreksi versus Restorasi}
+Koreksi pasca-OCR memperbaiki karakter yang terlihat tetapi salah dikenali, sedangkan
+restorasi mengisi bagian yang hilang secara fisik (lakuna). Ithaca \cite{assael2022ithaca}
+dan \textcite{zahra2026singapore} termasuk kategori restorasi. Penelitian ini memusatkan
+perhatian pada koreksi, tetapi memakai prinsip yang sama dari kedua karya tersebut:
+keluaran berupa hipotesis berperingkat dengan skor kepercayaan, bukan satu jawaban pasti.
+
+%==========================================================
+\section{Ketidakpastian Model dan Kalibrasi}
+\label{sec:kalibrasi}
+
+Agar sistem dapat menyatakan ``tidak pasti'', skor kepercayaan perlu memenuhi dua sifat.
+Pertama, skor harus terkalibrasi, yaitu mencerminkan peluang benar yang sesungguhnya.
+Kedua, skor harus mampu memilah, yaitu keluaran yang benar cenderung memperoleh skor
+lebih tinggi daripada keluaran yang salah. Jaringan saraf modern cenderung terlalu
+percaya diri \cite{guo2017calibration}. Kalibrasi diukur dengan \textit{Expected
+Calibration Error}:
+\begin{equation}
+  \mathrm{ECE} = \sum_{m=1}^{M} \frac{|B_m|}{n}\,
+  \bigl|\mathrm{acc}(B_m) - \mathrm{conf}(B_m)\bigr|,
+  \label{eq:ece}
+\end{equation}
+dengan prediksi dikelompokkan ke dalam $M$ \textit{bin} menurut skor kepercayaan
+\cite{guo2017calibration}. ECE hanya mengukur sifat pertama. Skor yang selalu bernilai
+sama dengan akurasi rata-rata dapat memperoleh ECE rendah tanpa mampu memilah sama
+sekali. Kemampuan memilah diukur dengan luas di bawah kurva ROC (AUROC) untuk
+membedakan keluaran benar dan salah, atau dengan kurva risiko-cakupan, yaitu galat pada
+bagian keluaran yang skornya melewati ambang tertentu \cite{geifman2017selective}.
+Gambar \ref{fig:kalibrasi} mengilustrasikan kedua sifat tersebut dengan data rekaan.
+
+\input{diagrams/kalibrasi}
+
+Kalibrasi dapat dilakukan sesudah pelatihan. \textit{Temperature scaling} membagi logit
+dengan satu parameter suhu yang dipilih untuk meminimalkan \textit{negative
+log-likelihood} pada data validasi \cite{guo2017calibration}. Metode ini tidak mengubah
+peringkat kandidat, dan karena hanya memiliki satu parameter, metode ini sesuai untuk
+data validasi yang kecil. Pada keluaran berupa urutan, unit kalibrasi perlu ditetapkan,
+misalnya per titik kode setelah penjajaran dengan referensi atau per kandidat baris, dan
+data kalibrasi harus terpisah dari data uji.
+
+\textcite{zahra2026singapore} memakai rasio log dua kandidat teratas, $\log(p_1/p_2)$,
+sebagai ukuran kepercayaan. Akurasi per kuintil kepercayaan, dari yang terendah hingga
+tertinggi, adalah 0{,}261; 0{,}474; 0{,}435; 0{,}720; dan 0{,}764. Akurasi cenderung
+meningkat, tetapi tidak monoton. Ukuran semacam ini dapat dipakai untuk menentukan
+ambang. Jika
+margin antarkandidat kecil, sistem mempertahankan ketidakpastian alih-alih memaksakan
+koreksi. Ambang tersebut perlu ditetapkan dan diuji pada data validasi penelitian ini.
+
+%==========================================================
+\section{Metrik Evaluasi}
+\label{sec:metrik}
+
+\subsection{\textit{Character Error Rate} dan \textit{Word Error Rate}}
+Untuk keluaran berupa urutan teks, kinerja diukur dengan jarak edit Levenshtein
+\cite{levenshtein1966}:
+\begin{equation}
+  \mathrm{CER} = \frac{S + D + I}{N},
+  \label{eq:cer}
+\end{equation}
+dengan $S$, $D$, dan $I$ masing-masing jumlah substitusi, penghapusan, dan penyisipan,
+serta $N$ panjang referensi. WER dihitung dengan cara yang sama pada tingkat kata. Untuk
+aksara \textit{abugida}, CER dapat dihitung pada titik kode Unicode, gugus grafem, atau huruf
+alih aksara Latin, dan ketiganya menghasilkan angka berbeda. Penelitian ini memakai
+titik kode Unicode sebagai satuan utama, sesuai dengan keluaran model, dan melaporkan
+CER pada gugus grafem sebagai pelengkap. Baris dari satu prasasti cenderung berbagi
+kondisi citra dan gaya penulisan, sehingga CER dilaporkan per prasasti dan sebagai
+rata-rata per prasasti, sedangkan CER gabungan atas seluruh karakter menjadi pelengkap.
+
+\subsection{Metrik pada Penelitian Terdahulu}
+Sebagian penelitian terkait tidak memakai CER. Penelitian deteksi dan segmentasi
+karakter menilai suatu prediksi benar jika \textit{Intersection over Union} (IoU) dengan
+wilayah referensi melewati ambang tertentu, misalnya IoU $\geq 0{,}75$ pada
+\textcite{hadi2025digital}, lalu meringkas kinerja deteksi dengan \textit{mean Average Precision}
+(mAP) \cite{santoso2020kawi}. Metrik ini mengukur lokasi dan kelas setiap objek,
+sehingga tidak dapat dibandingkan langsung dengan CER pada urutan teks. Dua cara
+pengukuran lain dalam literatur Kawi tidak dipakai dalam penelitian ini.
+Cara pertama adalah akurasi $(TP+TN)/(TP+TN+FP+FN)$ yang dipakai
+\textcite{santoso2020kawi} pada tahap uji. Cara ini tidak dipakai karena
+\textit{true negative} tidak terdefinisi dengan jelas pada deteksi objek. Cara kedua
+adalah akurasi yang hanya mencocokkan jumlah objek terdeteksi dengan jumlah aksara
+sebenarnya, seperti pada \textcite{utama2025kawi}. Cara ini tidak dipakai karena tidak
+mengukur kebenaran pengenalan.
+
+\subsection{Laju Koreksi Keliru}
+Koreksi yang menurunkan CER rata-rata masih dapat merusak karakter yang sebelumnya benar.
+Penelitian ini mengukur \textit{false correction rate} (FCR):
+\begin{equation}
+  \mathrm{FCR} = \frac{\#\{\text{posisi benar pada masukan yang menjadi salah setelah
+  koreksi}\}}{\#\{\text{posisi benar pada masukan}\}}.
+  \label{eq:fcr}
+\end{equation}
+Dalam literatur pasca-OCR, fenomena ini dikenal sebagai \textit{overcorrection}
+\cite{nguyen2021survey}. Rumusan pada Persamaan \ref{eq:fcr} adalah definisi operasional
+penelitian ini.
+
+Posisi pada Persamaan \ref{eq:fcr} ditentukan melalui penjajaran Levenshtein antara
+referensi dan keluaran, sebelum dan sesudah koreksi. Rumusan ini hanya menghitung posisi
+referensi yang sebelumnya benar, sehingga sisipan baru yang tidak ada pada referensi
+tidak tercakup. Karena itu, jumlah sisipan palsu akibat koreksi dilaporkan terpisah.
+Gambar \ref{fig:fcr} memperlihatkan kasus tersebut. Koreksi memperbaiki \textit{na}
+menjadi \textit{ṇa}, tetapi juga menyisipkan tanda vokal \textit{ā}, sehingga ejaan asli
+\textit{karaṇa} berubah menjadi \textit{kāraṇa}. Dua posisi yang semula benar tetap benar,
+sehingga FCR bernilai nol. CER juga tetap $1/3$, karena satu substitusi digantikan oleh
+satu sisipan. Kerusakan ejaan ini hanya tampak pada jumlah sisipan palsu.
+Tanpa koreksi, FCR bernilai nol. Akibatnya, syarat bahwa koreksi tidak boleh menaikkan
+FCR akan menolak setiap koreksi yang mengubah keluaran. Penelitian ini menetapkan batas
+FCR sebelum evaluasi dan melaporkan kurva CER terhadap FCR untuk beberapa nilai bobot
+$\lambda$ pada Persamaan \ref{eq:rescoring}.
+
+\input{diagrams/fcr}
+
+\subsection{Kesepakatan Anotator}
+Jika sebagian \textit{ground truth} atau label keterbacaan dibuat oleh anotator, reliabilitasnya
+perlu diukur pada sebagian sampel yang dinilai dua anotator secara independen. Untuk label
+kategoris, misalnya keterbacaan jelas, ambigu, atau tidak terbaca per aksara, kesepakatan
+diukur dengan koefisien Cohen's kappa \cite{cohen1960}. \textcite{hadi2025digital}
+melaporkan $\kappa = 0{,}87$ untuk anotasi glif aksara Sunda Kuno. Untuk transkripsi
+baris, kesepakatan lebih tepat dinyatakan sebagai CER antara transkripsi kedua anotator,
+karena kappa memerlukan unit kategoris yang sejajar.
+
+%==========================================================
+\section{Penelitian Terkait dan Posisi Penelitian}
+\label{sec:terkait}
+
+Penelitian terdahulu yang relevan dikelompokkan menurut komponen sistem yang
+menjadi sumbangannya, yaitu pengenalan aksara Kawi (Subbab \ref{subsec:terkait-kawi}),
+pengenalan aksara Nusantara pada naskah (Subbab \ref{subsec:terkait-naskah}), data
+sintetis untuk aksara kuno (Subbab \ref{subsec:terkait-sintetis}), koreksi pasca-OCR
+untuk bahasa minim data (Subbab \ref{subsec:terkait-koreksi}), serta restorasi teks
+prasasti dan penanganan ketidakpastian (Subbab \ref{subsec:terkait-restorasi}). Setiap
+penelitian dibahas dari segi data, metode, protokol evaluasi, dan kesimpulan yang dapat
+maupun tidak dapat ditarik dari hasilnya. Subbab \ref{subsec:perbandingan} kemudian
+membandingkan semuanya pada dimensi yang sama untuk menentukan posisi penelitian ini.
+
+\subsection{Pengenalan Aksara Kawi pada Prasasti}
+\label{subsec:terkait-kawi}
+
+% TODO: pastikan angka 69 potongan dan 1.518 citra berasal dari makalah CENIM 2020,
+% bukan dari tesis Santoso (2021).
+\textcite{santoso2020kawi} merupakan penelitian yang paling dekat dengan penelitian ini.
+Penelitian tersebut membangun sistem deteksi karakter Kawi pada Prasasti Waruṅgahan,
+prasasti lempeng tembaga dari tahun 1305 M yang terdiri atas 14 lempeng. Sebanyak 69 potongan
+citra lempeng diaugmentasi menjadi 1.518 citra (1.311 latih dan 207 validasi), dengan
+sekitar 90 karakter per citra dan 657 kelas. YOLOv3-tiny mencapai mAP 97{,}17\% pada data
+validasi dan akurasi rata-rata 97{,}93\% pada 23 citra uji. Ada empat catatan
+terhadap penelitian tersebut.
+\begin{enumerate}[a.]
+  \item \textbf{Jumlah kelas.} Penulis menyatakan bahwa kelas mencakup konsonan, vokal,
+        angka, simbol, tanda baca, \textit{beserta kombinasinya}. Dengan rancangan ini,
+        kombinasi yang tidak muncul dalam data latih tidak dapat dikenali, dan banyak
+        kelas hanya memiliki sedikit contoh. Hal ini berbeda dengan keluaran berbasis
+        titik kode Unicode (Subbab \ref{sec:kawi}), yang menyusun kombinasi dari komponen.
+  \item \textbf{Protokol evaluasi.} Data validasi merupakan hasil augmentasi dari 69 citra
+        asli yang sama dengan data latih. Data uji berupa 23 potongan yang diambil secara acak
+        dari lempeng yang sama, lalu diaugmentasi dengan arah translasi, sudut rotasi,
+        rona, dan pencahayaan yang berbeda. Karena itu, kedua angka di atas 97\% mengukur
+        kemampuan mengenali kembali tulisan yang sudah dilihat dalam variasi geometris
+        dan fotometris, bukan kemampuan membaca prasasti baru.
+  \item \textbf{Metrik.} Akurasi uji dihitung sebagai $(TP+TN)/(TP+TN+FP+FN)$. Pada deteksi
+        objek, \textit{true negative} tidak terdefinisi dengan jelas, sehingga angka ini
+        tidak dapat dibandingkan langsung dengan mAP maupun CER.
+  \item \textbf{Generalisasi.} Pada uji tambahan, model gagal mendeteksi banyak karakter
+        pada Prasasti Adan-Adan (1301 M) dan Munduan (806 M), dan sebagian karakter
+        terdeteksi dengan kelas yang salah. Selisih Waruṅgahan dan Adan-Adan hanya empat
+        tahun, dan penulisnya sendiri mengaitkan kegagalan ini dengan perbedaan gaya
+        antarpenulis prasasti dalam satu era. Penulis juga menyarankan penambahan data dari
+        prasasti lain. Temuan ini merupakan bukti empiris terkuat tentang masalah
+        lintas prasasti, tetapi hanya dilaporkan secara kualitatif tanpa metrik.
+        Penyebabnya juga belum diuji secara terkontrol, karena kondisi lempeng dan citra
+        pada prasasti uji tambahan ikut berbeda.
+\end{enumerate}
+Selain itu, keluaran sistem berupa kotak dan label kelas. Penyusunan kotak menjadi urutan
+teks sesuai arah baca tidak dibahas, sehingga hasilnya belum dapat dibandingkan dengan
+edisi epigrafis.
+
+\textcite{santoso2024augmentasi} melanjutkan penelitian tersebut dengan berfokus pada
+persiapan data. Dari 3 citra salah satu lempeng Waruṅgahan yang memuat 285 label, 19
+teknik augmentasi menghasilkan 60 citra dengan 4.975 label. Penulis secara sengaja tidak
+memakai \textit{flipping} karena dapat mengubah identitas glif, dan memilih translasi,
+rotasi kecil, \textit{zoom}, \textit{Gaussian blur}, serta kombinasinya. Penelitian tersebut
+menunjukkan betapa terbatasnya data sumber. Namun, penelitian tersebut tidak memuat
+eksperimen pelatihan sendiri. Klaim bahwa augmentasi meningkatkan akurasi didasarkan
+pada hasil penelitian lain, sehingga pengaruh masing-masing teknik terhadap kinerja
+pengenalan belum diukur.
+
+\textcite{utama2025kawi} mendeteksi huruf Kawi pada citra dari prasasti Singhasari
+dengan ekstraksi fitur morfologis dan jaringan saraf \textit{backpropagation} yang
+diimplementasikan di MATLAB. Data latihnya berupa pola 33 konsonan Kawi. Pengujian
+dilakukan pada citra yang berisi 7 dan 10 aksara, dengan akurasi 98{,}6\% dan 97{,}5\%.
+Akurasi tersebut dihitung dari kecocokan antara jumlah objek yang terdeteksi dan jumlah
+aksara sebenarnya, bukan dari kebenaran kelas setiap aksara. Sistem yang mendeteksi
+semua aksara tetapi salah mengenali seluruhnya tetap dapat memperoleh akurasi tinggi,
+sehingga angka ini tidak dapat dibandingkan dengan metrik pengenalan.
+
+\textcite{saleh2019kawi} mengklasifikasikan aksara Kawi tulisan tangan modern ke dalam 39
+kelas menggunakan CNN. Sampel tulisan dikumpulkan dari delapan penulis dan dinormalisasi
+menjadi citra hitam-putih $28 \times 28$ piksel. Dengan 3.315 citra latih dan 390 citra
+uji, akurasi latih mencapai 100\%, sedangkan akurasi uji 89\%. Selisih ini mengindikasikan
+\textit{overfitting} pada data yang kecil. Hasil ini menunjukkan bahwa CNN mampu
+membedakan bentuk-bentuk huruf Kawi. Akan tetapi, citra tinta di atas kertas yang bersih
+dan ditulis penulis masa kini berbeda jauh dari pahatan pada batu atau logam, baik dari
+segi tekstur, kontras, maupun gaya huruf, sehingga hasilnya tidak dapat dipindahkan
+langsung ke citra prasasti.
+
+\textcite{prasetiadi2023nusantara} membangun model pengenalan untuk sepuluh aksara
+Nusantara, termasuk Kawi, dengan CNN, ConvMixer, dan Visual Transformer. Data Kawi berupa
+87 citra yang bersumber dari tulisan tangan, sumber daring, dan render \textit{font}
+Google Noto. Setiap karakter diaugmentasi sekitar 20 kali dengan \textit{random resized
+crop}, lalu data dibagi menjadi 80\% latih dan 20\% validasi. Model mencapai akurasi 96\%
+untuk klasifikasi jenis aksara dan 93\% hingga hampir 100\% untuk klasifikasi karakter
+pada kesepuluh aksara. Pembagian data dijelaskan sesudah augmentasi, sehingga versi
+augmentasi dari karakter yang sama kemungkinan muncul di data latih maupun validasi.
+Akibatnya, akurasi tersebut lebih mencerminkan kemampuan mengenali kembali bentuk yang
+sudah dilihat daripada kemampuan mengenali bentuk baru. Di antara penelitian yang dikaji,
+penelitian tersebut paling dekat dengan rencana data sintetis penelitian ini karena
+memakai render \textit{font} Kawi, tetapi tidak memakai citra prasasti dan tidak
+menghasilkan urutan teks.
+
+Kelima penelitian pengenalan Kawi tersebut memiliki beberapa kesamaan. Penelitian yang
+melatih model menghasilkan keluaran berupa label glif atau kotak deteksi, tidak
+memanfaatkan konteks bahasa, dan tidak melaporkan metrik pengenalan pada prasasti yang
+tidak dipakai dalam pelatihan. Sumber datanya berbeda. \textcite{santoso2020kawi} dan
+\textcite{santoso2024augmentasi} memakai satu prasasti, \textcite{utama2025kawi} memakai
+pola konsonan dan citra prasasti Singhasari, sedangkan \textcite{saleh2019kawi} dan
+\textcite{prasetiadi2023nusantara} tidak memakai citra prasasti.
+\textcite{santoso2024augmentasi} juga tidak melatih atau mengevaluasi model sendiri.
+
+\subsection{Pengenalan Aksara Nusantara pada Naskah}
+\label{subsec:terkait-naskah}
+
+Penelitian pada naskah daun lontar dan kertas tidak berurusan dengan media prasasti,
+tetapi lebih matang secara metodologis dan memberikan pelajaran yang dapat dipakai
+dalam penyusunan dataset.
+
+\textcite{kesiman2018benchmark} menyusun \textit{benchmark} analisis citra dokumen untuk
+naskah lontar beraksara Bali, Sunda, dan Khmer. \textit{Benchmark} ini memecah masalah
+menjadi beberapa tugas terpisah, yaitu binarisasi, segmentasi baris, pengenalan glif
+terisolasi, dan transliterasi kata, masing-masing dengan data dan \textit{baseline} sendiri.
+Kontribusi utamanya adalah protokol evaluasi yang seragam, sehingga metode yang berbeda
+dapat dibandingkan secara adil. Pembagian tugas seperti ini juga memungkinkan sumber
+kesalahan dilacak ke tahap tertentu dalam alur pemrosesan. Keterbatasannya bagi
+penelitian ini terletak pada media. Aksara pada lontar digores lalu dihitamkan sehingga
+kontrasnya relatif tinggi, sedangkan pahatan pada batu bergantung pada bayangan.
+
+\textcite{permanasari2026osmd} membangun dataset \textit{ground truth} untuk naskah Sunda Kuno
+berbahan kertas di Museum Geusan Ulun. Dari 22 naskah yang ada di museum, satu naskah
+dipilih dan 10 halamannya didigitalkan. Prosesnya meliputi peningkatan kontras, ekstraksi
+objek berbasis tepi, operasi morfologi, dan anotasi oleh seorang filolog Sunda. Dataset
+yang dihasilkan berisi 1.300 sampel tingkat kata untuk lima kelas konsonan (\textit{ha},
+\textit{na}, \textit{ca}, \textit{ra}, \textit{ka}). CNN mencapai akurasi 0{,}842,
+mengungguli HOG+SVM (0{,}762). Studi ablasi pada penelitian tersebut memberikan bukti
+kuantitatif bahwa prapemrosesan berpengaruh. Tanpa CLAHE, akurasi turun menjadi
+0{,}801. Ada tiga keterbatasan yang relevan. Pertama, tanda diakritik (\textit{rarangken})
+sengaja dihilangkan untuk mengurangi ambiguitas anotasi. Padahal, pada aksara \textit{abugida},
+tanda diakritiklah yang membedakan \textit{ka}, \textit{ki}, dan \textit{ku}
+(Tabel \ref{tab:unicode-kawi}). Kedua, lima kelas hanya mencakup sebagian kecil inventaris
+aksara. Ketiga, data berasal dari satu naskah dan dianotasi satu orang, sehingga
+reliabilitas label dan kemampuan generalisasi tidak dapat diukur.
+
+\textcite{hadi2025digital} merumuskan prosedur menyeluruh untuk naskah lontar Sunda Kuno,
+mulai dari akuisisi citra resolusi tinggi, segmentasi glif, anotasi oleh ahli, hingga
+pengindeksan dalam XML yang sesuai dengan TEI. Dataset acuannya berisi 3.527 glif dari 10
+halaman naskah dalam 52 kelas (vokal mandiri, konsonan, ligatur, diakritik, dan tanda
+baca). Segmentasi berbasis poligon mencapai akurasi 90{,}23\% pada ambang IoU
+$\geq 0{,}75$, dan kesepakatan antaranotator diukur dengan Cohen's kappa
+($\kappa = 0{,}87$). MobileNetV2 yang dilatih pada 2.500 glif mencapai akurasi Top-1
+88{,}5\% dan Top-3 94{,}2\%. Prosedur ini layak dijadikan acuan penyusunan dataset karena reliabilitas
+labelnya diukur. Setiap kata dan
+glif juga disimpan bersama teks Unicode-nya, sehingga anotasi dapat digunakan ulang.
+Penulisnya sendiri menyebut bahwa pengenalan masih dilakukan per suku kata tanpa
+informasi linguistik atau kontekstual yang dapat membedakan glif yang mirip. Penelitian
+ini menangani keterbatasan tersebut dengan koreksi kontekstual.
+
+\subsection{Data Sintetis untuk Aksara Kuno}
+\label{subsec:terkait-sintetis}
+
+\textcite{khalane2026inscriptionocr} merupakan penelitian yang paling relevan untuk
+strategi data sintetis. InscriptionOCR membangun alur lengkap untuk prasasti Brahmi Asoka:
+peningkatan citra, pengenalan karakter, alih aksara ke huruf Latin, dan penerjemahan
+bahasa Prakerta ke bahasa Inggris. Data pengenalannya dibuat secara sintetis. Aksara
+dirender dengan \textit{font} NotoSansBrahmi, lalu diberi tekstur batu, lubang dan retakan, efek
+pahatan, rotasi, dan derau. Hasilnya adalah 253.800 citra dalam 564 kelas (510 di
+antaranya karakter komposit berupa konsonan dengan atau tanpa tanda vokal), dibagi menjadi 228.420 citra latih dan 25.380 citra
+uji. ResNet-50 mencapai akurasi uji 100\%. Karena data uji dibangkitkan dengan proses yang
+sama dengan data latih, angka tersebut mengukur kemampuan model mengenali keluaran
+generator data sintetis, bukan kemampuan membaca prasasti. Dalam alur yang
+dijelaskan, citra prasasti hasil peningkatan citra, atau hasil anotasi manual jika
+pahatan tidak tertangkap dengan baik, diteruskan ke tahap pengenalan. Namun, kinerja
+pengenalan pada citra nyata tidak dilaporkan secara kuantitatif. Tahap penerjemahan dilatih pada korpus paralel
+Prakerta--Inggris berisi 2.224 pasangan kalimat. Model terbaiknya, M2M-100, mencapai
+BLEU 56{,}367, sedangkan T5 Base hanya mencapai 7{,}75. Korpus terjemahan tersebut
+diperbanyak dengan substitusi sinonim sebelum dibagi 95/5, sehingga kalimat uji mungkin
+memiliki varian yang mirip di data latih dan skor BLEU-nya perlu ditafsirkan dengan
+hati-hati.
+% TODO: verifikasi urutan augmentasi sinonim dan pembagian 95/5 di makalah aslinya.
+
+Penelitian tersebut relevan karena pendekatan serupa dapat langsung diterapkan pada Kawi
+menggunakan \textit{font} Noto Sans Kawi (Tabel \ref{tab:unicode-kawi}). Namun, model
+yang dilatih dengan data sintetis tetap harus diuji pada citra nyata. Untuk Kawi, kesenjangan yang harus diukur ada dua, yaitu kesenjangan render dan
+kesenjangan paleografis (Subbab \ref{sec:terbatas}).
+
+\subsection{Koreksi Pasca-OCR untuk Bahasa Minim Data}
+\label{subsec:terkait-koreksi}
+
+\textcite{rijhwani2020ocr} merancang model koreksi pasca-OCR untuk teks bahasa terancam
+punah. Model ini memanfaatkan terjemahan dalam bahasa bersumber daya tinggi yang
+tersedia pada dokumen yang sama sebagai sumber informasi tambahan, dan menurunkan
+galat rata-rata 34\%. Hasil ini menunjukkan bahwa koreksi pada bahasa minim data
+dapat berhasil jika ada sinyal pendamping. Bagi prasasti Kawi, terjemahan memang tersedia
+dalam edisi epigrafis, tetapi tidak berada pada citra yang sama dan tidak tersedia untuk
+prasasti yang belum disunting, sehingga syarat penerapan metode ini tidak terpenuhi
+sepenuhnya.
+
+\textcite{rijhwani2021lexically} menghilangkan ketergantungan pada terjemahan dengan dua
+cara: \textit{self-training} pada citra tanpa label, dan dekoding yang membatasi keluaran
+pada leksikon melalui \textit{weighted finite-state automata}. Pendekatan ini menurunkan
+galat secara relatif sebesar 15--29\%. Dekoding berbasis leksikon sesuai dengan kondisi Kawi, karena
+leksikon dapat disusun dari kamus serta edisi yang ada. \textit{Self-training} lebih
+terbatas manfaatnya, karena citra prasasti, baik berlabel maupun tidak, sulit diperoleh,
+sedangkan teks edisinya relatif melimpah (Subbab \ref{subsec:korpus}). Risiko dekoding
+berbasis leksikon telah dibahas pada Subbab \ref{sec:koreksi}, yaitu leksikon yang tidak
+lengkap dapat ``membetulkan'' kata langka yang sebenarnya benar.
+
+\textcite{maheshwari2022sanskrit} merilis dataset koreksi pasca-OCR berskala besar untuk
+Sanskerta dan menemukan bahwa ByT5 dengan pengodean fonetik SLP1 memberikan hasil
+terbaik, dengan perbaikan CER/WER sekitar 23 poin. Temuan bahwa model tingkat
+\textit{byte} dan pengodean fonetik bekerja baik relevan karena Sanskerta juga muncul
+pada prasasti Kawi, dan Sanskerta serta Jawa Kuno sama-sama memiliki morfologi yang kaya.
+Namun, data penelitian tersebut berasal dari buku cetak modern dengan tingkat kesalahan OCR yang jauh lebih rendah
+daripada yang diperkirakan untuk citra prasasti. Dalam penelitian ini, ByT5 dipakai
+sebagai korektor pembanding pada alih aksara Latin (Subbab \ref{sec:koreksi}).
+
+Ketiga penelitian tersebut mengevaluasi keluaran terhadap satu teks acuan dan tidak membahas
+bacaan yang tidak pasti pada acuan tersebut. Pada prasasti, \textit{ground truth} memuat
+pembacaan tidak pasti (Subbab \ref{sec:edisi}), sehingga selisih dengan acuan tidak
+selalu berarti kesalahan.
+% TODO: verifikasi pada bagian metode ketiga makalah tersebut.
+
+\subsection{Restorasi Teks Prasasti dan Penanganan Ketidakpastian}
+\label{subsec:terkait-restorasi}
+
+Ithaca \cite{assael2022ithaca} adalah model Transformer untuk restorasi teks, atribusi
+geografis, dan atribusi kronologis prasasti Yunani kuno. Model ini mencapai akurasi
+restorasi 62\%, sedangkan sejarawan yang bekerja sendiri mencapai 25\% dan sejarawan yang
+dibantu model mencapai 72\%. Temuan yang paling relevan bagi penelitian ini adalah
+bahwa sejarawan yang dibantu model lebih akurat daripada sejarawan maupun model yang
+bekerja sendiri. Dalam eksperimen tersebut, model menyajikan beberapa hipotesis
+berperingkat kepada sejarawan. Namun, eksperimen itu membandingkan kerja dengan dan tanpa
+model, bukan penyajian kandidat berperingkat dengan penyajian satu jawaban, sehingga
+peningkatan tersebut tidak dapat diatribusikan khusus pada pemeringkatan.
+Ithaca juga memiliki keterbatasan, yaitu bekerja pada teks yang sudah ditranskripsi,
+bukan pada citra, dan didukung korpus prasasti Yunani yang jauh lebih besar daripada korpus Kawi.
+
+\textcite{zahra2026singapore} menerapkan restorasi pada Batu Singapura, prasasti batu
+pasir beraksara Kawi Akhir yang hancur diledakkan pada 1843. Masukan modelnya berupa
+transkripsi per baris yang disusun dari litografi dan foto fragmen yang
+tersisa. Setiap grafem diberi ID kategorikal tanpa nilai fonetis. Dari 3.570 posisi pada
+32 baris, hanya 397 posisi (11{,}1\%) yang terbaca. Model bigram atas ID grafem dan
+dekoding Viterbi dipakai untuk mengisi celah pendek. Pada uji dengan menutupi satu
+karakter terbaca secara acak (50 pengulangan), akurasi pemulihan rata-rata dilaporkan
+sebesar 0{,}533, jauh di atas \textit{baseline} modus (0{,}106). Abstrak makalah tersebut menyebut
+angka yang sama sebagai \textit{error}, dan rumus peluang transisi dengan penghalusan
+(\textit{smoothing}) yang ditampilkan juga tampak terbalik, sehingga angka ini perlu
+dibaca dengan hati-hati.
+Penelitian tersebut juga menguji ukuran kepercayaan berbasis rasio log dua kandidat teratas.
+Dari 1.750 prediksi, akurasi per kuintil kepercayaan adalah 0{,}261; 0{,}474; 0{,}435;
+0{,}720; dan 0{,}764. Akurasi cenderung meningkat, tetapi tidak monoton, sehingga skor
+tersebut baru memisahkan prediksi secara kasar. Selain itu, dari 50 posisi
+yang diisi model, 45 diisi dengan hanya tiga ID grafem yang paling sering muncul, sehingga model
+hampir tidak pernah mengusulkan grafem langka. Konteks bigram juga pendek, dan uji
+hanya dilakukan pada celah satu karakter yang terisolasi.
+
+\subsection{Perbandingan dan Posisi Penelitian}
+\label{subsec:perbandingan}
+
+Tabel \ref{tab:terkait} merangkum data, metode, hasil, dan keterbatasan setiap
+penelitian. Tabel \ref{tab:aspek-terkait} kemudian membandingkan penelitian-penelitian
+tersebut pada enam aspek yang menjadi kebutuhan penelitian ini.
+
+\begin{longtable}{p{0.15\textwidth} p{0.14\textwidth} p{0.19\textwidth} p{0.17\textwidth} p{0.19\textwidth}}
+\caption{Ringkasan penelitian terkait}\label{tab:terkait}\\
+\hline
+\textbf{Penelitian} & \textbf{Aksara/\allowbreak media} & \textbf{Data dan metode} & \textbf{Hasil} & \textbf{Keterbatasan}\\
+\hline\endfirsthead
+\hline
+\textbf{Penelitian} & \textbf{Aksara/\allowbreak media} & \textbf{Data dan metode} & \textbf{Hasil} & \textbf{Keterbatasan}\\
+\hline\endhead
+\cite{santoso2020kawi} & Kawi, lempeng tembaga & 69 potongan lempeng, augmentasi menjadi 1.518; YOLOv3-tiny, 657 kelas & mAP validasi 97{,}17\%; akurasi uji 97{,}93\% & Satu prasasti; validasi dan uji dari lempeng yang sama; gagal pada Adan-Adan dan Munduan \\
+\cite{santoso2024augmentasi} & Kawi, lempeng tembaga & 3 citra (285 label), 19 teknik augmentasi menjadi 60 citra (4.975 label) & Studi persiapan data & Satu lempeng; tanpa eksperimen pelatihan sendiri \\
+\cite{prasetiadi2023nusantara} & 10 aksara Nusantara termasuk Kawi & 87 citra Kawi dari tulisan tangan, sumber daring, dan render \textit{font} Noto; CNN, ConvMixer, ViT & Jenis aksara 96\%; karakter 93--100\% & Bukan citra prasasti; augmentasi sebelum pembagian data \\
+\cite{utama2025kawi} & Kawi, prasasti Singhasari & 33 pola konsonan; morfologi dan \textit{backpropagation} & 98{,}6\% dan 97{,}5\% & Mengukur jumlah objek, bukan kebenaran pengenalan \\
+\cite{saleh2019kawi} & Kawi, tulisan tangan modern & 8 penulis, 39 kelas, 3.315 citra latih; CNN & Akurasi uji 89\% (latih 100\%) & Bukan citra prasasti; indikasi \textit{overfitting} \\
+\cite{kesiman2018benchmark} & Bali, Sunda, Khmer, lontar & \textit{Benchmark} DIA hingga transliterasi & \textit{Baseline} berbagai tugas & Media lontar \\
+\cite{permanasari2026osmd} & Sunda Kuno, kertas & 1.300 sampel tingkat kata, 5 kelas konsonan; HOG+SVM dan CNN & Akurasi 0{,}842 & Satu naskah; satu anotator; tanpa diakritik \\
+\cite{hadi2025digital} & Sunda Kuno, lontar & 3.527 glif, 52 kelas; segmentasi poligon; MobileNetV2 & Top-1 88{,}5\%; $\kappa$ 0{,}87 & Tanpa model konteks \\
+\cite{khalane2026inscriptionocr} & Brahmi Asoka, batu & 253.800 citra sintetis, 564 kelas; ResNet-50 & 100\% pada uji sintetis & Tanpa uji kuantitatif pada citra nyata \\
+\cite{rijhwani2020ocr} & Bahasa terancam punah, buku & Koreksi dengan terjemahan pendamping & Galat turun 34\% & Memerlukan terjemahan pada dokumen yang sama \\
+\cite{rijhwani2021lexically} & Bahasa terancam punah, buku & Seq2seq, \textit{self-training}, leksikon & Galat turun 15--29\% & Bukan aksara historis \\
+\cite{maheshwari2022sanskrit} & Sanskerta, buku cetak & ByT5 dan SLP1 & CER/WER membaik sekitar 23 poin & Data cetak modern \\
+\cite{assael2022ithaca} & Yunani kuno & Restorasi berbasis Transformer & 62\%; dengan sejarawan 72\% & Bukan pengenalan citra \\
+\cite{zahra2026singapore} & Kawi Akhir, batu & Bigram dan Viterbi pada ID grafem (397 posisi terbaca) & Akurasi pemulihan 0{,}533 (abstrak menyebutnya \textit{error}) & Restorasi celah, bukan koreksi OCR; bias ke grafem sering \\
+\hline
+\end{longtable}
+
+\begin{table}[htbp]
+\caption{Perbandingan aspek penelitian terkait}
+\label{tab:aspek-terkait}
+\small
+\begin{threeparttable}
+\begin{tabular}{l c c c c c c}
+\hline
+\textbf{Penelitian} & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} & \textbf{E} & \textbf{F}\\
+\hline
+\textcite{santoso2020kawi}           & $\checkmark$ & -- & $\circ$ & -- & -- & -- \\
+\textcite{santoso2024augmentasi}     & $\checkmark$ & -- & -- & -- & -- & -- \\
+\textcite{utama2025kawi}             & $\checkmark$ & -- & -- & -- & -- & -- \\
+\textcite{saleh2019kawi}             & -- & -- & -- & -- & -- & -- \\
+\textcite{prasetiadi2023nusantara}   & -- & -- & -- & $\checkmark$ & -- & -- \\
+\textcite{kesiman2018benchmark}      & -- & $\checkmark$ & -- & -- & -- & -- \\
+\textcite{permanasari2026osmd}       & -- & -- & -- & -- & -- & -- \\
+\textcite{hadi2025digital}           & -- & -- & -- & -- & -- & $\circ$ \\
+\textcite{khalane2026inscriptionocr} & -- & $\circ$ & -- & $\checkmark$ & -- & -- \\
+\textcite{rijhwani2020ocr}           & -- & $\checkmark$ & -- & -- & $\checkmark$ & -- \\
+\textcite{rijhwani2021lexically}     & -- & $\checkmark$ & -- & -- & $\checkmark$ & -- \\
+\textcite{maheshwari2022sanskrit}    & -- & $\checkmark$ & -- & -- & $\checkmark$ & -- \\
+\textcite{assael2022ithaca}          & $\circ$ & $\checkmark$ & -- & -- & $\checkmark$ & $\checkmark$ \\
+\textcite{zahra2026singapore}        & $\circ$ & $\checkmark$ & -- & -- & $\checkmark$ & $\checkmark$ \\
+\hline
+Penelitian ini (direncanakan)        & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+\hline
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item A: objek berupa prasasti nyata; B: keluaran berupa urutan teks; C: evaluasi
+  lintas prasasti atau lintas sumber; D: data sintetis; E: konteks bahasa atau koreksi
+  kontekstual; F: skor kepercayaan atau hipotesis berperingkat.
+\item $\checkmark$: diterapkan; $\circ$: sebagian (A: objek prasasti, tetapi masukan
+  berupa teks hasil transkripsi, bukan citra; B: karakter dikenali satu per satu lalu
+  dirangkai menjadi alih aksara; C: dilaporkan secara kualitatif; F: akurasi Top-3
+  dilaporkan, tetapi tidak dipakai untuk menyatakan ketidakpastian);
+  --: tidak diterapkan atau tidak dilaporkan.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Berdasarkan Tabel \ref{tab:aspek-terkait}, penelitian terdahulu dapat dibagi menjadi
+dua kelompok yang hampir tidak beririsan. Kelompok pertama (baris atas) bekerja pada
+citra prasasti, naskah, atau render \textit{font}, tetapi sebagian besar berhenti pada
+tingkat glif atau kotak deteksi dan tidak memanfaatkan konteks bahasa. Pengecualiannya
+adalah tugas transliterasi kata pada \textcite{kesiman2018benchmark}. Kelompok kedua (baris bawah) memanfaatkan konteks bahasa dan, pada dua
+penelitian, menyatakan ketidakpastian, tetapi bekerja pada teks, bukan citra. Perbedaan
+kedua kelompok diuraikan menurut lima aspek berikut.
+\begin{enumerate}
+  \item \textbf{Sumber data dan media.} Sebagian penelitian Kawi memakai citra prasasti
+        nyata, tetapi dari satu atau sedikit prasasti \cite{santoso2020kawi,
+        santoso2024augmentasi}, sedangkan yang lain memakai tulisan tangan modern atau
+        render \textit{font} \cite{saleh2019kawi, prasetiadi2023nusantara}.
+        Penelitian naskah memiliki data lebih banyak dan protokol anotasi yang lebih baik
+        \cite{kesiman2018benchmark, hadi2025digital}, tetapi pada media yang kontrasnya
+        lebih tinggi. Penelitian koreksi memakai buku cetak
+        \cite{rijhwani2021lexically, maheshwari2022sanskrit}. Sementara itu, korpus alih aksara
+        prasasti Nusantara berskala ratusan berkas yang dapat dibaca mesin telah tersedia
+        \cite{dharma2026nusantara}, tetapi belum dimanfaatkan oleh penelitian pengenalan
+        Kawi mana pun yang dikaji (Subbab \ref{subsec:korpus}).
+  \item \textbf{Unit keluaran.} Penelitian Kawi berbasis citra menghasilkan label glif
+        atau kotak deteksi. Di luar Kawi, \textcite{kesiman2018benchmark} mencakup
+        transliterasi kata pada lontar, dan \textcite{khalane2026inscriptionocr}
+        merangkai karakter yang dikenali menjadi alih aksara. Semua penelitian berbasis
+        teks bekerja pada urutan. Belum ada penelitian Kawi yang dikaji yang menghasilkan
+        urutan titik kode Unicode, padahal
+        keluaran dalam bentuk ini diperlukan agar dapat dihubungkan dengan model bahasa
+        dan dibandingkan dengan edisi epigrafis.
+  \item \textbf{Protokol evaluasi.} Penelitian pengenalan Kawi dievaluasi pada prasasti
+        yang sama dengan data latih, dan satu-satunya laporan lintas prasasti bersifat
+        kualitatif \cite{santoso2020kawi}. Penelitian data sintetis dievaluasi pada data
+        sintetis \cite{khalane2026inscriptionocr} atau pada data validasi yang dibagi
+        setelah augmentasi \cite{prasetiadi2023nusantara}.
+        \textcite{utama2025kawi}
+        memakai metrik yang tidak mengukur kebenaran pengenalan.
+        Akibatnya, angka-angka akurasi di atas 97\% tidak menggambarkan kinerja yang dapat
+        diharapkan pada prasasti baru.
+  \item \textbf{Pemanfaatan konteks.} Konteks bahasa terbukti menurunkan kesalahan pada
+        bahasa minim data \cite{rijhwani2020ocr, rijhwani2021lexically,
+        maheshwari2022sanskrit}, tetapi belum pernah digunakan pada keluaran pengenalan
+        Kawi.
+  \item \textbf{Penanganan ketidakpastian.} Ketidakpastian terutama dinyatakan oleh
+        penelitian restorasi, baik melalui hipotesis berperingkat \cite{assael2022ithaca}
+        maupun skor margin yang akurasinya cenderung meningkat pada kuintil kepercayaan
+        yang lebih tinggi \cite{zahra2026singapore}. \textcite{hadi2025digital}
+        melaporkan akurasi Top-3, tetapi tidak memakainya untuk menyatakan
+        ketidakpastian. Tidak ada penelitian koreksi pasca-OCR yang dikaji yang
+        membedakan kesalahan pengenalan dari pembacaan yang memang tidak pasti dalam
+        edisi.
+\end{enumerate}
+
+Perbandingan tersebut menghasilkan tiga celah penelitian. Pertama, penelitian pengenalan Kawi pada
+citra prasasti nyata masih dievaluasi pada prasasti yang sama dengan data latih, sehingga
+generalisasi lintas prasasti dan lintas periode belum terukur secara sistematis, padahal
+kegagalannya telah dilaporkan \cite{santoso2020kawi}. Kedua, data sintetis untuk aksara
+kuno, termasuk render \textit{font} Kawi, telah dipakai \cite{prasetiadi2023nusantara,
+khalane2026inscriptionocr}, tetapi kesenjangan sintetis-ke-nyata pada citra prasasti
+belum dikuantifikasi. Ketiga, metode koreksi pasca-OCR untuk
+bahasa minim data telah berkembang \cite{rijhwani2020ocr, rijhwani2021lexically,
+maheshwari2022sanskrit}, tetapi sepengetahuan penulis belum diterapkan pada keluaran
+pengenalan aksara Kawi, dan belum ada yang secara eksplisit membedakan kesalahan
+pengenalan dari ketidakpastian pembacaan yang tercatat dalam edisi epigrafis
+\cite{balogh2020dharma, griffiths2025earliest}.
+% TODO: dokumentasikan strategi pencarian literatur (basis data, kata kunci, tanggal)
+% sebelum klaim kebaruan ini difinalkan.
+
+Penelitian ini menggabungkan pendekatan kedua kelompok. Dari kelompok pertama, penelitian ini mengambil pengenalan pada citra prasasti nyata,
+lalu memperluasnya menjadi pengenalan tingkat baris dengan keluaran Unicode yang
+dievaluasi lintas prasasti, serta memanfaatkan data sintetis dengan pengukuran
+kesenjangan domain. Dari kelompok kedua, penelitian ini mengambil koreksi kontekstual dan
+penyajian hipotesis berperingkat. Koreksi utamanya berupa penilaian ulang kandidat
+\textit{beam search} dengan $n$-gram karakter, sedangkan ByT5 yang disetel ulang pada alih
+aksara Latin menjadi pembanding \cite{xue2022byt5, maheshwari2022sanskrit}. Kedua metode
+koreksi tersebut dievaluasi dengan CER, laju koreksi keliru, dan jumlah sisipan palsu,
+sedangkan skor kepercayaannya dievaluasi melalui kalibrasi.
