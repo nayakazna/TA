@@ -1,0 +1,16 @@
+% Jadwal TA bagian 1 (Okt--Des 2026): fase penyusunan proposal. Satuan waktu adalah minggu
+% kalender (Senin--Minggu); sebuah minggu masuk ke bulan tempat hari Seninnya jatuh
+% (Okt 4, Nov 5, Des 4 minggu = slot 1--13). Bar berakhir pada minggu tenggat:
+% Bab II 20 Okt (slot 3), Bab I 10 Nov (slot 6), Bab III 1 Des (slot 9),
+% Proposal TA 16 Des (slot 11), seminar proposal 28 Des--15 Jan (slot 13 dan berlanjut
+% ke Jan minggu 1--2 pada bagian 2).
+\input{diagrams/gantt-style}
+\begin{ganttchart}{1}{13}
+  \gantttitle{Okt}{4} \gantttitle{Nov}{5} \gantttitle{Des}{4} \\
+  \gantttitlelist{1,2,3,4,1,2,3,4,5,1,2,3,4}{1} \\
+  \ganttbar{P1 Studi literatur}{1}{3} \\
+  \ganttbar{P2 Perumusan topik TA}{4}{6} \\
+  \ganttbar{P3 Analisis dan perancangan solusi}{7}{9} \\
+  \ganttbar{P4 Penyusunan proposal TA}{10}{11} \\
+  \ganttbar{P5 Seminar proposal TA}{13}{13}
+\end{ganttchart}
