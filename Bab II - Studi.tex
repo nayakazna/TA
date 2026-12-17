@@ -136,16 +136,12 @@ artikulasi}
 \end{threeparttable}
 \end{table}
 
-\begin{table}[htbp]
-\caption{Sandhangan (tanda tambahan) dan angka Kawi, dicontohkan pada konsonan
-\textit{ka}}
-\label{tab:kawi-sandhangan}
-\centering
-\footnotesize
+{\footnotesize
 \setlength{\tabcolsep}{2.5pt}
 \renewcommand{\arraystretch}{1.1}
-\begin{threeparttable}
-\begin{tabular}{l *{10}{>{\centering\arraybackslash}m{1.02cm}}}
+\begin{longtable}{l *{10}{>{\centering\arraybackslash}m{1.02cm}}}
+\caption{Sandhangan (tanda tambahan) dan angka Kawi, dicontohkan pada konsonan \textit{ka}}
+\label{tab:kawi-sandhangan}\\
 \toprule
 \begin{tabular}[c]{@{}l@{}}\textbf{Sandhangan}\\\textbf{swara}\\\scriptsize(tanda vokal)\end{tabular}
   & \kawisel{𑼒}{ka\textsuperscript{a}}{11F12}
@@ -194,30 +190,34 @@ artikulasi}
   & \kawisel{𑽘}{8}{11F58}
   & \kawisel{𑽙}{9}{11F59} \\
 \bottomrule
-\end{tabular}
-\begin{tablenotes}\footnotesize
-\item Angka di bawah transliterasi adalah titik kode tanda yang ditambahkan.
-\item \textsuperscript{a}Kode \texttt{11F12} pada kolom pertama adalah konsonan \textit{ka}
+\end{longtable}
+\vspace{-6pt}
+\begin{flushleft}\footnotesize\setlength{\parskip}{2pt}
+\par Angka di bawah transliterasi adalah titik kode tanda yang ditambahkan.
+\par \textsuperscript{a}Kode \texttt{11F12} pada kolom pertama adalah konsonan \textit{ka}
   tanpa tanda.
-\item \textsuperscript{b}Bentuk alternatif tanda \textit{ā} (U+11F35), dikodekan tersendiri
+\par \textsuperscript{b}Bentuk alternatif tanda \textit{ā} (U+11F35), dikodekan tersendiri
   untuk menghindari kerancuan bentuk.
-\item Tanda vokal \textit{o} dan \textit{au} tidak memiliki titik kode sendiri dan dikodekan
+\par Tanda vokal \textit{o} dan \textit{au} tidak memiliki titik kode sendiri dan dikodekan
   sebagai tanda \textit{e} atau \textit{ai} yang diikuti tanda \textit{ā}. Repha
   (\textit{rka}) dikodekan sebelum konsonan yang ditumpanginya, sedangkan gugus
   (\textit{kṣa}) dibentuk dengan penghubung gugus (U+11F42) sebelum konsonan kedua
   \cite{unicode2022v15}.
-\end{tablenotes}
-\end{threeparttable}
-\end{table}
+\end{flushleft}
+}
 
-\begin{table}[htbp]
+{\small
+\begin{longtable}{c l p{0.27\textwidth} p{0.34\textwidth}}
 \caption{Contoh pengodean Unicode aksara Kawi}
-\label{tab:unicode-kawi}
-\small
-\begin{tabular}{c l p{0.27\textwidth} p{0.34\textwidth}}
+\label{tab:unicode-kawi}\\
 \hline
 \textbf{Glif} & \textbf{Translit.} & \textbf{Urutan titik kode} & \textbf{Keterangan}\\
 \hline
+\endfirsthead
+\hline
+\textbf{Glif} & \textbf{Translit.} & \textbf{Urutan titik kode} & \textbf{Keterangan}\\
+\hline
+\endhead
 \kawi{𑼒} & \textit{ka} & \texttt{11F12} & Konsonan dasar dengan vokal inheren \textit{a} \\
 \kawi{𑼒𑼶} & \textit{ki} & \texttt{11F12 11F36} & Tanda vokal \textit{i} di atas konsonan \\
 \kawi{𑼒𑼸} & \textit{ku} & \texttt{11F12 11F38} & Tanda vokal \textit{u} di bawah konsonan \\
@@ -229,11 +229,10 @@ artikulasi}
 \kawi{𑼯𑽂𑼬𑼷} & \textit{śrī} & \texttt{11F2F 11F42 11F2C 11F37} & Satu gugus visual, empat titik kode, tiga huruf Latin \\
 \kawi{𑼤𑼂𑼪} & \textit{dharma} & \texttt{11F24 11F02 11F2A} & \textit{Repha} (\textit{r}) ditulis di atas \textit{ma}, tetapi dikodekan sebelumnya \\
 \hline
-\end{tabular}
-\begin{flushleft}\footnotesize
-Titik kode ditulis tanpa awalan U+ dan glif dirender dengan \textit{font} Noto Sans Kawi.
-\end{flushleft}
-\end{table}
+\end{longtable}
+\vspace{-6pt}
+{\footnotesize Titik kode ditulis tanpa awalan U+ dan glif dirender dengan \textit{font} Noto Sans Kawi.\par}
+}
 
 Tabel \ref{tab:unicode-kawi} menunjukkan tiga hal yang berdampak pada rancangan sistem.
 Pertama, jumlah titik kode, jumlah glif yang tampak, dan jumlah huruf alih aksara Latin
@@ -751,31 +750,21 @@ Viterbi, dan mencatat bahwa model cenderung mengisi celah dengan simbol yang ser
 muncul sehingga grafem langka hampir tidak pernah diusulkan.
 
 \subsection{Pendekatan Neural}
-Penelitian koreksi pasca-OCR pada bahasa minim data banyak memakai model neural, misalnya
-untuk bahasa terancam punah \cite{rijhwani2020ocr, rijhwani2021lexically} dan Sanskerta
-\cite{maheshwari2022sanskrit}. Salah satu model yang dipakai adalah ByT5
-\cite{xue2022byt5}, yaitu model Transformer \textit{encoder}--\textit{decoder} multibahasa
-yang memproses teks langsung sebagai urutan \textit{byte} UTF-8, tanpa \textit{tokenizer}
-dan tanpa kosakata subkata. Dengan demikian, ByT5 tidak menghadapi kata di luar kosakata,
-dan salah eja hanya mengubah sedikit unsur masukan. Menurut \textcite{xue2022byt5}, ByT5
-lebih tahan terhadap derau tingkat karakter daripada mT5, sifat yang sesuai dengan galat
-OCR berupa substitusi, penghapusan, dan penyisipan karakter. \textcite{maheshwari2022sanskrit}
-memakai ByT5 untuk koreksi pasca-OCR Sanskerta dan memperoleh hasil terbaik ketika teks
-dinyatakan dalam SLP1, yaitu skema alih aksara Sanskerta yang hanya memakai huruf ASCII.
+Penelitian koreksi pasca-OCR pada bahasa minim data banyak memakai model neural
+\cite{rijhwani2020ocr, rijhwani2021lexically, maheshwari2022sanskrit}. Salah satunya adalah
+ByT5 \cite{xue2022byt5}, yaitu model Transformer \textit{encoder}--\textit{decoder} yang
+memproses teks langsung sebagai urutan \textit{byte} UTF-8 tanpa \textit{tokenizer}, sehingga
+tidak menghadapi kata di luar kosakata. ByT5 lebih tahan terhadap derau tingkat karakter
+daripada mT5 \cite{xue2022byt5}, dan memberikan hasil terbaik pada koreksi pasca-OCR
+Sanskerta ketika teks dinyatakan dalam SLP1 \cite{maheshwari2022sanskrit}.
 
-Penelitian ini memakai ByT5 sebagai pembanding bagi koreksi utama, yaitu penilaian ulang
-kandidat \textit{beam search} dengan model bahasa $n$-gram karakter
-(Persamaan \ref{eq:rescoring}). ByT5 disetel ulang (\textit{fine-tuning}) sebagai korektor
-\textit{sequence-to-sequence} (seq2seq) yang menerima keluaran pengenal dan menghasilkan
-teks terkoreksi. Masukan dan keluarannya berupa alih aksara Latin, bukan Unicode Kawi,
-karena dua alasan. Pertama, blok Kawi baru tersedia sejak Unicode 15.0
-\cite{unicode2022v15}, sehingga teks beraksara Kawi hampir tidak pernah dijumpai ByT5
-selama pelatihan awal, sedangkan huruf Latin berdiakritik lazim dijumpai. Selain itu,
-setiap titik kode Kawi memerlukan empat \textit{byte} UTF-8, sedangkan huruf alih aksara
-memerlukan satu hingga tiga \textit{byte}. Kedua, konversi antara alih aksara DHARMA dan
-Unicode Kawi sebagian besar dapat dilakukan dengan aturan (Subbab \ref{subsec:korpus}),
-sehingga keluaran korektor dapat dikembalikan ke Unicode Kawi. Pilihan ini sejalan dengan
-temuan \textcite{maheshwari2022sanskrit} pada masukan SLP1.
+Penelitian ini memakai ByT5 sebagai pembanding bagi penilaian ulang kandidat \textit{beam
+search} dengan model bahasa $n$-gram karakter (Persamaan \ref{eq:rescoring}). ByT5 disetel
+ulang sebagai korektor \textit{sequence-to-sequence} (seq2seq) pada alih aksara Latin, bukan
+Unicode Kawi, karena blok Kawi baru tersedia sejak Unicode 15.0 \cite{unicode2022v15}
+sehingga hampir tidak pernah dijumpai ByT5 saat pelatihan awal, dan konversi alih aksara
+DHARMA ke Unicode Kawi sebagian besar dapat dilakukan dengan aturan
+(Subbab \ref{subsec:korpus}).
 % Disimpan untuk buku TA (arahan dosen pembimbing), tidak ditampilkan di proposal:
 % Gambar \ref{fig:koreksi} membandingkan alur kedua metode koreksi tersebut.
 % TODO: verifikasi bahwa konversi Latin<->Unicode memang satu-satu untuk seluruh korpus
@@ -783,19 +772,15 @@ temuan \textcite{maheshwari2022sanskrit} pada masukan SLP1.
 % TODO: tetapkan apakah masukan ByT5 hanya hipotesis teratas atau beberapa kandidat
 % beam, lapisan teks DHARMA yang dipakai sebagai sasaran, dan pastikan teks prasasti
 % uji dikeluarkan dari data latih $n$-gram maupun ByT5.
-
 % \input{diagrams/koreksi}
 
-Risiko utama pendekatan ini adalah normalisasi berlebihan. Penilaian ulang pada
-Persamaan \ref{eq:rescoring} hanya memilih di antara kandidat yang dihasilkan pengenal,
-sedangkan korektor seq2seq dapat menulis ulang karakter apa pun, termasuk yang sudah benar,
-ke bentuk yang lebih sering dijumpai pada data latih. Pada lapisan diplomatik, perubahan
-semacam ini dapat menghapus ejaan asli yang sah, misalnya mengubah \textit{karaṇa}
-menjadi \textit{kāraṇa} (Tabel \ref{tab:tanda-edisi}), atau menyisipkan karakter yang
-tidak ada pada masukan. Karena itu, ByT5 dievaluasi dengan CER, FCR
-(Persamaan \ref{eq:fcr}), dan jumlah sisipan palsu (Subbab \ref{sec:metrik}) agar
-penurunan CER yang dicapainya dapat dibandingkan dengan jumlah karakter benar yang
-dirusaknya.
+Risiko utama pendekatan ini adalah normalisasi berlebihan. Korektor seq2seq dapat menulis
+ulang karakter apa pun, termasuk yang sudah benar, ke bentuk yang lebih sering dijumpai pada
+data latih, misalnya mengubah \textit{karaṇa} menjadi \textit{kāraṇa}
+(Tabel \ref{tab:tanda-edisi}), padahal penilaian ulang hanya memilih di antara kandidat
+pengenal. Karena itu, ByT5 dievaluasi dengan CER, FCR (Persamaan \ref{eq:fcr}), dan jumlah
+sisipan palsu (Subbab \ref{sec:metrik}) agar penurunan CER dapat dibandingkan dengan jumlah
+karakter benar yang dirusaknya.
 % Disimpan di luar proposal. Pasangan latih ByT5 dibangkitkan dari teks DHARMA: teks edisi
 % sebagai sasaran, dan masukannya teks yang sama dengan derau sintetis (substitusi,
 % penghapusan, penyisipan) yang meniru matriks kebingungan pengenal pada data validasi.
@@ -899,58 +884,43 @@ hanya tampak pada jumlah sisipan palsu.
 \label{subsec:terkait-kawi}
 
 \textcite{santoso2020kawi} merupakan penelitian yang paling dekat dengan penelitian ini.
-Penelitian tersebut melatih YOLOv3-tiny dengan 657 kelas karakter, termasuk kombinasi
-karakter, pada 1.518 citra hasil augmentasi dari 69 potongan lempeng Prasasti Waruṅgahan
-(1305 M). Hasilnya adalah mAP 97{,}17\% pada 207 citra validasi dan akurasi rata-rata
-97{,}93\% pada 23 citra uji. Angka tersebut perlu ditafsirkan dengan hati-hati karena tiga
-hal. Pertama, data validasi dan uji berasal dari lempeng yang sama dengan data latih, bahkan
-dari hasil augmentasi citra yang sama, sehingga angka tersebut mengukur kemampuan mengenali
-kembali tulisan yang sudah dilihat dan bukan kemampuan membaca prasasti baru. Kedua,
-akurasi dihitung dengan $(TP+TN)/(TP+TN+FP+FN)$, padahal \textit{true negative} tidak
-terdefinisi dengan jelas pada deteksi objek, sehingga angka ini tidak dapat dibandingkan
-dengan mAP maupun CER. Ketiga, pada uji tambahan dengan dua prasasti lain, model gagal
-mendeteksi banyak karakter, dan penulisnya mengaitkannya dengan perbedaan gaya penulisan.
-Temuan ini merupakan bukti empiris terkuat tentang masalah lintas prasasti, tetapi hanya
-dilaporkan secara kualitatif dan penyebabnya belum diuji secara terkontrol. Selain itu,
-keluarannya berupa kotak dan label kelas sehingga belum dapat dibandingkan dengan edisi
-epigrafis, dan kombinasi karakter yang tidak ada pada data latih tidak dapat dikenali.
+YOLOv3-tiny dilatih dengan 657 kelas karakter pada 1.518 citra hasil augmentasi dari 69
+potongan lempeng Prasasti Waruṅgahan, dengan mAP 97{,}17\% pada validasi dan akurasi
+97{,}93\% pada 23 citra uji. Angka ini mengukur pengenalan ulang tulisan yang sudah dilihat,
+karena data validasi dan uji berasal dari lempeng dan citra asal yang sama dengan data
+latih. Akurasinya juga dihitung dengan $(TP+TN)/(TP+TN+FP+FN)$, yang tidak terdefinisi jelas
+pada deteksi objek sehingga tidak dapat dibandingkan dengan mAP maupun CER. Pada dua prasasti
+lain, model gagal mendeteksi banyak karakter, yang dikaitkan penulisnya dengan perbedaan gaya
+penulisan, tetapi hanya dilaporkan secara kualitatif. Keluarannya pun berupa kotak dan kelas,
+bukan urutan teks yang dapat dibandingkan dengan edisi epigrafis.
 
-\textcite{santoso2024augmentasi} melanjutkan penelitian tersebut dengan berfokus pada
-persiapan data. Dari 3 citra salah satu lempeng Waruṅgahan (285 label), 19 teknik
-augmentasi menghasilkan 60 citra (4.975 label), tanpa membalik citra karena dapat
-mengubah identitas glif. Penelitian ini tidak memuat eksperimen pelatihan sendiri,
-sehingga pengaruh augmentasi terhadap kinerja belum diukur, dan seluruh sampelnya tetap
-berasal dari satu lempeng.
+\textcite{santoso2024augmentasi} memperbanyak 3 citra dari satu lempeng (285 label) menjadi
+60 citra (4.975 label) dengan 19 teknik augmentasi. Penelitian ini tidak memuat eksperimen
+pelatihan, sehingga pengaruh augmentasi belum terukur, dan seluruh sampelnya tetap berasal
+dari satu gaya penulisan.
 
-\textcite{utama2025kawi} mendeteksi huruf Kawi pada citra dari prasasti Singhasari dengan
-ekstraksi fitur morfologis dan jaringan saraf \textit{backpropagation}. Model dilatih pada
-pola 33 konsonan dan diuji pada citra berisi 7 dan 10 aksara, dengan akurasi 98{,}6\% dan
-97{,}5\%. Akurasi tersebut dihitung dari kecocokan antara jumlah objek yang terdeteksi dan
-jumlah aksara sebenarnya, bukan dari kebenaran kelas setiap aksara, sehingga sistem yang
-salah mengenali seluruh aksara tetap dapat memperoleh akurasi tinggi.
+\textcite{utama2025kawi} mendeteksi huruf Kawi pada citra prasasti Singhasari dengan fitur
+morfologis dan jaringan saraf \textit{backpropagation}, dengan akurasi 98{,}6\% dan 97{,}5\%
+pada dua citra uji. Angka ini dihitung dari kecocokan jumlah objek yang terdeteksi dengan
+jumlah aksara, bukan dari kebenaran kelas, sehingga tidak mengukur pengenalan.
 
-\textcite{saleh2019kawi} mengklasifikasikan aksara Kawi tulisan tangan modern ke dalam 39
-kelas dengan CNN, menggunakan 3.315 citra latih dan 390 citra uji dari delapan penulis.
-Akurasi latih mencapai 100\% dan akurasi uji 89\%, yang mengindikasikan \textit{overfitting}.
-Selain itu, citra tinta di atas kertas berbeda jauh dari pahatan pada batu atau logam, baik
-dari segi tekstur, kontras, maupun gaya huruf, sehingga hasilnya tidak dapat dipindahkan
-langsung ke citra prasasti.
+\textcite{saleh2019kawi} mengklasifikasikan 39 kelas aksara Kawi tulisan tangan modern dengan
+CNN, dengan akurasi latih 100\% dan uji 89\% yang mengindikasikan \textit{overfitting}. Citra
+tinta di atas kertas juga berbeda jauh dari pahatan, sehingga hasilnya tidak dapat
+dipindahkan langsung ke citra prasasti.
 
-\textcite{prasetiadi2023nusantara} membangun model pengenalan untuk sepuluh aksara
-Nusantara, termasuk Kawi, dengan CNN, ConvMixer, dan Visual Transformer. Data Kawi berupa 87
-citra dari tulisan tangan, sumber daring, dan render \textit{font} Google Noto, yang
-diaugmentasi sekitar 20 kali lalu dibagi 80\% latih dan 20\% validasi. Akurasi mencapai 96\%
-untuk jenis aksara dan 93\% hingga hampir 100\% untuk karakter. Pembagian data dilakukan
-sesudah augmentasi, sehingga hasil augmentasi dari karakter yang sama dapat berada pada
-data latih maupun validasi dan akurasi lebih mencerminkan kemampuan mengenali kembali bentuk
-yang sudah dilihat. Penelitian ini paling dekat dengan rencana data sintetis penelitian ini
-karena memakai render \textit{font} Kawi, tetapi tidak memakai citra prasasti dan tidak
-menghasilkan urutan teks.
+\textcite{prasetiadi2023nusantara} mengenali sepuluh aksara Nusantara dengan CNN, ConvMixer,
+dan Visual Transformer, memakai 87 citra Kawi dari tulisan tangan, sumber daring, dan render
+\textit{font} Google Noto yang diaugmentasi sekitar 20 kali. Akurasinya 96\% untuk jenis
+aksara dan 93\% hingga hampir 100\% untuk karakter, tetapi data dibagi sesudah augmentasi
+sehingga validasi dapat terkontaminasi. Penelitian ini paling dekat dengan rencana data
+sintetis penelitian ini karena memakai render \textit{font} Kawi, tetapi tidak memakai citra
+prasasti dan tidak menghasilkan urutan teks.
 
-Tiga dari kelima penelitian tersebut memakai citra prasasti, masing-masing dari satu
-prasasti, sedangkan dua lainnya tidak memakai citra prasasti. Keluarannya berupa label glif
-atau kotak deteksi, tidak ada yang memanfaatkan konteks bahasa, dan tidak ada yang
-mengukur kinerja pada prasasti yang tidak dipakai dalam pelatihan.
+Dengan demikian, tiga dari kelima penelitian memakai citra prasasti, masing-masing dari satu
+prasasti. Keluarannya berupa label glif atau kotak deteksi, tidak ada yang memanfaatkan
+konteks bahasa, dan tidak ada yang mengukur kinerja pada prasasti yang tidak dipakai dalam
+pelatihan.
 
 \subsection{Pengenalan Aksara Nusantara dan India}
 \label{subsec:terkait-naskah}
@@ -958,173 +928,104 @@ mengukur kinerja pada prasasti yang tidak dipakai dalam pelatihan.
 Penelitian pada naskah dan dokumen cetak tidak berurusan dengan media prasasti, tetapi
 lebih matang secara metodologis dan memberikan pelajaran bagi penyusunan dataset dan model.
 
-\textcite{kesiman2018benchmark} menyusun \textit{benchmark} analisis citra dokumen untuk
-naskah lontar beraksara Bali, Sunda, dan Khmer. \textit{Benchmark} ini memecah masalah
-menjadi binarisasi, segmentasi baris, pengenalan glif terisolasi, dan transliterasi kata,
-masing-masing dengan data dan \textit{baseline} sendiri, sehingga metode yang berbeda dapat
-dibandingkan secara adil dan sumber kesalahan dapat dilacak ke tahap tertentu. Keterbatasannya
-terletak pada media, karena aksara pada lontar digores lalu dihitamkan sehingga kontrasnya
-relatif tinggi, sedangkan pahatan pada batu bergantung pada bayangan.
+\textcite{kesiman2018benchmark} menyusun \textit{benchmark} untuk lontar Bali, Sunda, dan
+Khmer yang memecah masalah menjadi binarisasi, segmentasi baris, pengenalan glif, dan
+transliterasi kata dengan protokol evaluasi seragam, sehingga sumber kesalahan dapat dilacak
+per tahap. Aksara lontar berkontras relatif tinggi, sedangkan pahatan bergantung pada
+bayangan.
 
-\textcite{permanasari2026osmd} membangun dataset \textit{ground truth} dari 10 halaman satu
-naskah Sunda Kuno berbahan kertas, berisi 1.300 sampel tingkat kata untuk lima kelas
-konsonan yang dianotasi oleh seorang filolog. CNN mencapai akurasi 0{,}842, mengungguli
-HOG+SVM (0{,}762), dan tanpa CLAHE akurasinya turun menjadi 0{,}801, sehingga prapemrosesan
-terbukti berpengaruh. Penelitian ini memiliki tiga keterbatasan. Pertama, diakritik
-(\textit{rarangken}) sengaja dihilangkan, padahal pada aksara \textit{abugida} diakritiklah
-yang membedakan \textit{ka}, \textit{ki}, dan \textit{ku} (Tabel \ref{tab:unicode-kawi}).
-Kedua, lima kelas hanya mencakup sebagian kecil inventaris aksara. Ketiga, data berasal dari
-satu naskah dan satu anotator, sehingga reliabilitas label dan kemampuan generalisasi tidak
-dapat diukur.
+\textcite{permanasari2026osmd} membangun dataset 1.300 sampel kata dari satu naskah Sunda
+Kuno untuk lima kelas konsonan. CNN mencapai akurasi 0{,}842 dan HOG+SVM 0{,}762, sedangkan
+tanpa CLAHE akurasinya 0{,}801. Diakritik sengaja dihilangkan, padahal pada aksara
+\textit{abugida} diakritiklah yang membedakan \textit{ka}, \textit{ki}, dan \textit{ku}, dan
+datanya hanya dari satu naskah dengan satu anotator.
 
-\textcite{hadi2025digital} merumuskan prosedur untuk naskah lontar Sunda Kuno, mulai dari
-akuisisi citra, segmentasi glif, anotasi oleh ahli, hingga pengindeksan dalam XML berbasis
-TEI. Dataset acuannya berisi 3.527 glif dari 10 halaman dalam 52 kelas. Segmentasi berbasis
-poligon mencapai akurasi 90{,}23\% pada ambang IoU $\geq 0{,}75$, kesepakatan antaranotator
-mencapai $\kappa = 0{,}87$, dan MobileNetV2 yang dilatih pada 2.500 glif mencapai akurasi
-Top-1 88{,}5\% dan Top-3 94{,}2\%. Prosedur ini layak dijadikan acuan penyusunan dataset
-karena reliabilitas labelnya diukur dan setiap glif disimpan bersama teks Unicode-nya.
-Namun, pengenalannya masih per suku kata tanpa informasi kontekstual yang dapat membedakan
-glif yang mirip, keterbatasan yang ditangani penelitian ini dengan koreksi kontekstual.
+\textcite{hadi2025digital} merumuskan prosedur dataset untuk lontar Sunda Kuno (3.527 glif,
+52 kelas) dengan segmentasi poligon berakurasi 90{,}23\% pada IoU $\geq 0{,}75$, kesepakatan
+antaranotator $\kappa = 0{,}87$, dan MobileNetV2 dengan Top-1 88{,}5\%. Prosedurnya layak
+diacu karena reliabilitas label diukur, tetapi pengenalannya masih per suku kata tanpa
+konteks.
 
-\textcite{mathew2024indic} membandingkan model berbasis CTC untuk pengenalan kata dan baris
-pada dokumen cetak dalam 13 bahasa India dengan 10 aksara, menggunakan dataset Mozhi yang
-berisi sekitar 120 ribu citra baris. CRNN, yaitu CNN untuk fitur visual yang diikuti BiLSTM,
-menjadi model terbaik pada hampir semua bahasa. Pada data uji tingkat baris, akurasi
-karakter (100 dikurangi CER) mencapai 97{,}4--99{,}5\% pada 12 bahasa dan 93{,}8\% pada
-Urdu. Akan tetapi, akurasi urutan, yaitu seluruh baris benar, hanya 53{,}9--87{,}3\% dan
-24{,}2\% pada Urdu, sehingga CER rendah tetap menyisakan banyak baris yang memuat kesalahan.
-Data uji berasal dari buku yang berbeda dari data latih, sehingga evaluasinya mendekati
-evaluasi lintas sumber. Penelitian ini menunjukkan bahwa pengenalan baris dengan CTC bekerja
-pada aksara India, tetapi datanya berupa buku cetak dengan keragaman \textit{font}, gaya,
-dan degradasi yang terbatas, sehingga hasilnya tidak dapat dipindahkan langsung ke pahatan.
+\textcite{mathew2024indic} melatih model CTC pada dataset Mozhi, yaitu sekitar 120 ribu citra
+baris cetak dalam 13 bahasa India. CRNN menjadi model terbaik, dengan akurasi karakter baris
+97{,}4--99{,}5\% (Urdu 93{,}8\%), tetapi akurasi baris utuh hanya 53{,}9--87{,}3\%. Hasil ini
+menunjukkan bahwa pengenalan baris dengan CTC bekerja pada aksara India, tetapi datanya
+berupa buku cetak dengan keragaman \textit{font} dan degradasi yang terbatas, sehingga tidak
+dapat dipindahkan langsung ke pahatan.
 
 \subsection{Data Sintetis untuk Aksara Historis}
 \label{subsec:terkait-sintetis}
 
-\textcite{khalane2026inscriptionocr} merupakan penelitian yang paling relevan untuk strategi
-data sintetis. Penelitian tersebut membangun 253.800 citra sintetis dalam 564 kelas untuk
+\textcite{khalane2026inscriptionocr} membangun 253.800 citra sintetis dalam 564 kelas untuk
 aksara Brahmi Asoka dengan merender \textit{font} NotoSansBrahmi, lalu menambahkan tekstur
-batu, lubang dan retakan, efek pahatan, rotasi, dan derau. ResNet-50 mencapai akurasi uji
-100\%. Namun, data uji dibangkitkan dengan proses yang sama dengan data latih, sehingga
-angka tersebut mengukur kemampuan mengenali keluaran generator dan bukan kemampuan membaca
-prasasti, dan kinerja pada citra nyata tidak dilaporkan secara kuantitatif. Pendekatan
-serupa dapat diterapkan pada Kawi dengan \textit{font} Noto Sans Kawi, tetapi untuk Kawi
-terdapat dua kesenjangan yang perlu diukur, yaitu kesenjangan render dan kesenjangan
-paleografis (Subbab \ref{sec:terbatas}).
+batu, retakan, efek pahatan, dan derau. ResNet-50 mencapai akurasi 100\%, tetapi pada data
+uji sintetis dari generator yang sama, dan kinerja pada citra nyata tidak dilaporkan secara
+kuantitatif. Pendekatan serupa dapat diterapkan pada Kawi dengan \textit{font} Noto Sans
+Kawi, tetapi perlu mengukur kesenjangan render dan kesenjangan paleografis
+(Subbab \ref{sec:terbatas}).
 
-\textcite{chung2026manchu} adalah penelitian yang paling langsung membandingkan data
-sintetis dan data nyata pada aksara historis. Penelitian ini mengenali citra kata aksara
-Manchu dengan 60.000 citra sintetis hasil render leksikon, 20.306 citra nyata dari buku
-cetak tahun 1733--1867, dan 753 citra uji dari tujuh sumber arsip yang terpisah dari data
-latih. Empat model, yaitu tiga model visi-bahasa dan satu CRNN, dilatih dengan data sintetis
-saja (SYN), data nyata saja (REAL), gabungan keduanya (JOINT), dan pelatihan awal pada
-data sintetis yang dilanjutkan dengan data nyata (SEQ). Hasilnya menunjukkan dua hal.
-Pertama, data sintetis saja kalah. Akurasi kata tertinggi pada SYN hanya 87{,}92\%, dan
-CRNN hanya mencapai 64{,}28\% dibandingkan 95{,}88\% pada REAL. Kedua, data sintetis tetap
-membantu ketika dipadukan dengan data nyata. Pada ketiga model visi-bahasa, JOINT dan SEQ
-mengungguli REAL, misalnya LLaMA dari 91{,}24\% menjadi 95{,}09\% dan 96{,}28\%, serta Qwen
-dari 70{,}92\% menjadi 85{,}39\% dan 86{,}99\%. Pada CRNN, penambahan data sintetis tidak
-meningkatkan akurasi (95{,}48\% pada JOINT dan 95{,}75\% pada SEQ terhadap 95{,}88\% pada
-REAL), sehingga pengaruhnya bergantung pada model. Penulisnya menyimpulkan bahwa data nyata
-paling menentukan, sedangkan data sintetis berfungsi melengkapinya. Keterbatasannya, evaluasi
-hanya pada tingkat kata, data nyata berasal dari satu sumber, setiap konfigurasi dilatih
-sekali, dan 75{,}7\% citra uji memiliki kata yang juga muncul pada data latih nyata. Hasil
-ini sejalan dengan rancangan penelitian ini yang mengukur model sintetis saja, model nyata
-saja, dan gabungan keduanya, tetapi pada tingkat baris dan citra prasasti.
+\textcite{chung2026manchu} paling langsung membandingkan data sintetis dan data nyata.
+Pengenalan kata aksara Manchu dilatih dengan 60.000 citra sintetis (SYN), 20.306 citra nyata
+(REAL), gabungan keduanya (JOINT), atau pelatihan awal sintetis lalu data nyata (SEQ), dan
+diuji pada 753 citra dari tujuh sumber arsip yang terpisah dari data latih. Data sintetis saja
+kalah, dengan akurasi kata tertinggi 87{,}92\% dan CRNN hanya 64{,}28\% dibandingkan 95{,}88\%
+pada REAL. Namun, data sintetis membantu ketika dipadukan dengan data nyata pada ketiga model
+visi-bahasa, misalnya LLaMA dari 91{,}24\% (REAL) menjadi 95{,}09\% (JOINT) dan 96{,}28\%
+(SEQ), meskipun tidak pada CRNN (95{,}75\% pada SEQ terhadap 95{,}88\%). Penelitian ini hanya
+pada tingkat kata dengan satu sumber data nyata, dan 75{,}7\% citra ujinya memiliki kata yang
+juga ada pada data latih. Hasilnya sejalan dengan rancangan penelitian ini, tetapi pada
+tingkat baris dan citra prasasti.
 
 \subsection{Koreksi Pasca-OCR untuk Bahasa Minim Data}
 \label{subsec:terkait-koreksi}
 
-\textcite{rijhwani2020ocr} merancang koreksi pasca-OCR untuk teks bahasa terancam punah
-dengan memanfaatkan terjemahan pada dokumen yang sama, dan menurunkan galat rata-rata 34\%.
-Metode ini mensyaratkan terjemahan pada dokumen yang sama, padahal terjemahan prasasti Kawi
-berada pada edisi yang terpisah dari citra dan tidak tersedia untuk prasasti yang belum
-disunting.
+\textcite{rijhwani2020ocr} menurunkan galat rata-rata 34\% pada teks bahasa terancam punah
+dengan memanfaatkan terjemahan pada dokumen yang sama, syarat yang tidak terpenuhi bagi
+prasasti Kawi karena terjemahan berada pada edisi yang terpisah dari citra.
+\textcite{rijhwani2021lexically} menghilangkan syarat tersebut dengan \textit{self-training}
+pada citra tanpa label dan dekoding berbasis leksikon, dengan penurunan galat relatif
+15--29\%. Dekoding berbasis leksikon sesuai dengan Kawi karena leksikon dapat disusun dari
+kamus dan edisi, tetapi leksikon yang tidak lengkap berisiko ``membetulkan'' kata langka yang
+benar, dan \textit{self-training} kurang bermanfaat karena citra prasasti sulit diperoleh.
 
-\textcite{rijhwani2021lexically} menghilangkan syarat tersebut melalui \textit{self-training}
-pada citra tanpa label dan dekoding yang dibatasi leksikon dengan \textit{weighted
-finite-state automata}, dengan penurunan galat relatif 15--29\%. Dekoding berbasis leksikon
-sesuai dengan Kawi karena leksikon dapat disusun dari kamus dan edisi yang ada, tetapi
-leksikon yang tidak lengkap berisiko ``membetulkan'' kata langka yang sebenarnya benar.
-\textit{Self-training} kurang bermanfaat karena citra prasasti sulit diperoleh, sedangkan
-teks edisinya relatif melimpah (Subbab \ref{subsec:korpus}).
+\textcite{maheshwari2022sanskrit} merilis dataset koreksi pasca-OCR Sanskerta dan menemukan
+bahwa ByT5 dengan SLP1 memberikan hasil terbaik, dengan perbaikan CER dan WER sekitar 23
+poin. Sanskerta juga muncul pada prasasti Kawi, tetapi datanya berasal dari buku cetak modern
+dengan galat OCR jauh lebih rendah daripada citra prasasti.
 
-\textcite{maheshwari2022sanskrit} merilis dataset koreksi pasca-OCR Sanskerta berskala besar
-dan menemukan bahwa ByT5 dengan SLP1 memberikan hasil terbaik, dengan perbaikan CER dan WER
-sekitar 23 poin. Temuan ini relevan karena Sanskerta juga muncul pada prasasti Kawi, tetapi
-datanya berasal dari buku cetak modern dengan tingkat kesalahan OCR yang jauh lebih rendah
-daripada citra prasasti.
-
-Ketiga penelitian tersebut mengevaluasi keluaran terhadap satu teks acuan dan tidak membahas
-bacaan yang tidak pasti pada acuan tersebut, padahal pada prasasti selisih dengan acuan tidak
-selalu berarti kesalahan (Subbab \ref{sec:edisi}).
+Ketiga penelitian tersebut mengevaluasi keluaran terhadap satu teks acuan tanpa membahas
+bacaan yang tidak pasti pada acuan, padahal pada prasasti selisih dengan acuan tidak selalu
+berarti kesalahan (Subbab \ref{sec:edisi}).
 % TODO: verifikasi pada bagian metode ketiga makalah tersebut.
 
 \subsection{Restorasi Teks Prasasti dan Penanganan Ketidakpastian}
 \label{subsec:terkait-restorasi}
 
 Restorasi mengisi bagian yang hilang secara fisik, berbeda dari koreksi pasca-OCR yang
-memperbaiki karakter yang tampak tetapi salah dikenali. Penelitian ini memusatkan perhatian
-pada koreksi, tetapi mengambil prinsip yang sama dari penelitian restorasi berikut, yaitu
-menyajikan hipotesis berperingkat beserta skor kepercayaan dan bukan satu jawaban pasti.
+memperbaiki karakter yang tampak tetapi salah dikenali. Penelitian ini berfokus pada koreksi,
+tetapi mengambil prinsip yang sama dari penelitian restorasi, yaitu menyajikan hipotesis
+berperingkat beserta skor kepercayaan dan bukan satu jawaban pasti.
 
-Ithaca \cite{assael2022ithaca} adalah model Transformer untuk restorasi teks, atribusi
-geografis, dan atribusi kronologis prasasti Yunani kuno. Akurasi restorasi model mencapai
-62\%, sejarawan yang bekerja sendiri 25\%, dan sejarawan yang dibantu model 72\%, ketika model
-menyajikan beberapa hipotesis berperingkat. Eksperimen ini membandingkan kerja dengan dan
-tanpa model, bukan penyajian berperingkat dengan penyajian satu jawaban, sehingga
-peningkatan tersebut tidak dapat diatribusikan khusus pada pemeringkatan. Ithaca juga bekerja
-pada teks yang sudah ditranskripsi dan bukan pada citra, dengan korpus yang jauh lebih besar
-daripada korpus Kawi.
+Ithaca \cite{assael2022ithaca} adalah model Transformer untuk restorasi teks prasasti Yunani.
+Akurasi restorasi model mencapai 62\%, sejarawan yang bekerja sendiri 25\%, dan sejarawan
+yang dibantu model yang menyajikan beberapa hipotesis berperingkat 72\%. Eksperimen ini
+membandingkan kerja dengan dan tanpa model, bukan penyajian berperingkat dengan satu jawaban,
+dan model bekerja pada teks yang sudah ditranskripsi, bukan pada citra.
 
-\textcite{zahra2026singapore} menerapkan restorasi pada Batu Singapura, prasasti batu pasir
-beraksara Kawi Akhir yang hancur diledakkan pada 1843. Masukan modelnya berupa transkripsi
-per baris dari litografi dan foto fragmen, dengan setiap grafem diberi ID kategorikal. Dari
-3.570 posisi pada 32 baris, hanya 397 posisi (11{,}1\%) yang terbaca. Model bigram atas ID
-grafem dan dekoding Viterbi mengisi celah pendek dengan akurasi pemulihan rata-rata 0{,}533
-pada uji dengan menutupi satu karakter terbaca secara acak (50 pengulangan), jauh di atas
-\textit{baseline} modus (0{,}106). Abstrak makalah tersebut menyebut angka yang sama sebagai
-\textit{error}, sehingga angka ini perlu dibaca dengan hati-hati. Ukuran kepercayaan berupa
-rasio log dua kandidat teratas menghasilkan akurasi per kuintil 0{,}261; 0{,}474; 0{,}435;
-0{,}720; dan 0{,}764. Akurasi cenderung meningkat tetapi tidak monoton, sehingga skor
-tersebut baru memisahkan prediksi secara kasar. Selain itu, 45 dari 50 posisi yang diisi
-model hanya memakai tiga ID grafem yang paling sering muncul, konteks bigram pendek, dan uji
-hanya dilakukan pada celah satu karakter yang terisolasi.
+\textcite{zahra2026singapore} memulihkan karakter pada Batu Singapura (Kawi Akhir) dengan
+model bigram atas ID grafem dan dekoding Viterbi. Hanya 397 dari 3.570 posisi (11{,}1\%) yang
+terbaca, dan akurasi pemulihan mencapai 0{,}533 pada uji penutupan satu karakter, jauh di atas
+\textit{baseline} modus (0{,}106), meskipun abstraknya menyebut angka ini sebagai
+\textit{error}. Akurasi per kuintil rasio log dua kandidat teratas naik dari 0{,}261 ke 0{,}764
+tetapi tidak monoton, sehingga skor ini baru memisahkan prediksi secara kasar. Model juga
+hampir tidak pernah mengusulkan grafem langka (45 dari 50 isian memakai tiga ID grafem), dan
+ujinya hanya pada celah satu karakter yang terisolasi.
 
 \subsection{Perbandingan dan Posisi Penelitian}
 \label{subsec:perbandingan}
 
-Tabel \ref{tab:terkait} merangkum data, metode, hasil, dan keterbatasan setiap
-penelitian. Tabel \ref{tab:aspek-terkait} kemudian membandingkan penelitian-penelitian
-tersebut pada enam aspek yang menjadi kebutuhan penelitian ini.
-
-\begin{longtable}{p{0.15\textwidth} p{0.14\textwidth} p{0.19\textwidth} p{0.17\textwidth} p{0.19\textwidth}}
-\caption{Ringkasan penelitian terkait}\label{tab:terkait}\\
-\hline
-\textbf{Penelitian} & \textbf{Aksara/\allowbreak media} & \textbf{Data dan metode} & \textbf{Hasil} & \textbf{Keterbatasan}\\
-\hline\endfirsthead
-\hline
-\textbf{Penelitian} & \textbf{Aksara/\allowbreak media} & \textbf{Data dan metode} & \textbf{Hasil} & \textbf{Keterbatasan}\\
-\hline\endhead
-\cite{santoso2020kawi} & Kawi, lempeng tembaga & 69 potongan lempeng, augmentasi menjadi 1.518; YOLOv3-tiny, 657 kelas & mAP validasi 97{,}17\%; akurasi uji 97{,}93\% & Satu prasasti; validasi dan uji dari lempeng yang sama; gagal pada dua prasasti lain \\
-\cite{santoso2024augmentasi} & Kawi, lempeng tembaga & 3 citra satu lempeng (285 label), 19 teknik augmentasi menjadi 60 citra (4.975 label) & Studi persiapan data & Hanya memakai satu lempeng dari satu prasasti; tanpa eksperimen pelatihan sendiri \\
-\cite{prasetiadi2023nusantara} & 10 aksara Nusantara termasuk Kawi & 87 citra Kawi dari tulisan tangan, sumber daring, dan render \textit{font} Noto; CNN, ConvMixer, ViT & Jenis aksara 96\%; karakter 93--100\% & Bukan citra prasasti; augmentasi sebelum pembagian data, sehingga validasi dapat terkontaminasi \\
-\cite{utama2025kawi} & Kawi, prasasti Singhasari & 33 pola konsonan; morfologi dan \textit{backpropagation} & 98{,}6\% dan 97{,}5\% & Mengukur jumlah objek, bukan kebenaran pengenalan \\
-\cite{saleh2019kawi} & Kawi, tulisan tangan modern & 8 penulis, 39 kelas, 3.315 citra latih; CNN & Akurasi uji 89\% (latih 100\%) & Bukan citra prasasti; indikasi \textit{overfitting} \\
-\cite{kesiman2018benchmark} & Bali, Sunda, Khmer, lontar & \textit{Benchmark} DIA hingga transliterasi & \textit{Baseline} berbagai tugas & Media lontar \\
-\cite{permanasari2026osmd} & Sunda Kuno, kertas & 1.300 sampel tingkat kata, 5 kelas konsonan; HOG+SVM dan CNN & Akurasi 0{,}842 & Satu naskah; satu anotator; tanpa diakritik \\
-\cite{hadi2025digital} & Sunda Kuno, lontar & 3.527 glif, 52 kelas; segmentasi poligon; MobileNetV2 & Top-1 88{,}5\%; $\kappa$ 0{,}87 & Tanpa model konteks \\
-\cite{mathew2024indic} & 13 bahasa India (10 aksara), buku cetak & Dataset Mozhi, sekitar 120 ribu citra baris; CRNN dengan CTC & CER baris 0{,}5--2{,}6\% (Urdu 6{,}2\%); akurasi baris utuh 53{,}9--87{,}3\% (Urdu 24{,}2\%) & Buku cetak dengan keragaman \textit{font} dan degradasi terbatas \\
-\cite{khalane2026inscriptionocr} & Brahmi Asoka, batu & 253.800 citra sintetis, 564 kelas; ResNet-50 & 100\% pada uji sintetis & Tanpa uji kuantitatif pada citra nyata \\
-\cite{chung2026manchu} & Manchu, kata dari buku cetak dan arsip & 60.000 citra sintetis, 20.306 citra nyata, uji 753 citra dari tujuh sumber terpisah; tiga model visi-bahasa dan CRNN & Akurasi kata: sintetis saja 62{,}42--87{,}92\%; nyata saja 70{,}92--95{,}88\%; gabungan 85{,}39--96{,}28\% & Tingkat kata; satu sumber data nyata; sebagian kosakata uji ada pada data latih \\
-\cite{rijhwani2020ocr} & Bahasa terancam punah, buku & Koreksi dengan terjemahan pendamping & Galat turun 34\% & Memerlukan terjemahan pada dokumen yang sama \\
-\cite{rijhwani2021lexically} & Bahasa terancam punah, buku & Seq2seq, \textit{self-training}, leksikon & Galat turun 15--29\% & Bukan aksara historis \\
-\cite{maheshwari2022sanskrit} & Sanskerta, buku cetak & ByT5 dan SLP1 & CER/WER membaik sekitar 23 poin & Data cetak modern \\
-\cite{assael2022ithaca} & Yunani kuno & Restorasi berbasis Transformer & 62\%; dengan sejarawan 72\% & Bukan pengenalan citra \\
-\cite{zahra2026singapore} & Kawi Akhir, batu & Bigram dan Viterbi pada ID grafem (397 posisi terbaca) & Akurasi pemulihan 0{,}533 (abstrak menyebutnya \textit{error}) & Restorasi celah, bukan koreksi OCR; bias ke grafem sering \\
-\hline
-\end{longtable}
+Tabel \ref{tab:aspek-terkait} membandingkan penelitian-penelitian tersebut pada enam aspek
+yang menjadi kebutuhan penelitian ini.
 
 \begin{table}[htbp]
 \caption{Perbandingan aspek penelitian terkait}
@@ -1170,45 +1071,18 @@ Penelitian ini (direncanakan)        & $\checkmark$ & $\checkmark$ & $\checkmark
 
 Berdasarkan Tabel \ref{tab:aspek-terkait}, penelitian terdahulu terbagi menjadi dua
 kelompok yang hampir tidak beririsan. Kelompok pertama bekerja pada citra prasasti, naskah,
-atau render \textit{font}, tetapi sebagian besar berhenti pada tingkat glif atau kotak
-deteksi dan tidak memanfaatkan konteks bahasa. Kelompok kedua memanfaatkan konteks bahasa
-dan, pada dua penelitian, menyatakan ketidakpastian, tetapi bekerja pada teks dan bukan
-citra. Perbedaan keduanya terlihat pada lima aspek berikut.
-\begin{enumerate}
-  \item \textbf{Sumber data dan media.} Penelitian Kawi memakai citra dari satu atau sedikit
-        prasasti \cite{santoso2020kawi, santoso2024augmentasi}, tulisan tangan modern, atau
-        render \textit{font} \cite{saleh2019kawi, prasetiadi2023nusantara}. Penelitian naskah
-        dan dokumen cetak memiliki data dan protokol anotasi yang lebih baik
-        \cite{kesiman2018benchmark, hadi2025digital, mathew2024indic}, tetapi pada media
-        berkontras lebih tinggi. Korpus alih aksara
-        prasasti Nusantara yang dapat dibaca mesin telah tersedia \cite{dharma2026nusantara},
-        tetapi belum dimanfaatkan oleh penelitian pengenalan Kawi mana pun yang dikaji.
-  \item \textbf{Unit keluaran.} Penelitian Kawi berbasis citra menghasilkan label glif atau
-        kotak deteksi, sedangkan penelitian di luar Kawi baru mencapai transliterasi kata
-        \cite{kesiman2018benchmark}, rangkaian karakter \cite{khalane2026inscriptionocr},
-        atau baris pada dokumen cetak \cite{mathew2024indic}.
-        Belum ada penelitian Kawi yang dikaji yang menghasilkan urutan titik kode Unicode,
-        padahal bentuk ini diperlukan untuk menghubungkan model bahasa dan membandingkan
-        hasil dengan edisi epigrafis.
-  \item \textbf{Protokol evaluasi.} Penelitian pengenalan Kawi dievaluasi pada prasasti yang
-        sama dengan data latih, dan satu-satunya laporan lintas prasasti bersifat kualitatif
-        \cite{santoso2020kawi}. Penelitian data sintetis dievaluasi pada data sintetis
-        \cite{khalane2026inscriptionocr} atau pada validasi yang dibagi setelah augmentasi
-        \cite{prasetiadi2023nusantara}, sedangkan \textcite{utama2025kawi} memakai metrik yang
-        tidak mengukur kebenaran pengenalan. Di luar Kawi, pengujian pada sumber yang
-        terpisah dari data latih menunjukkan bahwa data sintetis saja tertinggal dari data
-        nyata \cite{chung2026manchu}. Akibatnya, angka akurasi di atas 97\% tidak
-        menggambarkan kinerja pada prasasti baru.
-  \item \textbf{Pemanfaatan konteks.} Konteks bahasa terbukti menurunkan kesalahan pada
-        bahasa minim data \cite{rijhwani2020ocr, rijhwani2021lexically,
-        maheshwari2022sanskrit}, tetapi belum digunakan pada keluaran pengenalan Kawi.
-  \item \textbf{Penanganan ketidakpastian.} Ketidakpastian dinyatakan terutama oleh
-        penelitian restorasi, melalui hipotesis berperingkat \cite{assael2022ithaca} atau
-        skor margin \cite{zahra2026singapore}. \textcite{hadi2025digital} melaporkan akurasi
-        Top-3 tetapi tidak memakainya untuk menyatakan ketidakpastian, dan tidak ada
-        penelitian koreksi pasca-OCR yang dikaji yang membedakan kesalahan pengenalan dari
-        pembacaan yang memang tidak pasti dalam edisi.
-\end{enumerate}
+atau render \textit{font}, tetapi sebagian besar berhenti pada glif atau kotak deteksi,
+dievaluasi pada prasasti yang sama dengan data latih atau pada data sintetis, dan tidak
+memanfaatkan konteks bahasa. Pengecualiannya adalah pengenalan kata atau baris pada naskah
+dan dokumen cetak \cite{kesiman2018benchmark, mathew2024indic}, yang medianya berkontras lebih
+tinggi, serta pengujian pada sumber terpisah pada aksara Manchu \cite{chung2026manchu}.
+Kelompok kedua memanfaatkan konteks bahasa dan, pada dua penelitian, menyatakan
+ketidakpastian, tetapi bekerja pada teks dan bukan citra, serta tidak membedakan kesalahan
+pengenalan dari pembacaan yang memang tidak pasti dalam edisi. Belum ada penelitian Kawi yang
+dikaji yang menghasilkan urutan titik kode Unicode, padahal bentuk ini diperlukan untuk
+menghubungkan model bahasa dan membandingkan hasil dengan edisi epigrafis. Korpus alih
+aksara prasasti Nusantara yang dapat dibaca mesin \cite{dharma2026nusantara} juga belum
+dimanfaatkan oleh penelitian pengenalan Kawi mana pun yang dikaji.
 
 Perbandingan tersebut menghasilkan tiga celah penelitian. Pertama, penelitian pengenalan Kawi pada
 citra prasasti nyata masih dievaluasi pada prasasti yang sama dengan data latih, sehingga
