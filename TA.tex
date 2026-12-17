@@ -90,6 +90,15 @@
 \usepackage[skip=12pt]{parskip} % for spacing between paragraphs
 \usepackage{longtable} % for long tables
 \usepackage{booktabs} % for better table rules
+\usepackage{needspace} % agar tabel panjang tidak terpotong tepat setelah baris pertama
+% Parameter float agar tabel/gambar besar tidak sendirian di satu halaman
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
 \usepackage[bahasai]{datetime2} % for date formatting in Indonesian
 \usepackage{geometry} % for page margins
 \usepackage{algorithm} % for algorithms
