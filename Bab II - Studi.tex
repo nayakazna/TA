@@ -136,6 +136,7 @@ artikulasi}
 \end{threeparttable}
 \end{table}
 
+\Needspace{12\baselineskip}
 {\footnotesize
 \setlength{\tabcolsep}{2.5pt}
 \renewcommand{\arraystretch}{1.1}
@@ -206,6 +207,7 @@ artikulasi}
 \end{flushleft}
 }
 
+\Needspace{12\baselineskip}
 {\small
 \begin{longtable}{c l p{0.27\textwidth} p{0.34\textwidth}}
 \caption{Contoh pengodean Unicode aksara Kawi}
@@ -311,58 +313,24 @@ bentuk foto, \textit{estampage}, atau ortofoto; (2) \textbf{alih aksara} ke huru
 oleh penyunting; dan (3) \textbf{terjemahan} ke bahasa modern. Bagi penelitian ini,
 pasangan lapisan (1) dan (2) menjadi data latih dan uji pengenalan visual, lapisan (2)
 menjadi korpus untuk model bahasa pada tahap koreksi kontekstual, dan lapisan (3)
-membantu menafsirkan kesalahan. Ketiga lapisan ini jarang tersedia lengkap di satu
-tempat. Tabel \ref{tab:korpus} merangkum sumber yang dapat diakses secara daring beserta
-lapisan yang disediakan masing-masing.
-
-\begin{table}[htbp]
-\caption{Sumber korpus prasasti Kawi yang tersedia daring
-($\checkmark$: tersedia; --: tidak tersedia)}
-\label{tab:korpus}
-\small
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.34\textwidth} c c c >{\raggedright\arraybackslash}p{0.11\textwidth}}
-\hline
-\textbf{Sumber} & \textbf{Isi} & \textbf{Citra} & \textbf{Alih aks.} & \textbf{Terj.} & \textbf{Akses}\\
-\hline
-Korpus Nusantara proyek DHARMA \cite{dharma2026nusantara} &
-  310 berkas edisi TEI/EpiDoc. Sekitar 210 berkas memuat teks edisi (166 berbahasa Jawa
-  Kuno; sisanya Sanskerta, Melayu Kuno, dan Sunda Kuno), sekitar 180 memuat terjemahan
-  Inggris, dilengkapi aparatus dan komentar\textsuperscript{a} &
-  -- & $\checkmark$ & $\checkmark$ & GitHub, CC BY 4.0 \\
+membantu menafsirkan kesalahan. Ketiga lapisan ini jarang tersedia lengkap di satu tempat. Korpus Nusantara proyek DHARMA
+\cite{dharma2026nusantara} menyediakan alih aksara dan terjemahan dalam format yang dapat
+dibaca mesin, yaitu 310 berkas edisi TEI/EpiDoc, dengan sekitar 210 berkas memuat teks edisi
+(166 berbahasa Jawa Kuno) dan sekitar 180 memuat terjemahan Inggris, tetapi tidak
+menyertakan citra. Jumlah tersebut dihitung penulis dari repositori per 30 Oktober 2026,
+tanpa menghitung berkas yang hanya berisi metadata. Sebaliknya, arsip foto menyediakan citra
+tanpa teks, dan pasangan citra dan alih aksara hanya tersedia pada artikel edisi yang
+jumlahnya sedikit \cite{griffiths2020mano, griffiths2025earliest, prihatmoko2016babahan}.
+Dengan demikian, penyusunan dataset dalam penelitian ini perlu memasangkan foto dari satu
+sumber dengan alih aksara dari sumber lain. Proses ini memerlukan penjajaran per baris, yang
+dimungkinkan karena edisi DHARMA menandai awal setiap baris pada artefak
+(\texttt{<lb n="1r1"/>}, \texttt{<lb n="1r2"/>}, dan seterusnya).
+% Tabel sumber korpus dihapus dari proposal. Untuk inventarisasi data (Bab III/IV): edisi
+% Mpu Mano (foto, edisi, terjemahan), edisi Kesongo/Disunuh/Harinjing A (estampage atau
+% ortofoto), kajian Prasasti Babahan (foto, alih aksara, alih bahasa), arsip foto
+% Wikimedia/KITLV (hanya citra), dan Old Javanese-English Dictionary (leksikon, SEAlang).
 % TODO: README repo DHARMA menyatakan CC BY 4.0, tetapi header tiap berkas XML menulis
 % CC BY-SA 4.0. Konfirmasi ke proyek sebelum menulis lisensi final.
-Edisi prasasti Mpu Mano, 888 Śaka \cite{griffiths2020mano} &
-  Foto kedua sisi lempeng 1, edisi dengan aparatus terhadap bacaan Brandes, dan
-  terjemahan Inggris & $\checkmark$ & $\checkmark$ & $\checkmark$ & Akses terbuka \\
-Edisi Kesongo, Disunuh, dan Harinjing A \cite{griffiths2025earliest} &
-  \textit{Estampage} atau ortofoto fotogrametri, edisi, dan terjemahan Inggris &
-  $\checkmark$ & $\checkmark$ & $\checkmark$ & Akses terbuka \\
-Kajian Prasasti Babahan \cite{prihatmoko2016babahan} &
-  Foto lempeng, alih aksara diplomatik, dan alih bahasa ke bahasa Indonesia &
-  $\checkmark$ & $\checkmark$ & $\checkmark$ & Akses terbuka \\
-Arsip foto (Wikimedia Commons, koleksi KITLV) &
-  Foto artefak, sebagian dari abad ke-19 (misalnya Gambar \ref{fig:prasasti-batu}) &
-  $\checkmark$ & -- & -- & Domain publik atau CC \\
-\textit{Old Javanese-English Dictionary} \cite{zoetmulder1982} &
-  Leksikon Jawa Kuno; bukan korpus prasasti, tetapi dapat menjadi sumber leksikon &
-  -- & -- & -- & Daring (SEAlang) \\
-\hline
-\end{tabular}
-\begin{flushleft}\footnotesize
-\textsuperscript{a}Jumlah dihitung penulis dari repositori per 30 Oktober 2026; berkas
-yang hanya berisi metadata tidak dihitung sebagai memuat teks edisi.
-\end{flushleft}
-\end{table}
-
-Tabel \ref{tab:korpus} memperlihatkan ketimpangan antarlapisan. Korpus DHARMA menyediakan
-alih aksara dan terjemahan dalam jumlah paling besar dan dalam format yang dapat dibaca
-mesin, tetapi tidak menyertakan citra. Sebaliknya, arsip foto menyediakan citra tanpa
-teks. Pasangan citra dan alih aksara yang dibutuhkan untuk melatih pengenalan visual
-hanya tersedia pada artikel edisi, dan jumlahnya sedikit. Dengan demikian, penyusunan
-dataset dalam penelitian ini perlu memasangkan foto dari satu sumber dengan alih aksara
-dari sumber lain. Proses ini memerlukan penjajaran per baris, yang dimungkinkan karena
-edisi DHARMA menandai awal setiap baris pada artefak (\texttt{<lb n="1r1"/>},
-\texttt{<lb n="1r2"/>}, dan seterusnya).
 
 Tabel \ref{tab:tiga-lapisan} memberikan contoh ketiga lapisan untuk baris pertama
 prasasti Mpu Mano. Tulisan aksara Kawi pada tabel ini dirender dengan \textit{font} Unicode, bukan
@@ -464,112 +432,53 @@ model, bukan salah tulis penulis prasasti, sehingga keluarannya juga dinilai ter
 lapisan diplomatik. Pembetulan dan restorasi pada edisi standar merupakan hasil
 penalaran kontekstual penyunting. Dalam penelitian ini, pembetulan semacam itu hanya
 dapat muncul sebagai saran emendasi yang tidak menimpa bacaan dan tidak dihitung dalam
-metrik.
+metrik. Pada edisi digital DHARMA, teks yang tertulis (\texttt{<sic>}, \texttt{<orig>}) dan
+teks yang dikehendaki penyunting (\texttt{<corr>}, \texttt{<reg>}, \texttt{<supplied>})
+dikodekan terpisah dalam XML berbasis TEI/EpiDoc \cite{balogh2020dharma}, sehingga lapisan
+diplomatik dapat diekstraksi secara otomatis dan teks yang dikehendaki penyunting dicatat
+terpisah sebagai emendasi, yaitu usulan pembetulan dari penyunting.
 
-Untuk menandai campur tangannya, penyunting memakai tanda-tanda yang mengikuti konvensi
-tertentu. Pada edisi
-cetak, tanda ini berupa tanda kurung dan simbol, sedangkan pada edisi digital tanda-tanda
-tersebut dikodekan sebagai elemen XML. Panduan DHARMA mengatur pengodean XML berbasis
-TEI/EpiDoc untuk edisi diplomatik prasasti Asia Selatan dan Tenggara, termasuk penanda
-untuk karakter yang dipulihkan penyunting, lakuna, dan pembacaan yang tidak pasti
-\cite{balogh2020dharma}. Tabel \ref{tab:tanda-edisi} merangkum tanda yang ditemui pada
-edisi-edisi yang dikaji, beserta usulan perlakuannya dalam penelitian ini.
-
-\begin{table}[htbp]
-\caption{Tanda penyuntingan pada edisi berkonvensi DHARMA dan usulan perlakuannya
-sebagai \textit{ground truth}}
-\label{tab:tanda-edisi}
-\small
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.13\textwidth} >{\raggedright\arraybackslash}p{0.19\textwidth} >{\raggedright\arraybackslash}p{0.26\textwidth} >{\raggedright\arraybackslash}p{0.3\textwidth}}
-\hline
-\textbf{Tanda cetak} & \textbf{Elemen XML} & \textbf{Arti dan contoh} & \textbf{Usulan perlakuan}\\
-\hline
-\texttt{[abc]} & \texttt{<supplied reason= "lost">} & Aksara hilang secara fisik
-  dan dipulihkan penyunting, misalnya \textit{maṁṅuhu[r]i} & Tidak tampak pada citra; dikeluarkan dari
-  evaluasi pengenalan \\
-\texttt{[1×]}, \texttt{[**]} & \texttt{<gap reason= "lost">} & Aksara hilang dan tidak dipulihkan;
-  jumlahnya diperkirakan & Dikeluarkan dari perhitungan metrik \\
-\texttt{(abc)} & \texttt{<unclear>} & Bacaan tidak pasti, misalnya \textit{śr(ī)} & Dipertahankan
-  sebagai label, tetapi ditandai tidak pasti \\
-\texttt{*} & \texttt{<gap reason= "illegible">} & Aksara tampak, tetapi tidak terbaca,
-  misalnya \textit{mahāla*} & Dikeluarkan dari perhitungan metrik; karena goresannya tetap tampak,
-  baris tersebut dibuang dari data latih atau bagian citranya ditutupi
-  (\textit{masking}) \\
-$\langle$\texttt{abc}$\rangle$ & \texttt{<supplied reason= "omitted">} & Aksara yang
-  terlewat oleh penulis prasasti, ditambahkan penyunting & Tidak ada pada citra;
-  dikeluarkan dari \textit{ground truth} dan hanya dicatat sebagai emendasi \\
-di aparatus & \texttt{<choice><sic>} \texttt{<corr>} & Kesalahan tulis dan pembetulannya,
-  misalnya \textit{linbas} $\rightarrow$ \textit{tinbus} & \textit{Ground truth} pengenalan dan koreksi
-  memakai \texttt{<sic>}; \texttt{<corr>} hanya dicatat sebagai saran emendasi \\
-di aparatus & \texttt{<choice><orig>} \texttt{<reg>} & Ejaan asli dan normalisasinya,
-  misalnya \textit{karaṇa} $\rightarrow$ \textit{kāraṇa} & \textit{Ground truth} pengenalan memakai
-  \texttt{<orig>} \\
-\hline
-\end{tabular}
-\begin{flushleft}\footnotesize
-Contoh diambil dari \textcite{griffiths2025earliest}, \textcite{griffiths2020mano}, dan
-berkas XML prasasti Mpu Mano pada korpus DHARMA \cite{dharma2026nusantara}. Pada edisi
-cetak, nomor baris ditulis sebagai $\langle$\texttt{3}$\rangle$ \cite{griffiths2025earliest}
-atau \texttt{(3)} \cite{griffiths2020mano}, sehingga notasi kurung perlu dibaca menurut
-konvensi masing-masing edisi.
-\end{flushleft}
-\end{table}
-
-Berdasarkan Tabel \ref{tab:tanda-edisi}, satu berkas edisi DHARMA memuat dua teks
-sekaligus: teks yang tertulis (\texttt{<sic>}, \texttt{<orig>}) dan teks yang
-dikehendaki penyunting (\texttt{<corr>}, \texttt{<reg>}, \texttt{<supplied>}). Dengan
-memilih elemen yang sesuai, \textit{ground truth} lapisan diplomatik dapat diekstraksi secara
-otomatis, sedangkan teks yang dikehendaki penyunting dicatat terpisah sebagai emendasi, yaitu
-usulan pembetulan dari penyunting.
+% Tabel tanda penyuntingan dihapus dari proposal (perlakuan tanda edisi pada ground truth,
+% untuk Bab Perancangan):
+% - [abc] <supplied reason="lost">: aksara hilang dipulihkan penyunting; keluar dari evaluasi pengenalan.
+% - [1x], [**] <gap reason="lost">: hilang dan tidak dipulihkan; keluar dari metrik.
+% - (abc) <unclear>: bacaan tidak pasti; dipertahankan sebagai label dan ditandai tidak pasti.
+% - * <gap reason="illegible">: tampak tetapi tidak terbaca; keluar dari metrik, baris dibuang
+%   dari data latih atau bagian citranya ditutupi (masking).
+% - <abc> <supplied reason="omitted">: terlewat oleh penulis prasasti; bukan ground truth, dicatat
+%   sebagai emendasi.
+% - <choice><sic><corr>: ground truth memakai sic; corr hanya saran emendasi.
+% - <choice><orig><reg>: ground truth memakai orig (contoh karaṇa -> kāraṇa).
 % TODO: periksa apakah korpus memakai <del>, <add>, <subst>, <surplus>, atau <g>, lalu
 % tetapkan perlakuannya. Tetapkan juga lapisan teks yang dipakai untuk model bahasa.
 
 \subsection{Ketidakpastian Pembacaan}
 \label{subsec:ketidakpastian-pembacaan}
 
-Bacaan yang tidak pasti lazim dijumpai dalam edisi prasasti. Penulis menghitung elemen
-penanda pada bagian edisi dari 310 berkas di korpus Nusantara proyek DHARMA
-\cite{dharma2026nusantara} per 30 Oktober 2026. Hasilnya adalah 3.147 elemen bacaan
-tidak pasti (\texttt{<unclear>}), 1.234 elemen bagian hilang yang dipulihkan penyunting
-(\texttt{<supplied reason="lost">}), 738 elemen lakuna yang tidak dipulihkan dan 246
-elemen bagian tak terbaca (\texttt{<gap>}), 569 elemen bagian terlewat yang ditambahkan
-penyunting, serta 564 elemen kesalahan tulis yang dibetulkan (\texttt{<sic>}). Angka
-tersebut menghitung elemen, bukan aksara, karena satu elemen dapat mencakup beberapa
-aksara. Hitungan ini juga belum disaring menurut aksara, sehingga mencakup prasasti yang
-tidak beraksara Kawi.
-% TODO: hitung ulang per aksara dan saring ke prasasti beraksara Kawi.
-Beberapa contoh dari literatur yang dikaji adalah sebagai berikut.
+Bacaan yang tidak pasti lazim dijumpai dalam edisi prasasti, dan bacaan yang dianggap
+\textit{ground truth} pun dapat berubah. Contohnya adalah sebagai berikut.
 \begin{enumerate}[a.]
   \item \textcite{prihatmoko2016babahan} mengoreksi beberapa pembacaan \textcite{goris1954}
         pada Prasasti Babahan, misalnya \textit{tirthāña} yang sebelumnya dibaca
-        \textit{tibaña}, sehingga pembacaan yang dianggap \textit{ground truth} pun dapat berubah.
-  \item \textcite{griffiths2025earliest} membaca angka tahun Harinjing A sebagai 706 Śaka,
-        sejalan dengan Damais, tetapi menolak koreksi Damais menjadi 726 dan mengajukan
-        hipotesis kesalahan penyalinan pada unsur \textit{pawukon}. Contoh ini memperlihatkan
-        bahwa penyunting memisahkan secara eksplisit apa yang terbaca pada artefak dari
-        tafsirannya sendiri.
+        \textit{tibaña}.
   \item Pada prasasti Disunuh, satu aksara pada kata \textit{mahāla*} ditandai tidak
         terbaca. Para penyunting mencatat sejumlah kandidat (\textit{mahālaśā},
         \textit{mahālas·}, \textit{mahālap·}, dan lainnya) tanpa memilih salah satunya,
-        karena tidak ada yang menghasilkan kata yang masuk akal. Edisi yang sama juga
-        merevisi tiga bacaan dari terbitan mereka sendiri sebelumnya
+        karena tidak ada yang menghasilkan kata yang masuk akal
         \cite{griffiths2025earliest}.
-  \item Pada prasasti Mpu Mano, edisi baru yang disusun dari foto lempeng mengoreksi
-        bacaan Brandes di belasan tempat. Brandes sebelumnya hanya bekerja dari cetakan
-        gosok. Salah satu koreksi, \textit{kr̥ṣṇapakṣa} yang sebelumnya dibaca
+  \item Pada prasasti Mpu Mano, edisi baru yang disusun dari foto lempeng mengoreksi bacaan
+        Brandes di belasan tempat. Salah satunya, \textit{kr̥ṣṇapakṣa} yang sebelumnya dibaca
         \textit{śuklapakṣa}, mengubah hasil konversi tanggal prasasti
         \cite{griffiths2020mano}.
 \end{enumerate}
 
-Bagi penelitian ini, keluaran sistem yang berbeda dari edisi tidak selalu berarti
-kesalahan pengenalan, dan sistem koreksi yang memaksa satu jawaban dapat
-menghapus ketidakpastian yang sah. Penelitian Ithaca
-menunjukkan bahwa model dapat membantu kerja ahli. Pada tugas restorasi teks prasasti Yunani,
-akurasi sejarawan meningkat dari 25\% menjadi 72\% ketika dibantu model yang menyajikan
-beberapa hipotesis berperingkat, lebih tinggi daripada akurasi model sendiri (62\%)
-\cite{assael2022ithaca}. Perbandingan tersebut adalah antara bekerja dengan dan tanpa
-model, sehingga tidak menunjukkan bahwa penyajian berperingkat lebih baik daripada
-penyajian satu jawaban.
+Bagi penelitian ini, keluaran sistem yang berbeda dari edisi tidak selalu berarti kesalahan
+pengenalan, dan sistem koreksi yang memaksa satu jawaban dapat menghapus ketidakpastian yang
+sah.
+% Hitungan elemen penanda pada 310 berkas DHARMA (per 30 Oktober 2026, belum disaring per
+% aksara): <unclear> 3.147; <supplied reason="lost"> 1.234; <gap> 738 + 246 (tak terbaca);
+% <supplied reason="omitted"> 569; <sic> 564. TODO: hitung ulang per aksara dan saring ke
+% prasasti beraksara Kawi sebelum dipakai.
 
 %==========================================================
 \section{Pengenalan Teks dari Citra}
@@ -776,8 +685,7 @@ DHARMA ke Unicode Kawi sebagian besar dapat dilakukan dengan aturan
 
 Risiko utama pendekatan ini adalah normalisasi berlebihan. Korektor seq2seq dapat menulis
 ulang karakter apa pun, termasuk yang sudah benar, ke bentuk yang lebih sering dijumpai pada
-data latih, misalnya mengubah \textit{karaṇa} menjadi \textit{kāraṇa}
-(Tabel \ref{tab:tanda-edisi}), padahal penilaian ulang hanya memilih di antara kandidat
+data latih, misalnya mengubah \textit{karaṇa} menjadi \textit{kāraṇa}, padahal penilaian ulang hanya memilih di antara kandidat
 pengenal. Karena itu, ByT5 dievaluasi dengan CER, FCR (Persamaan \ref{eq:fcr}), dan jumlah
 sisipan palsu (Subbab \ref{sec:metrik}) agar penurunan CER dapat dibandingkan dengan jumlah
 karakter benar yang dirusaknya.
@@ -840,17 +748,9 @@ titik kode Unicode sebagai satuan utama, sesuai dengan keluaran model, dan melap
 CER pada gugus grafem sebagai pelengkap. Baris dari satu prasasti cenderung berbagi
 kondisi citra dan gaya penulisan, sehingga CER dilaporkan per prasasti dan sebagai
 rata-rata per prasasti, sedangkan CER gabungan atas seluruh karakter menjadi pelengkap.
-
-\subsection{Metrik pada Penelitian Terdahulu}
-Sebagian penelitian terkait tidak memakai CER. Penelitian deteksi dan segmentasi karakter
-menilai suatu prediksi benar jika \textit{Intersection over Union} (IoU) dengan wilayah
-referensi melewati ambang tertentu, misalnya IoU $\geq 0{,}75$ pada
-\textcite{hadi2025digital}, lalu meringkas kinerja dengan \textit{mean Average Precision}
-(mAP) \cite{santoso2020kawi}. Metrik ini mengukur lokasi dan kelas setiap objek sehingga
-tidak dapat dibandingkan langsung dengan CER pada urutan teks. Akurasi
-$(TP+TN)/(TP+TN+FP+FN)$ \cite{santoso2020kawi} dan akurasi jumlah objek terdeteksi
-\cite{utama2025kawi} juga tidak dipakai, karena \textit{true negative} tidak terdefinisi
-dengan jelas pada deteksi objek dan jumlah objek tidak mengukur kebenaran pengenalan.
+Penelitian deteksi dan segmentasi karakter memakai ukuran lain, yaitu \textit{Intersection over
+Union} (IoU) dan \textit{mean Average Precision} (mAP), yang mengukur lokasi dan kelas setiap
+objek sehingga tidak dapat dibandingkan langsung dengan CER pada urutan teks.
 
 \subsection{\textit{False Correction Rate}}
 Koreksi yang menurunkan CER rata-rata masih dapat merusak karakter yang sebelumnya benar.
