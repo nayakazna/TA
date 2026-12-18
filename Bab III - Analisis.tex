@@ -76,6 +76,9 @@ Tanpa koreksi & Menjadi pembanding wajib ($\lambda = 0$ pada
   di-\textit{fine-tune} pada alih aksara Latin yang diberi derau sintetis berdasarkan
   matriks kebingungan pengenal, karena konversi Latin--Unicode sebagian besar berbasis
   aturan. Karena dapat menulis ulang seluruh baris, risiko normalisasinya lebih besar. \\
+\textbf{$n$-gram pada alih aksara Latin} (dipilih, kontrol) & Kandidat diubah ke Latin
+  dengan aturan lalu dinilai model dari edisi Latin DHARMA. Kontrol ini memisahkan
+  pengaruh representasi dari pengaruh arsitektur pada perbandingan dengan ByT5. \\
 LLM & Tidak dipakai, karena teks Jawa Kuno beraksara Kawi diduga sangat jarang ada
   dalam data pelatihannya (Subbab~\ref{sec:koreksi}). \\
 \bottomrule
@@ -104,25 +107,30 @@ sedangkan komponen 6 mengevaluasi keluaran komponen 3--5.
   Pasangan citra baris--teks Unicode Kawi hasil penjajaran manual, penanda ketidakpastian
   dari \texttt{<unclear>} dan \texttt{<gap>}, serta pemisahan per prasasti \\
 2. Pembangkit data sintetis & Teks Unicode dari prasasti non-uji, Noto Sans Kawi, dan
-  \textit{font} yang disusun dari bentuk aksara prasasti & Citra baris sintetis
+  \textit{font} yang disusun dari bentuk aksara prasasti latih saja & Citra baris sintetis
   berdegradasi beserta labelnya \\
-3. Pengenal baris CTC & Citra baris nyata dan sintetis & $N$ kandidat terbaik beserta
-  skor $\log P(\mathbf{y}\mid\mathbf{x})$ \\
+3. Pengenal baris CTC & Citra baris nyata dan sintetis, dengan label urutan logis dan
+  urutan visual (ablasi) & $N$ kandidat terbaik beserta skor $\log P(\mathbf{y}\mid\mathbf{x})$ \\
 4. Koreksi kontekstual bersyarat & Kandidat $N$-best dan model bahasa dari korpus
-  non-uji & Kandidat yang dinilai ulang dengan Persamaan~\ref{eq:rescoring}, dengan ByT5
-  sebagai pembanding \\
+  non-uji & Kandidat yang dinilai ulang dengan Persamaan~\ref{eq:rescoring} pada Unicode
+  dan pada alih aksara Latin (kontrol), dengan ByT5 sebagai pembanding \\
 5. Kalibrasi skor & Skor kandidat dan data kalibrasi terpisah & Kandidat berperingkat
-  dengan skor terkalibrasi (\textit{temperature scaling}) dan penanda ``perlu diperiksa''
-  bila skor di bawah ambang \\
+  dengan skor per karakter terkalibrasi (\textit{temperature scaling}) dan penanda
+  ``perlu diperiksa'' bila skor di bawah ambang \\
 6. Protokol evaluasi lintas prasasti & Keluaran komponen 3--5 dan referensi lapisan
   diplomatik prasasti uji & CER per prasasti dan rata-rata per prasasti, FCR dan jumlah
-  sisipan palsu, ECE, serta AUROC atau kurva risiko-cakupan \\
+  sisipan palsu, ECE per prasasti, serta AUROC atau kurva risiko-cakupan \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
+Pengenal dilatih dengan label urutan logis dan label urutan visual yang dikonversi ke
+urutan logis dengan aturan tetap, agar galat pengenalan bentuk aksara terpisah dari
+galat penataan ulang titik kode (Subbab~\ref{subsec:ctc}). Kalibrasi memakai unit per
+karakter, sedangkan skor baris hanya mengurutkan kandidat (Subbab~\ref{sec:kalibrasi}).
+
 Prasasti uji dan validasi beserta salinannya dikeluarkan dari korpus model bahasa,
-teks sintetis, dan data kalibrasi. Penanda ketidakpastian dipertahankan hingga tahap
+teks sintetis, bentuk aksara pada \textit{font}, dan data kalibrasi. Penanda ketidakpastian dipertahankan hingga tahap
 evaluasi agar galat pada bacaan yang tidak pasti dapat dilaporkan terpisah.
 % TODO: putuskan apakah posisi <unclear> dikeluarkan dari CER utama atau hanya
 % dilaporkan sebagai rincian.
