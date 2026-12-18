@@ -21,7 +21,7 @@ yang dibaca.
 \subsection{Struktur Aksara dan Pengodean Unicode}
 Aksara Kawi termasuk aksara \textit{abugida}, yaitu aksara yang setiap huruf konsonannya
 sudah memuat vokal bawaan \textit{a}. Vokal bawaan ini dapat diganti atau dimatikan
-dengan tanda tambahan yang disebut \textit{sandhangan}. Dua konsonan juga dapat digabung
+dengan tanda diakritik yang disebut \textit{sandhangan}. Dua konsonan juga dapat digabung
 menjadi satu gugus dengan menumpuk konsonan kedua di bawah konsonan pertama. Akibatnya,
 satu satuan visual, baik konsonan tunggal maupun gugus, tidak selalu berpadanan satu-satu
 dengan huruf Latin pada alih aksara. Sejak Unicode 15.0 \cite{unicode2022v15}, Kawi
@@ -40,108 +40,56 @@ teks dalam \textit{urutan logis}, yaitu urutan pelafalan, bukan urutan visual. B
 tampilan, seperti sandhangan vokal yang muncul di kiri konsonan atau konsonan yang
 ditumpuk di bawah konsonan lain, disusun oleh mesin \textit{shaping}, yaitu perangkat
 lunak yang mengatur penempatan glif dari \textit{font}. Tabel \ref{tab:kawi-aksara}
-menyusun huruf konsonan dan vokal mandiri menurut tempat dan cara artikulasi, mengikuti
-susunan fonetis aksara turunan Brahmi, sedangkan Tabel \ref{tab:kawi-sandhangan} memuat
-sandhangan dan angka. Tabel \ref{tab:unicode-kawi} kemudian memberikan contoh pengodean
+memperlihatkan sebagian huruf konsonan dan vokal mandiri sebagai contoh, dengan daftar
+lengkap menurut tempat dan cara artikulasi pada Lampiran~\ref{lamp:aksara}, sedangkan
+Tabel \ref{tab:kawi-sandhangan} memuat sandhangan dan angka. Tabel \ref{tab:unicode-kawi} kemudian memberikan contoh pengodean
 beberapa satuan visual.
 
-\begin{table}[htbp]
-\caption{Aksara wyañjana (konsonan) dan aksara swara (vokal mandiri) Kawi menurut tempat
-artikulasi}
+\begin{table}[H]
+\caption{Contoh aksara dasar Kawi. Angka di bawah transliterasi adalah titik kode tanpa
+awalan U+, dan daftar lengkapnya ada pada Lampiran~\ref{lamp:aksara}}
 \label{tab:kawi-aksara}
 \centering
 \footnotesize
-\setlength{\tabcolsep}{2.5pt}
+\setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.1}
-\begin{threeparttable}
-\begin{tabular}{l *{9}{c}}
+\begin{tabular}{l *{5}{c}}
 \toprule
-& \multicolumn{4}{c}{\textbf{Pañcawalimukha}} & & & & \multicolumn{2}{c}{\textbf{Swara}} \\
-\cmidrule(lr){2-5}\cmidrule(lr){9-10}
-& \multicolumn{2}{c}{\textbf{Aghoṣa}} & \multicolumn{2}{c}{\textbf{Ghoṣa}}
-  & \textbf{Anu-} & \textbf{Ardha-} & \textbf{Ūṣma} & \textbf{Hraswa} & \textbf{Dirgha} \\
-& \multicolumn{2}{c}{\scriptsize(tak bersuara)} & \multicolumn{2}{c}{\scriptsize(bersuara)}
-  & \textbf{nāsika} & \textbf{swara} & & & \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
-\textbf{Tempat} & \scriptsize Alpa- & \scriptsize Mahā- & \scriptsize Alpa- & \scriptsize Mahā-
-  & \scriptsize(sengau) & \scriptsize(semivokal) & \scriptsize(desis) & \scriptsize(pendek) & \scriptsize(panjang) \\
-\textbf{artikulasi} & \scriptsize prāṇa & \scriptsize prāṇa & \scriptsize prāṇa & \scriptsize prāṇa & & & & & \\
+\textbf{Kelompok} & \multicolumn{5}{c}{\textbf{Contoh}} \\
 \midrule
-\begin{tabular}[c]{@{}l@{}}\textbf{Kaṇṭhya}\\\scriptsize(tenggorokan)\end{tabular}
+Konsonan
   & \kawisel{𑼒}{ka}{11F12}
-  & \kawisel{𑼓}{kha}{11F13}
-  & \kawisel{𑼔}{ga}{11F14}
-  & \kawisel{𑼕}{gha}{11F15}
-  & \kawisel{𑼖}{ṅa}{11F16}
-  & 
-  & \kawisel{𑼲}{ha}{11F32}
-  & \kawisel{𑼄}{a}{11F04}
-  & \kawisel{𑼅}{ā}{11F05} \\[2pt]
-\begin{tabular}[c]{@{}l@{}}\textbf{Tālawya}\\\scriptsize(langit-langit)\end{tabular}
   & \kawisel{𑼗}{ca}{11F17}
-  & \kawisel{𑼘}{cha}{11F18}
-  & \kawisel{𑼙}{ja}{11F19}
-  & \kawisel{𑼚}{jha}{11F1A}
-  & \kawisel{𑼛}{ña}{11F1B}
-  & \kawisel{𑼫}{ya}{11F2B}
-  & \kawisel{𑼯}{śa}{11F2F}
-  & \kawisel{𑼆}{i}{11F06}
-  & \kawisel{𑼇}{ī}{11F07} \\[2pt]
-\begin{tabular}[c]{@{}l@{}}\textbf{Mūrdhanya}\\\scriptsize(langit-langit atas)\end{tabular}
   & \kawisel{𑼜}{ṭa}{11F1C}
-  & \kawisel{𑼝}{ṭha}{11F1D}
-  & \kawisel{𑼞}{ḍa}{11F1E}
-  & \kawisel{𑼟}{ḍha}{11F1F}
-  & \kawisel{𑼠}{ṇa}{11F20}
-  & \kawisel{𑼬}{ra}{11F2C}
-  & \kawisel{𑼰}{ṣa}{11F30}
-  & \kawisel{𑼊}{ṛ}{11F0A}
-  & \kawisel{𑼋}{ṝ}{11F0B} \\[2pt]
-\begin{tabular}[c]{@{}l@{}}\textbf{Dantya}\\\scriptsize(gigi)\end{tabular}
   & \kawisel{𑼡}{ta}{11F21}
-  & \kawisel{𑼢}{tha}{11F22}
-  & \kawisel{𑼣}{da}{11F23}
-  & \kawisel{𑼤}{dha}{11F24}
-  & \kawisel{𑼥}{na}{11F25}
+  & \kawisel{𑼦}{pa}{11F26} \\[2pt]
+Semivokal
+  & \kawisel{𑼫}{ya}{11F2B}
+  & \kawisel{𑼬}{ra}{11F2C}
   & \kawisel{𑼭}{la}{11F2D}
-  & \kawisel{𑼱}{sa}{11F31}
-  & \kawisel{𑼌}{ḷ}{11F0C}
-  & \kawisel{𑼍}{ḹ}{11F0D} \\[2pt]
-\begin{tabular}[c]{@{}l@{}}\textbf{Oṣṭhya}\\\scriptsize(bibir)\end{tabular}
-  & \kawisel{𑼦}{pa}{11F26}
-  & \kawisel{𑼧}{pha}{11F27}
-  & \kawisel{𑼨}{ba}{11F28}
-  & \kawisel{𑼩}{bha}{11F29}
-  & \kawisel{𑼪}{ma}{11F2A}
   & \kawisel{𑼮}{wa}{11F2E}
-  & 
+  & \\[2pt]
+Desis dan \textit{ha}
+  & \kawisel{𑼯}{śa}{11F2F}
+  & \kawisel{𑼱}{sa}{11F31}
+  & \kawisel{𑼲}{ha}{11F32}
+  & & \\[2pt]
+Vokal mandiri
+  & \kawisel{𑼄}{a}{11F04}
+  & \kawisel{𑼆}{i}{11F06}
   & \kawisel{𑼈}{u}{11F08}
-  & \kawisel{𑼉}{ū}{11F09} \\[2pt]
-\midrule
-\begin{tabular}[c]{@{}l@{}}\textbf{Kaṇṭha-tālawya}\\\scriptsize(tenggorokan dan langit-langit)\end{tabular} & & & & & & & & \kawisel{𑼎}{e}{11F0E} & \kawisel{𑼏}{ai}{11F0F} \\[2pt]
-\begin{tabular}[c]{@{}l@{}}\textbf{Kaṇṭha-oṣṭhya}\\\scriptsize(tenggorokan dan bibir)\end{tabular} & & & & & & & & \kawisel{𑼐}{o}{11F10} & \kawisel{𑼐𑼴}{au}{\begin{tabular}[t]{@{}c@{}}11F10\\[-2pt]11F34\end{tabular}} \\
+  & \kawisel{𑼎}{e}{11F0E}
+  & \kawisel{𑼐}{o}{11F10} \\
 \bottomrule
 \end{tabular}
-\begin{tablenotes}\footnotesize
-\item Glif dirender dengan \textit{font} Noto Sans Kawi, dan angka di bawah transliterasi
-  adalah titik kode tanpa awalan U+.
-\item Pañcawalimukha mencakup kolom aghoṣa, ghoṣa, dan anunāsika. Alpaprāṇa berarti tidak
-  beraspirasi, mahāprāṇa berarti beraspirasi. Huruf \textit{ha} ditempatkan pada kolom ūṣma.
-  Huruf \textit{wa} ditransliterasikan sebagai \textit{v} pada edisi DHARMA.
-\item Vokal mandiri \textit{au} tidak memiliki titik kode sendiri dan dikodekan sebagai
-  \textit{o} diikuti tanda vokal \textit{ā} \cite{unicode2022v15}. Huruf \textit{jña}
-  (\kawi{𑼳}, U+11F33) dikodekan tersendiri sebagai penyederhanaan
-  gugus \textit{ja} dan \textit{ña}.
-\end{tablenotes}
-\end{threeparttable}
 \end{table}
 
-\Needspace{12\baselineskip}
+\Needspace{8\baselineskip}
 {\footnotesize
 \setlength{\tabcolsep}{2.5pt}
 \renewcommand{\arraystretch}{1.1}
 \begin{longtable}{l *{10}{>{\centering\arraybackslash}m{1.02cm}}}
-\caption{Sandhangan (tanda tambahan) dan angka Kawi, dicontohkan pada konsonan \textit{ka}}
+\caption{Sandhangan (tanda diakritik) dan angka Kawi, dicontohkan pada konsonan \textit{ka}}
 \label{tab:kawi-sandhangan}\\
 \toprule
 \begin{tabular}[c]{@{}l@{}}\textbf{Sandhangan}\\\textbf{swara}\\\scriptsize(tanda vokal)\end{tabular}
@@ -207,7 +155,7 @@ artikulasi}
 \end{flushleft}
 }
 
-\Needspace{12\baselineskip}
+\Needspace{8\baselineskip}
 {\small
 \begin{longtable}{c l p{0.27\textwidth} p{0.34\textwidth}}
 \caption{Contoh pengodean Unicode aksara Kawi}
