@@ -143,7 +143,7 @@ Berdasarkan uraian tersebut, rumusan masalah penelitian ini adalah sebagai berik
         % dan nilai proporsi sintetis yang diuji.
   \item Apakah koreksi kontekstual dengan model bahasa $n$-gram karakter sebagai metode
         utama dan ByT5 \cite{xue2022byt5} sebagai pembanding dapat menurunkan CER dengan
-        laju koreksi keliru (\textit{false correction rate}, FCR) di bawah batas yang
+        \textit{false correction rate} (FCR) di bawah batas yang
         ditetapkan sebelum evaluasi?
   \item Sejauh mana skor kepercayaan koreksi kontekstual mencerminkan peluang kebenaran
         bacaan (terkalibrasi) dan dapat memisahkan bacaan yang cenderung benar dari
@@ -186,8 +186,9 @@ tetap dilaporkan sebagai temuan.
         model bahasa $n$-gram karakter sebagai metode utama dan ByT5
         \cite{xue2022byt5} sebagai pembanding, untuk menjawab rumusan masalah nomor 4.
         Tujuan ini dinyatakan tercapai apabila CER, FCR, dan jumlah sisipan palsu lintas
-        prasasti diperoleh untuk tiga kondisi, yaitu tanpa koreksi, dengan koreksi
-        $n$-gram, dan dengan koreksi ByT5.
+        prasasti diperoleh untuk empat kondisi, yaitu tanpa koreksi, dengan koreksi
+        $n$-gram pada Unicode, dengan koreksi $n$-gram pada alih aksara Latin, dan
+        dengan koreksi ByT5.
   \item Mengevaluasi kalibrasi skor kepercayaan koreksi kontekstual untuk menjawab
         rumusan masalah nomor 5. Tujuan ini dinyatakan tercapai apabila
         \textit{expected calibration error} (ECE) dan kemampuan skor dalam memilah
@@ -233,7 +234,7 @@ Metodologi yang digunakan dalam penelitian ini adalah sebagai berikut.
         identik dengan prasasti uji.
   \item \textbf{Pembangkitan data sintetis.} Citra baris sintetis dibangkitkan dengan
         merender teks alih aksara menggunakan \textit{font} Unicode Kawi, termasuk
-        \textit{font} yang disusun dari bentuk aksara beberapa prasasti
+        \textit{font} yang disusun dari bentuk aksara beberapa prasasti latih
         (Subbab~\ref{sec:terbatas}). Citra hasil render diberi degradasi yang meniru media
         pahatan atau goresan. Teks prasasti uji tidak dipakai sebagai sumber teks
         sintetis, dan proporsi data sintetis terhadap data nyata divariasikan.
@@ -245,15 +246,18 @@ Metodologi yang digunakan dalam penelitian ini adalah sebagai berikut.
   \item \textbf{Pelatihan model pengenalan.} Model citra-ke-urutan berbasis
         \textit{connectionist temporal classification} (CTC)
         (Subbab~\ref{subsec:ctc}) dilatih dengan data nyata saja, data sintetis saja,
-        dan gabungan keduanya dengan beberapa proporsi. \textit{Beam search} pada
+        dan gabungan keduanya dengan beberapa proporsi. Label berurutan logis
+        dibandingkan dengan label berurutan visual yang dikonversi dengan aturan tetap.
+        \textit{Beam search} pada
         keluaran CTC menghasilkan kandidat transkripsi berperingkat untuk setiap baris.
         % TODO: putuskan apakah transfer learning dipakai, beserta model pembandingnya.
   \item \textbf{Koreksi kontekstual dan kalibrasi.} Kandidat berperingkat dinilai ulang
         dengan model bahasa $n$-gram karakter dari korpus alih aksara prasasti
         (Persamaan~\ref{eq:rescoring}), lalu skornya dikalibrasi
-        (Subbab~\ref{sec:kalibrasi}) dengan data kalibrasi yang terpisah dari data uji.
-        Sebagai pembanding, ByT5 \cite{xue2022byt5} di-\textit{fine-tune} sebagai
-        korektor \textit{sequence-to-sequence} pada alih aksara Latin. Prasasti uji
+        (Subbab~\ref{sec:kalibrasi}) per karakter dengan data kalibrasi yang terpisah dari
+        data uji. Sebagai pembanding, ByT5 \cite{xue2022byt5} di-\textit{fine-tune}
+        sebagai korektor \textit{sequence-to-sequence} pada alih aksara Latin, dengan
+        $n$-gram pada alih aksara Latin sebagai kontrol representasi. Prasasti uji
         beserta salinannya dikeluarkan dari korpus model bahasa, data latih ByT5, dan
         data kalibrasi untuk mencegah kebocoran data.
   \item \textbf{Pengujian dan evaluasi.} Tiga kelompok eksperimen dipetakan ke rumusan
