@@ -1,0 +1,30 @@
+# referensi dan hasil build
+ref/
+build/
+/*.pdf
+
+# berkas privat atau bertanda tangan (tidak dipublikasikan)
+/2 Lembar Pengesahan.tex
+images/lembar-pengesahan.jpg
+export/*
+!export/Proposal-TA.pdf
+tools/katalog.py
+
+# berkas bantu LaTeX
+TA.aux
+TA.bbl
+TA.bbl-SAVE-ERROR
+TA.bcf
+TA.blg
+TA.loa
+TA.lof
+TA.log
+TA.lol
+TA.lot
+TA.out
+TA.run.xml
+TA.toc
+
+# lain-lain
+.DS_Store
+.claude/
