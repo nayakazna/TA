@@ -11,11 +11,11 @@
 
 Persoalan utama penelitian ini adalah belum terukurnya kinerja pengenalan aksara Kawi
 pada prasasti yang tidak dipakai dalam pelatihan (Subbab~\ref{sec:rumusan-masalah}).
-Persoalan tersebut diuraikan menjadi lima submasalah berikut.
+Persoalan tersebut diuraikan menjadi empat submasalah berikut.
 \begin{enumerate}[a.]
   \item \textbf{Pergeseran distribusi lintas prasasti.} Bentuk aksara bervariasi menurut
         abad, wilayah, dan penulis, sedangkan media batu dan lempeng tembaga menghasilkan
-        degradasi dan kondisi citra yang berbeda (Subbab~\ref{sec:kawi}). Kegagalan model
+        degradasi dan kondisi citra yang berbeda. Kegagalan model
         \textcite{santoso2020kawi} pada dua prasasti di luar data latih hanya dilaporkan
         secara kualitatif, sedangkan penelitian Kawi lainnya memakai satu prasasti atau tidak
         memakai citra prasasti (Subbab~\ref{sec:terkait}). Akibatnya, besarnya pengaruh
@@ -24,23 +24,16 @@ Persoalan tersebut diuraikan menjadi lima submasalah berikut.
         357 ribu titik kode lapisan diplomatik dari 190 edisi Jawa Kuno beraksara Kawi di
         korpus DHARMA \cite{dharma2026nusantara}, tetapi korpus tersebut tidak menyertakan
         citra (Subbab~\ref{subsec:korpus}). Citra tersebar di berbagai sumber, dan pasangan
-        citra--teks harus disusun melalui penjajaran per baris
-        (Subbab~\ref{subsec:tingkat-pengenalan}).
+        citra--teks harus disusun melalui penjajaran per baris. Edisi juga memuat bacaan
+        tidak pasti dan dapat direvisi, sehingga keluaran yang berbeda dari edisi tidak
+        selalu salah.
   \item \textbf{Representasi keluaran.} Kawi adalah aksara \textit{abugida}. Sebagian
         tanda vokal ditulis pada posisi yang berbeda dari urutannya dalam Unicode, dan
         gugus konsonan ditulis bertumpuk, sehingga satu satuan visual dapat berpadanan
-        dengan beberapa titik kode (Tabel~\ref{tab:unicode-kawi}). Keluaran berupa label
-        kelas buatan sendiri, seperti 657 kelas pada \textcite{santoso2020kawi}, tidak
-        dapat dibandingkan secara langsung dengan teks edisi epigrafis.
-  \item \textbf{Ketidakpastian pada \textit{ground truth}.} Edisi memuat bacaan tidak pasti
-        (\texttt{<unclear>}), bagian tak terbaca (\texttt{<gap>}), serta pembetulan dan
-        restorasi penyunting yang hanya berlaku pada edisi standar (Subbab~\ref{sec:edisi}).
-        Bacaan edisi juga dapat direvisi
-        (Subbab~\ref{subsec:ketidakpastian-pembacaan}), sehingga keluaran yang berbeda dari
-        edisi tidak selalu salah.
+        dengan beberapa titik kode (Tabel~\ref{tab:unicode-kawi}).
   \item \textbf{Risiko koreksi berbasis konteks.} Model bahasa dapat mengubah karakter yang
-        sudah benar, menyisipkan karakter, atau menormalisasi ejaan langka
-        (Subbab~\ref{sec:koreksi}). Kerusakan ini dapat tersembunyi di balik penurunan CER
+        sudah benar, menyisipkan karakter, atau menormalisasi ejaan langka.
+        Kerusakan ini dapat tersembunyi di balik penurunan CER
         rata-rata, sehingga perlu diukur dengan FCR (Persamaan~\ref{eq:fcr}).
 \end{enumerate}
 
@@ -57,30 +50,26 @@ Tabel~\ref{tab:alternatif}.
 \textbf{Alternatif} & \textbf{Analisis} \\
 \midrule
 \multicolumn{2}{l}{\textit{Unit pengenalan}} \\
-Klasifikasi glif & Bergantung pada segmentasi glif yang benar, padahal kontur glif tidak beraturan
-  dan gugus ditulis bertumpuk \cite{hadi2025digital}. \\
-Deteksi objek & Memerlukan anotasi kotak per karakter yang mahal, dan kelasnya berupa
-  kombinasi glif, bukan titik kode \cite{santoso2020kawi}. \\
-\textbf{Pengenalan baris CTC} (dipilih) & Hanya memerlukan alih aksara per baris, yang
-  dapat diturunkan dari edisi, dan langsung menghasilkan urutan titik kode Unicode
-  beserta kandidat \textit{beam search} untuk koreksi \cite{shi2017crnn, graves2006ctc}. \\
+Klasifikasi glif & Bergantung pada segmentasi glif, padahal gugus ditulis bertumpuk
+  \cite{hadi2025digital}. \\
+Deteksi objek & Memerlukan anotasi kotak per karakter yang mahal \cite{santoso2020kawi}. \\
+\textbf{Pengenalan baris CTC} & Hanya memerlukan alih aksara per baris dari edisi dan
+  menghasilkan urutan titik kode beserta kandidat \textit{beam search}
+  \cite{shi2017crnn, graves2006ctc}. \\
 \midrule
 \multicolumn{2}{l}{\textit{Koreksi kontekstual}} \\
-Tanpa koreksi & Menjadi pembanding wajib ($\lambda = 0$ pada
-  Persamaan~\ref{eq:rescoring}) dan pilihan akhir bila koreksi tidak memenuhi syarat. \\
-\textbf{$n$-gram karakter} (dipilih, utama) & Dapat dilatih dengan korpus berukuran
-  ratusan ribu titik kode dan hanya memilih di antara kandidat dari pengenal. Bobot
-  $\lambda$ mengatur keseimbangan antara penurunan CER dan kenaikan FCR. \\
-\textbf{ByT5} (dipilih, pembanding) & Model tingkat \textit{byte} yang telah dipakai untuk
-  koreksi pasca-OCR Sanskerta \cite{xue2022byt5, maheshwari2022sanskrit}. Model ini
-  di-\textit{fine-tune} pada alih aksara Latin yang diberi derau sintetis berdasarkan
-  matriks kebingungan pengenal, karena konversi Latin--Unicode sebagian besar berbasis
-  aturan. Karena dapat menulis ulang seluruh baris, risiko normalisasinya lebih besar. \\
-\textbf{$n$-gram pada alih aksara Latin} (dipilih, kontrol) & Kandidat diubah ke Latin
-  dengan aturan lalu dinilai model dari edisi Latin DHARMA. Kontrol ini memisahkan
-  pengaruh representasi dari pengaruh arsitektur pada perbandingan dengan ByT5. \\
-LLM & Tidak dipakai, karena teks Jawa Kuno beraksara Kawi diduga sangat jarang ada
-  dalam data pelatihannya (Subbab~\ref{sec:koreksi}). \\
+Tanpa koreksi & Pembanding wajib ($\lambda = 0$ pada Persamaan~\ref{eq:rescoring}) dan
+  keluaran akhir bila koreksi tidak memenuhi syarat. \\
+\textbf{$n$-gram karakter} (utama) & Dapat dilatih dengan ratusan ribu titik kode dan hanya
+  memilih di antara kandidat. Bobot $\lambda$ menyeimbangkan CER dan FCR. \\
+\textbf{$n$-gram alih aksara Latin} (kontrol) & Kandidat diubah ke Latin lalu dinilai
+  model dari edisi DHARMA, untuk memisahkan pengaruh representasi dari arsitektur. \\
+\textbf{ByT5} (pembanding) & Telah dipakai untuk koreksi pasca-OCR Sanskerta
+  \cite{xue2022byt5, maheshwari2022sanskrit}. Di-\textit{fine-tune} pada alih aksara Latin
+  berderau sintetis dan dapat menulis ulang seluruh baris, sehingga risiko normalisasinya
+  lebih besar. \\
+LLM & Tidak dipakai karena teks Jawa Kuno beraksara Kawi diduga sangat jarang ada dalam
+  data pelatihannya. \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -88,59 +77,74 @@ LLM & Tidak dipakai, karena teks Jawa Kuno beraksara Kawi diduga sangat jarang a
 \section{Gambaran Umum Solusi}
 \label{sec:gambaran-solusi}
 
-Solusi yang diusulkan adalah alur pengenalan tingkat baris dengan koreksi kontekstual
-bersyarat dan skor kepercayaan terkalibrasi. Tabel~\ref{tab:komponen-solusi} memuat
-komponen solusi beserta masukan dan keluarannya. Komponen 1--5 dijalankan berurutan,
-sedangkan komponen 6 mengevaluasi keluaran komponen 3--5.
+Solusi yang diusulkan (Gambar~\ref{fig:komponen-solusi}) adalah alur pengenalan tingkat
+baris dengan koreksi kontekstual bersyarat dan skor kepercayaan terkalibrasi.
+\begin{enumerate}[nosep,leftmargin=*]
+  \item \textbf{Penyusunan \textit{dataset}} menghasilkan pasangan citra baris--teks
+        Unicode Kawi hasil penjajaran manual yang dipisahkan per prasasti.
+  \item \textbf{Pembangkit data sintetis} merender teks prasasti latih dengan Noto Sans
+        Kawi dan \textit{font} yang disusun dari bentuk aksara prasasti latih saja. Teks
+        dirender sebagai relief pada permukaan tiga dimensi dengan Blender, lalu diberi
+        pencahayaan dan degradasi yang meniru media pahatan.
+  \item \textbf{Pengenal baris CTC} dilatih dengan data nyata dan sintetis, dengan label
+        urutan logis dan label urutan visual yang dikonversi dengan aturan tetap agar galat
+        pengenalan bentuk terpisah dari galat penataan ulang titik kode
+        (Subbab~\ref{subsec:ctc}). Keluarannya adalah $N$ kandidat terbaik beserta skornya.
+  \item \textbf{Koreksi kontekstual bersyarat} menilai ulang kandidat dengan model
+        $n$-gram pada Unicode dan pada alih aksara Latin (kontrol), dengan ByT5 sebagai
+        pembanding.
+  \item \textbf{Kalibrasi} memberi skor per karakter yang dikalibrasi dengan
+        \textit{temperature scaling} (Subbab~\ref{sec:kalibrasi}) dan penanda ``perlu
+        diperiksa'' bila skor di bawah ambang. Skor baris yang dinormalisasi panjang hanya
+        mengurutkan kandidat.
+  \item \textbf{Protokol evaluasi} menilai keluaran komponen 3 sampai 5 terhadap lapisan
+        diplomatik prasasti uji dengan CER per prasasti dan rata-ratanya, FCR dan jumlah
+        sisipan palsu, ECE per prasasti, serta AUROC atau kurva risiko-cakupan.
+\end{enumerate}
 
-\begin{table}[!htb]
-\caption{Komponen solusi beserta masukan dan keluarannya}
-\label{tab:komponen-solusi}
-\small
-\renewcommand{\arraystretch}{1.1}
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.2\textwidth}
-  >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
-\toprule
-\textbf{Komponen} & \textbf{Masukan} & \textbf{Keluaran} \\
-\midrule
-1. Penyusunan \textit{dataset} & Katalog prasasti, citra, dan edisi TEI/EpiDoc DHARMA &
-  Pasangan citra baris--teks Unicode Kawi hasil penjajaran manual, penanda ketidakpastian
-  dari \texttt{<unclear>} dan \texttt{<gap>}, serta pemisahan per prasasti \\
-2. Pembangkit data sintetis & Teks Unicode dari prasasti non-uji, Noto Sans Kawi, dan
-  \textit{font} yang disusun dari bentuk aksara prasasti latih saja & Citra baris sintetis
-  berdegradasi beserta labelnya \\
-3. Pengenal baris CTC & Citra baris nyata dan sintetis, dengan label urutan logis dan
-  urutan visual (ablasi) & $N$ kandidat terbaik beserta skor $\log P(\mathbf{y}\mid\mathbf{x})$ \\
-4. Koreksi kontekstual bersyarat & Kandidat $N$-best dan model bahasa dari korpus
-  non-uji & Kandidat yang dinilai ulang dengan Persamaan~\ref{eq:rescoring} pada Unicode
-  dan pada alih aksara Latin (kontrol), dengan ByT5 sebagai pembanding \\
-5. Kalibrasi skor & Skor kandidat dan data kalibrasi terpisah & Kandidat berperingkat
-  dengan skor per karakter terkalibrasi (\textit{temperature scaling}) dan penanda
-  ``perlu diperiksa'' bila skor di bawah ambang \\
-6. Protokol evaluasi lintas prasasti & Keluaran komponen 3--5 dan referensi lapisan
-  diplomatik prasasti uji & CER per prasasti dan rata-rata per prasasti, FCR dan jumlah
-  sisipan palsu, ECE per prasasti, serta AUROC atau kurva risiko-cakupan \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-Pengenal dilatih dengan label urutan logis dan label urutan visual yang dikonversi ke
-urutan logis dengan aturan tetap, agar galat pengenalan bentuk aksara terpisah dari
-galat penataan ulang titik kode (Subbab~\ref{subsec:ctc}). Kalibrasi memakai unit per
-karakter, sedangkan skor baris hanya mengurutkan kandidat (Subbab~\ref{sec:kalibrasi}).
+\begin{figure}[!htb]
+  \centering
+  \begin{tikzpicture}[node distance=10mm]
+    \node[blok, text width=2.5cm, minimum height=2.3cm] (n1) at (0,0)
+      {\textbf{1. \textit{Dataset}}\\ {\scriptsize pasangan citra--teks yang dipisahkan per prasasti}};
+    \node[blok, text width=2.5cm, minimum height=2.3cm] (n3) at (3.7,0)
+      {\textbf{3. Pengenal baris CTC}\\ {\scriptsize $N$ kandidat beserta skor}};
+    \node[blok, text width=2.5cm, minimum height=2.3cm] (n4) at (7.4,0)
+      {\textbf{4. Koreksi kontekstual bersyarat}\\ {\scriptsize penilaian ulang kandidat}};
+    \node[blok, text width=2.5cm, minimum height=2.3cm] (n5) at (11.1,0)
+      {\textbf{5. Kalibrasi}\\ {\scriptsize skor per karakter terkalibrasi}};
+    \node[blok, text width=2.5cm, minimum height=1.8cm] (n2) at (0,-3.2)
+      {\textbf{2. Data sintetis}\\ {\scriptsize \textit{font} Kawi, dirender 3D dengan degradasi}};
+    \node[blok, text width=7.0cm, minimum height=1.5cm] (n6) at (8.95,-3.2)
+      {\textbf{6. Evaluasi lintas prasasti}\\ {\scriptsize CER, FCR, sisipan palsu, ECE per
+      prasasti, AUROC atau kurva risiko-cakupan}};
+    \draw[panah] (n1) -- (n3);
+    \draw[panah] (n3) -- (n4);
+    \draw[panah] (n4) -- (n5);
+    \draw[panah] (n2.east) -| (n3.south);
+    \draw[latih] (n1.south) -- (n2.north);
+    \coordinate (m) at ($(n3.east)+(0.4,0)$);
+    \draw[panah] (m) -- (m |- n6.north);
+    \draw[panah] (n4.south) -- (n4.south |- n6.north);
+    \draw[panah] (n5.south) -- (n5.south |- n6.north);
+  \end{tikzpicture}
+  \caption{Komponen solusi. Garis putus-putus menunjukkan teks prasasti latih sebagai
+    sumber data sintetis.}
+  \label{fig:komponen-solusi}
+\end{figure}
 
 Prasasti uji dan validasi beserta salinannya dikeluarkan dari korpus model bahasa,
-teks sintetis, bentuk aksara pada \textit{font}, dan data kalibrasi. Penanda ketidakpastian dipertahankan hingga tahap
-evaluasi agar galat pada bacaan yang tidak pasti dapat dilaporkan terpisah.
+teks sintetis, bentuk aksara pada \textit{font}, dan data kalibrasi.
 % TODO: putuskan apakah posisi <unclear> dikeluarkan dari CER utama atau hanya
 % dilaporkan sebagai rincian.
+% TODO: konfirmasi pemakaian Blender untuk data sintetis (relief 3D, pencahayaan), dan
+% cek apakah waktu A2 pada jadwal cukup.
 
 Koreksi kontekstual merupakan tahap bersyarat. Tahap ini dilanjutkan hanya apabila dua
 syarat terpenuhi pada data validasi. Pertama, bacaan yang benar cukup sering termuat
 dalam kandidat $N$-best. Kedua, koreksi lebih banyak memperbaiki daripada merusak, dengan
 FCR di bawah batas yang ditetapkan sebelum evaluasi. Bila syarat tersebut tidak terpenuhi,
 keluaran pengenal tanpa koreksi menjadi keluaran akhir. Hasil
-negatif pada koreksi, data sintetis, maupun kalibrasi tetap dilaporkan sebagai temuan
-(Subbab~\ref{sec:tujuan}).
+negatif pada koreksi, data sintetis, maupun kalibrasi tetap dilaporkan sebagai temuan.
 % TODO: tetapkan batas FCR, ambang cakupan N-best (oracle CER), dan nilai N sebelum
 % evaluasi.
