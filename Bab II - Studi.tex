@@ -564,9 +564,12 @@ sedangkan \textit{repha} berada di atas konsonan, tetapi dikodekan sebelumnya
 rentang horizontal yang sempit. \textit{Encoder} dua arah seperti BiLSTM dapat memakai konteks di
 sekitar suatu posisi sehingga pergeseran lokal semacam ini mungkin masih dapat
 dipelajari, tetapi hal ini perlu diuji. Karena itu, galat perlu dianalisis per jenis
-gugus, yaitu \textit{taling}, \textit{repha}, dan aksara tumpuk. Pelatihan dengan label berurutan
-logis juga dapat dibandingkan dengan pelatihan dengan label berurutan visual yang
-kemudian dikonversi ke urutan logis dengan aturan yang tetap.
+gugus, yaitu \textit{taling}, \textit{repha}, dan aksara tumpuk. Analisis tersebut hanya
+menunjukkan letak galat, bukan penyebabnya. Untuk membedakan kegagalan mengenali bentuk
+aksara dari kegagalan menata ulang titik kode, pelatihan dengan label berurutan logis
+dibandingkan dengan pelatihan dengan label berurutan visual yang kemudian dikonversi ke
+urutan logis dengan aturan yang tetap. Selisih kedua hasil menunjukkan besarnya beban
+penataan ulang yang ditanggung CTC.
 
 %==========================================================
 \section{Pembelajaran dengan Data Berlabel Terbatas}
@@ -599,6 +602,12 @@ $\pm 20^\circ$, dan derau. Hasilnya adalah 253.800 citra dalam 564 kelas
 \cite{khalane2026inscriptionocr}. Penelitian tersebut melaporkan akurasi uji 100\% untuk
 ResNet-50, tetapi pengujiannya dilakukan pada data sintetis yang dibuat dengan proses
 yang sama, sehingga kemampuan generalisasi ke citra prasasti nyata belum terukur.
+
+Penelitian ini merender teks dengan Noto Sans Kawi dan dengan \textit{font} yang disusun
+dari bentuk aksara beberapa prasasti, agar data sintetis mencakup gaya tulisan historis
+dan tidak hanya bentuk aksara modern. \textit{Font} kedua hanya disusun dari prasasti
+latih, sehingga bentuk aksara prasasti validasi dan uji tidak masuk ke data sintetis.
+Aksara yang bentuknya tidak tersedia pada prasasti latih dirender dengan Noto Sans Kawi.
 
 \subsection{\textit{Transfer Learning}}
 Model yang dilatih awal pada data berskala besar dapat disetel ulang untuk domain yang
@@ -658,6 +667,14 @@ bigram atas ID grafem pada Batu Singapura untuk mengisi celah pendek dengan deko
 Viterbi, dan mencatat bahwa model cenderung mengisi celah dengan simbol yang sering
 muncul sehingga grafem langka hampir tidak pernah diusulkan.
 
+Model $n$-gram dapat bekerja pada dua representasi teks. Pada Unicode Kawi, model menilai
+kandidat dalam bentuk keluaran pengenal. Pada alih aksara Latin, setiap kandidat diubah
+ke Latin dengan aturan, dinilai oleh model yang dilatih pada edisi Latin DHARMA, lalu
+kandidat terbaik dipakai dalam bentuk Unicode aslinya. Karena tetap hanya memilih di antara
+kandidat, varian kedua tidak memerlukan konversi dari Latin kembali ke Unicode. Varian ini
+dipakai sebagai kontrol agar pengaruh representasi dapat dipisahkan dari pengaruh arsitektur
+saat dibandingkan dengan ByT5.
+
 \subsection{Pendekatan Neural}
 Penelitian koreksi pasca-OCR pada bahasa minim data banyak memakai model neural
 \cite{rijhwani2020ocr, rijhwani2021lexically, maheshwari2022sanskrit}. Salah satunya adalah
@@ -688,7 +705,10 @@ ulang karakter apa pun, termasuk yang sudah benar, ke bentuk yang lebih sering d
 data latih, misalnya mengubah \textit{karaṇa} menjadi \textit{kāraṇa}, padahal penilaian ulang hanya memilih di antara kandidat
 pengenal. Karena itu, ByT5 dievaluasi dengan CER, FCR (Persamaan \ref{eq:fcr}), dan jumlah
 sisipan palsu (Subbab \ref{sec:metrik}) agar penurunan CER dapat dibandingkan dengan jumlah
-karakter benar yang dirusaknya.
+karakter benar yang dirusaknya. Berbeda dengan penilaian ulang kandidat, keluaran ByT5
+harus dikonversi kembali dari Latin ke Unicode Kawi, dan konversi ini dapat gagal bila model
+menghasilkan diakritik atau gugus yang tidak sah. Hal ini merupakan keterbatasan
+perbandingan, dan jumlah keluaran yang gagal dikonversi dilaporkan.
 % Disimpan di luar proposal. Pasangan latih ByT5 dibangkitkan dari teks DHARMA: teks edisi
 % sebagai sasaran, dan masukannya teks yang sama dengan derau sintetis (substitusi,
 % penghapusan, penyisipan) yang meniru matriks kebingungan pengenal pada data validasi.
@@ -726,8 +746,18 @@ Kalibrasi dapat dilakukan sesudah pelatihan. \textit{Temperature scaling} membag
 dengan satu parameter suhu yang dipilih untuk meminimalkan \textit{negative
 log-likelihood} pada data validasi \cite{guo2017calibration}. Metode ini tidak mengubah
 peringkat kandidat dan, karena hanya memiliki satu parameter, sesuai untuk data validasi
-yang kecil. Pada keluaran berupa urutan, unit kalibrasi perlu ditetapkan, misalnya per
-titik kode setelah penjajaran dengan referensi atau per kandidat baris.
+yang kecil. Parameter suhu yang dipelajari pada data kalibrasi dapat tidak berlaku pada
+prasasti dengan media atau periode yang berbeda, sehingga ECE dilaporkan per prasasti uji.
+
+Pada keluaran berupa urutan, unit kalibrasi perlu ditetapkan. Penelitian ini memakai unit
+per titik kode. Setiap karakter keluaran memiliki skor sendiri, dan dinyatakan benar bila
+cocok dengan referensi setelah penjajaran yang sama dengan penjajaran untuk CER. Unit ini
+sesuai dengan tujuan menandai posisi bacaan yang meragukan. Unit per baris tidak dipakai
+karena pada baris panjang hampir semua keluaran salah, dan karena peluang baris merupakan
+hasil kali peluang tiap karakter sehingga turun secara eksponensial terhadap panjang baris.
+Skor baris yang dinormalisasi terhadap panjang hanya dipakai untuk mengurutkan kandidat dan
+tidak dikalibrasi. Karakter yang dihapus model tidak memiliki skor sehingga hanya tercermin
+pada CER.
 
 %==========================================================
 \section{Metrik Evaluasi}
