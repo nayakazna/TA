@@ -1,0 +1,12 @@
+% Jadwal TA bagian 3 (Apr--Jun 2027): Apr 4, Mei 5, Jun 4 minggu = slot 1--13 pada bagian ini
+% (slot 14--26 pada kalender penuh). Lihat gantt-1.tex untuk aturan penomoran minggu.
+\input{diagrams/gantt-style}
+\begin{ganttchart}{1}{13}
+  \gantttitle{Apr}{4} \gantttitle{Mei}{5} \gantttitle{Jun}{4} \\
+  \gantttitlelist{1,2,3,4,1,2,3,4,5,1,2,3,4}{1} \\
+  \ganttbar{A3 Model pengenal baris (CTC)}{1}{2} \\
+  \ganttbar{A4 Koreksi $n$-gram dan kalibrasi}{1}{6} \\
+  \ganttbar{A5 Koreksi ByT5 dan kontrol Latin}{2}{7} \\
+  \ganttbar{A6 Evaluasi dan analisis galat}{6}{10} \\
+  \ganttbar{A7 Penyusunan buku TA}{1}{13}
+\end{ganttchart}
